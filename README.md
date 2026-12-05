@@ -2,10 +2,7 @@
 
 Reproducible bioinformatics pipeline, curated summary datasets, supplementary tables, and figure-rendering scripts accompanying:
 
-> **Exploring protein duplication across archaeal genomes**  
-> Laboratorio de Genómica Ambiental, Departamento de Biología Celular, Facultad de Ciencias, Universidad Nacional Autónoma de México (UNAM)
 
----
 
 ## Methodological Workflow Overview
 
