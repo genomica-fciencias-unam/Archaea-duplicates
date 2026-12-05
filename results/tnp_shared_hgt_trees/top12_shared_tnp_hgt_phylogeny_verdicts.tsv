@@ -1,0 +1,13 @@
+tnp_id	tree_arc	tree_bac	max_cross_id	med_cross_id	n_arc_ge70_to_bac	domain_monophyletic_ufboot80	supported_mixed_clades_ufboot80	verdict
+tnp_2183	19	60	61.4	50.4	0	FALSE	2	Interdomain_HGT_Supported
+tnp_3016	60	3	57.7	48.4	0	FALSE	3	Interdomain_HGT_Supported
+tnp_3057	60	3	46.5	40.7	0	FALSE	0	Mixed_or_Moderate_Divergence
+tnp_3399	56	17	58.6	48.7	0	FALSE	0	Mixed_or_Moderate_Divergence
+tnp_3702	53	25	67.6	54.0	0	FALSE	2	Interdomain_HGT_Supported
+tnp_3922	60	6	60.3	51.2	0	FALSE	1	Mixed_or_Moderate_Divergence
+tnp_5643	60	35	69.5	56.7	0	FALSE	3	Interdomain_HGT_Supported
+tnp_6437	60	60	80.9	57.3	1	FALSE	8	Interdomain_HGT_Supported
+tnp_8744	20	28	74.6	67.7	15	FALSE	6	Interdomain_HGT_Supported
+tnp_9425	12	50	63.9	54.5	0	FALSE	3	Interdomain_HGT_Supported
+tnp_9862	23	31	50.5	47.15	0	FALSE	1	Mixed_or_Moderate_Divergence
+tnp_9874	50	41	70.1	54.9	1	FALSE	8	Interdomain_HGT_Supported

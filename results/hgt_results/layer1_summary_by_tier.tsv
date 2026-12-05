@@ -1,0 +1,6 @@
+tier	n_total	n_evaluated	n_interdomain_hgt	n_interphylum_hgt	n_native	pct_interdomain_hgt	pct_any_hgt	pct_native
+Single-copy ctrl	9844	7191	1194	225	5772	16.6	19.73	80.27
+Dup 40-only	45426	36213	6565	901	28747	18.13	20.62	79.38
+Dup 70-only	9076	6263	1124	116	5023	17.95	19.8	80.2
+Dup 90%	8673	4695	1223	76	3396	26.05	27.67	72.33
+All Dup 40%+	63175	47171	8912	1093	37166	18.89	21.21	78.79

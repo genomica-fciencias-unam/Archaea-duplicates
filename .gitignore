@@ -1,0 +1,27 @@
+# Manuscript drafting, editorial, and reviewer-response files (NEVER commit)
+*.docx
+*.doc
+*.odt
+*.rtf
+*manuscript*
+*Manuscript*
+*Response_to_*
+*Letter_Editor_*
+*Conversacion_*
+*Review.pdf
+rev1_*
+rev2_*
+figure_legends*
+
+# OS / editor / temporary artifacts
+.DS_Store
+._*
+~$*
+Thumbs.db
+__pycache__/
+*.pyc
+.Rhistory
+.RData
+.Rproj.user/
+*.log
+*.tmp

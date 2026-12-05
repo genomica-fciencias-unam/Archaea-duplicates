@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="926" viewBox="0 0 1440 926"
+     style="font-family: 'DejaVu Sans', 'Liberation Sans', Arial, Helvetica, sans-serif;">
+  <defs>
+    <marker id="arrow-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1D4ED8"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0072B2"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#009E73"/>
+    </marker>
+    <marker id="arrow-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#D55E00"/>
+    </marker>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1440" height="926" fill="#FFFFFF"/><text x="32" y="36" fill="#0F172A" font-size="20" font-weight="700">Methodological Workflow: Dereplication, Strictly Separated Clustering Tracks, and Evolutionary Analyses</text><text x="32" y="57" fill="#475569" font-size="13">Distinguishing intragenomic homologs (Track A) from cross-genome functional/xenology mapping (Track B) and uncapped mobile-element profiling (Track C)</text><rect x="24" y="72" width="1392" height="162" rx="12" ry="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/><text x="38" y="93" fill="#1E293B" font-size="13" font-weight="700">STAGE 1 — GENOME CURATION, ASSEMBLY-LEVEL AUDIT &amp; PHYLOGENETIC DEREPLICATION (GTDB v232)</text><rect x="40" y="107" width="385" height="118" rx="10" ry="10" fill="#000000" fill-opacity="0.06"/>
+<rect x="38" y="104" width="385" height="118" rx="10" ry="10" fill="#FFFFFF" stroke="#334155" stroke-width="2.0"/>
+<path d="M 48,104 H 413 Q 423,104 423,114 V 134 H 38 V 114 Q 38,104 48,104 Z" fill="#334155"/>
+<text x="50" y="125" fill="#FFFFFF" font-size="13.5" font-weight="700">1. Initial RefSeq Retrieval &amp; ORF Calling</text>
+<text x="50" y="154" fill="#1A202C" font-size="12.0"><tspan font-weight="700">1,829 RefSeq archaeal assemblies</tspan> (all levels)</text>
+<text x="50" y="171.0" fill="#1A202C" font-size="12.0"><tspan font-weight="700">Prodigal v2.6.3</tspan> protein prediction (incl. plasmids)</text>
+<text x="50" y="188.0" fill="#1A202C" font-size="12.0"><tspan font-weight="700">header_fasta.pl:</tspan> unique genome + ORF IDs</text>
+<text x="50" y="205.0" fill="#1A202C" font-size="12.0"><tspan font-weight="700">Audit:</tspan> 582 Complete, 19 Chr, 430 Scaf, 781 Contig</text><rect x="464" y="107" width="415" height="118" rx="10" ry="10" fill="#000000" fill-opacity="0.06"/>
+<rect x="462" y="104" width="415" height="118" rx="10" ry="10" fill="#FFFFFF" stroke="#334155" stroke-width="2.0"/>
+<path d="M 472,104 H 867 Q 877,104 877,114 V 134 H 462 V 114 Q 462,104 472,104 Z" fill="#334155"/>
+<text x="474" y="125" fill="#FFFFFF" font-size="13.5" font-weight="700">2. GTDB v232 Mapping &amp; Quality Filter</text>
+<text x="474" y="154" fill="#1A202C" font-size="12.0"><tspan font-weight="700">1,812 / 1,829 matched</tspan> across 1,048 GTDB species</text>
+<text x="474" y="171.0" fill="#1A202C" font-size="12.0"><tspan font-weight="700">Species dereplication:</tspan> 1 representative / species</text>
+<text x="474" y="188.0" fill="#1A202C" font-size="12.0"><tspan font-weight="700">Priority:</tspan> Complete &gt; Chromosome &gt; Scaffold &gt; Contig</text>
+<text x="474" y="205.0" fill="#1A202C" font-size="12.0"><tspan font-weight="700">Draft filter:</tspan> CheckM2 comp. ≥ 90% &amp; cont. ≤ 5%</text><rect x="918" y="107" width="486" height="118" rx="10" ry="10" fill="#000000" fill-opacity="0.06"/>
+<rect x="916" y="104" width="486" height="118" rx="10" ry="10" fill="#EEF6FF" stroke="#1D4ED8" stroke-width="2.0"/>
+<path d="M 926,104 H 1392 Q 1402,104 1402,114 V 134 H 916 V 114 Q 916,104 926,104 Z" fill="#1E3A8A"/>
+<text x="928" y="125" fill="#FFFFFF" font-size="13.5" font-weight="700">3. Primary Dataset (Option 3) &amp; Sensitivity Regimes</text>
+<text x="928" y="154" fill="#1A202C" font-size="12.0"><tspan font-weight="700">Primary (Option 3): n = 978 species</tspan> (460 closed + 518 HQ)</text>
+<text x="928" y="171.0" fill="#1A202C" font-size="12.0"><tspan font-weight="700">Taxonomic coverage:</tspan> 12/12 phyla, 23/24 classes (ar53 tree)</text>
+<text x="928" y="188.0" fill="#1A202C" font-size="12.0"><tspan font-weight="700">Sensitivity sets:</tspan> Closed-only (460), GTDB all (1,048),</text>
+<text x="928" y="205.0" fill="#1A202C" font-size="12.0"><tspan font-weight="700">  TreeCluster</tspan> (t = 0.05–0.30; 554 → 146 clades; Fig. S1)</text><line x1="423" y1="163" x2="459" y2="163" stroke="#334155" stroke-width="2.2" marker-end="url(#arrow-dark)"/><line x1="877" y1="163" x2="913" y2="163" stroke="#1D4ED8" stroke-width="2.2" marker-end="url(#arrow-navy)"/><line x1="1159" y1="222" x2="1159" y2="246" stroke="#1E3A8A" stroke-width="2.2"/><line x1="252" y1="246" x2="1188" y2="246" stroke="#1E3A8A" stroke-width="2.2"/><line x1="252" y1="246" x2="252" y2="270" stroke="#0072B2" stroke-width="2.2" marker-end="url(#arrow-blue)"/><line x1="720" y1="246" x2="720" y2="270" stroke="#009E73" stroke-width="2.2" marker-end="url(#arrow-teal)"/><line x1="1188" y1="246" x2="1188" y2="270" stroke="#D55E00" stroke-width="2.2" marker-end="url(#arrow-orange)"/><rect x="24" y="274" width="456" height="568" rx="12" ry="12" fill="#F0F7FC" stroke="#0072B2" stroke-width="2.0"/><text x="38" y="297" fill="#005587" font-size="13.5" font-weight="700">TRACK A — INTRAGENOMIC HOMOLOGS (PER-GENOME)</text><rect x="40" y="312" width="428" height="134" rx="10" ry="10" fill="#000000" fill-opacity="0.06"/>
+<rect x="38" y="309" width="428" height="134" rx="10" ry="10" fill="#FFFFFF" stroke="#0072B2" stroke-width="2.0"/>
+<path d="M 48,309 H 456 Q 466,309 466,319 V 339 H 38 V 319 Q 38,309 48,309 Z" fill="#0072B2"/>
+<text x="50" y="330" fill="#FFFFFF" font-size="13.5" font-weight="700">A1. Per-Genome MMseqs2 Self-Clustering</text>
+<text x="50" y="359" fill="#1A202C" font-size="12.0"><tspan font-weight="700">Input:</tspan> each single proteome clustered independently</text>
+<text x="50" y="376.2" fill="#1A202C" font-size="12.0"><tspan font-weight="700">Tool:</tspan> MMseqs2 v15-6f452 (easy-cluster)</text>
+<text x="50" y="393.4" fill="#1A202C" font-size="12.0"><tspan font-weight="700">Params:</tspan> -c 0.7 --cov-mode 0 (bidirectional 70% cov.)</text>
+<text x="50" y="410.59999999999997" fill="#1A202C" font-size="12.0"><tspan font-weight="700">Core tiers:</tspan> 40%, 70%, and 90% amino-acid identity</text>
+<text x="50" y="427.79999999999995" fill="#1A202C" font-size="12.0"><tspan font-weight="700">Sensitivity:</tspan> 8 cutoffs (30%-95%, n = 241 balanced spp.)</text><rect x="40" y="471" width="428" height="136" rx="10" ry="10" fill="#000000" fill-opacity="0.06"/>
+<rect x="38" y="468" width="428" height="136" rx="10" ry="10" fill="#FFFFFF" stroke="#0072B2" stroke-width="2.0"/>
+<path d="M 48,468 H 456 Q 466,468 466,478 V 498 H 38 V 478 Q 38,468 48,468 Z" fill="#0072B2"/>
+<text x="50" y="489" fill="#FFFFFF" font-size="13.5" font-weight="700">A2. Explicit Intragenomic Duplication Metrics</text>
+<text x="50" y="518" fill="#1A202C" font-size="12.0"><tspan font-weight="700">Zero orthology leakage:</tspan> clusters contain 1 genome only</text>
+<text x="50" y="535.2" fill="#1A202C" font-size="12.0"><tspan font-weight="700">Excess copies (primary):</tspan> Σ(N_i − 1) for N_i ≥ 2</text>
+<text x="50" y="552.4000000000001" fill="#1A202C" font-size="12.0"><tspan font-weight="700">  Medians (Opt. 3):</tspan> 8.92% (40%), 1.58% (70%), 0.45% (90%)</text>
+<text x="50" y="569.6000000000001" fill="#1A202C" font-size="12.0"><tspan font-weight="700">Multicopy fraction:</tspan> Σ(N_i) for N_i ≥ 2 (Table 1, S2)</text>
+<text x="50" y="586.8000000000002" fill="#1A202C" font-size="12.0"><tspan font-weight="700">Persistence Index:</tspan> PI = 100 × N_90% / N_40% (1,000 boot.)</text><rect x="40" y="632" width="428" height="198" rx="10" ry="10" fill="#000000" fill-opacity="0.06"/>
+<rect x="38" y="629" width="428" height="198" rx="10" ry="10" fill="#FFFFFF" stroke="#0072B2" stroke-width="2.0"/>
+<path d="M 48,629 H 456 Q 466,629 466,639 V 659 H 38 V 639 Q 38,629 48,629 Z" fill="#0072B2"/>
+<text x="50" y="650" fill="#FFFFFF" font-size="13.5" font-weight="700">A3. Phylogenetically Informed Models (Figs. 1–2, S1)</text>
+<text x="50" y="679" fill="#1A202C" font-size="11.9"><tspan font-weight="700">Multimodality (Fig. 1a):</tspan> Hartigans' dip + mclust GMM</text>
+<text x="50" y="696.2" fill="#1A202C" font-size="11.9"><tspan font-weight="700">  Dereplicated n = 978:</tspan> dip P = 0.391 (Halobacteria vs Rest)</text>
+<text x="50" y="713.4000000000001" fill="#1A202C" font-size="11.9"><tspan font-weight="700">PGLS scaling (Fig. 1b, S1):</tspan> Pagel's λ on ar53 tree</text>
+<text x="50" y="730.6000000000001" fill="#1A202C" font-size="11.9"><tspan font-weight="700">  40%: β = 2.36, R² = 0.766;</tspan> 90%: R² = 0.192 (P &lt; 1e-46)</text>
+<text x="50" y="747.8000000000002" fill="#1A202C" font-size="11.9"><tspan font-weight="700">Outliers (Fig. 1b, 2a):</tspan> NB-GLMM + (1|class), BH-FDR &lt; 0.05</text>
+<text x="50" y="765.0000000000002" fill="#1A202C" font-size="11.9"><tspan font-weight="700">  500-sim null FPR &lt; 0.08 →</tspan> 5 (40%), 2 (70%), 5 (90%)</text>
+<text x="50" y="782.2000000000003" fill="#1A202C" font-size="11.9"><tspan font-weight="700">Replicons (Fig. 2c):</tspan> paired Chr vs. Plasmid (n = 182 closed)</text>
+<text x="50" y="799.4000000000003" fill="#1A202C" font-size="11.9"><tspan font-weight="700">  Plasmids enriched:</tspan> 1.8× (40%), 3.7× (90%), 3.1× (Tnp)</text><line x1="252" y1="443" x2="252" y2="465" stroke="#0072B2" stroke-width="2.2" marker-end="url(#arrow-blue)"/><line x1="252" y1="604" x2="252" y2="626" stroke="#0072B2" stroke-width="2.2" marker-end="url(#arrow-blue)"/><rect x="492" y="274" width="456" height="568" rx="12" ry="12" fill="#EFFAF5" stroke="#009E73" stroke-width="2.0"/><text x="506" y="297" fill="#006D4F" font-size="13.5" font-weight="700">TRACK B — FUNCTION, MGE ABLATION &amp; XENOLOGY</text><rect x="508" y="312" width="428" height="114" rx="10" ry="10" fill="#000000" fill-opacity="0.06"/>
+<rect x="506" y="309" width="428" height="114" rx="10" ry="10" fill="#FFFFFF" stroke="#009E73" stroke-width="2.0"/>
+<path d="M 516,309 H 924 Q 934,309 934,319 V 339 H 506 V 319 Q 506,309 516,309 Z" fill="#009E73"/>
+<text x="518" y="330" fill="#FFFFFF" font-size="13.5" font-weight="700">B1. Global All-Proteome Clustering (Cross-Genome)</text>
+<text x="518" y="359" fill="#1A202C" font-size="12.0"><tspan font-weight="700">Purpose:</tspan> cross-genome family grouping &amp; annotation ONLY</text>
+<text x="518" y="376.2" fill="#1A202C" font-size="12.0"><tspan font-weight="700">  (Never used</tspan> to calculate intragenomic duplication counts)</text>
+<text x="518" y="393.4" fill="#1A202C" font-size="12.0"><tspan font-weight="700">Params:</tspan> MMseqs2 40% id, -c 0.7 --cov-mode 0 across 978 spp.</text>
+<text x="518" y="410.59999999999997" fill="#1A202C" font-size="12.0"><tspan font-weight="700">Output:</tspan> 119,992 annotated reps covering 2.77M proteins</text><rect x="508" y="449" width="428" height="166" rx="10" ry="10" fill="#000000" fill-opacity="0.06"/>
+<rect x="506" y="446" width="428" height="166" rx="10" ry="10" fill="#FFFFFF" stroke="#009E73" stroke-width="2.0"/>
+<path d="M 516,446 H 924 Q 934,446 934,456 V 476 H 506 V 456 Q 506,446 516,446 Z" fill="#009E73"/>
+<text x="518" y="467" fill="#FFFFFF" font-size="13.5" font-weight="700">B2. Formal Enrichment &amp; MGE Ablation (Fig. 3)</text>
+<text x="518" y="496" fill="#1A202C" font-size="11.9"><tspan font-weight="700">eggNOG-mapper v2.1.3:</tspan> full background (default seed cutoffs)</text>
+<text x="518" y="513.0" fill="#1A202C" font-size="11.9"><tspan font-weight="700">Overrepresentation:</tspan> Fisher's exact + BH-FDR vs. single-copy</text>
+<text x="518" y="530.0" fill="#1A202C" font-size="11.9"><tspan font-weight="700">Curated Pfam-MGE lexicon:</tspan> Tnp/Int/Rec/Phage Pfams only</text>
+<text x="518" y="547.0" fill="#1A202C" font-size="11.9"><tspan font-weight="700">  (Removes HTH &amp; plasmid regex false positives;</tspan> COG K clean)</text>
+<text x="518" y="564.0" fill="#1A202C" font-size="11.9"><tspan font-weight="700">Consolidated Pfams:</tspan> redundant Tnp/IS merged (Fig. 3b)</text>
+<text x="518" y="581.0" fill="#1A202C" font-size="11.9"><tspan font-weight="700">Full MGE ablation (57,037 prots):</tspan> 3/5 (40%) &amp; 1/5 (90%)</text>
+<text x="518" y="598.0" fill="#1A202C" font-size="11.9"><tspan font-weight="700">  FDR outliers lose status;</tspan> global PGLS scaling intact (Fig. 3c)</text><rect x="508" y="638" width="428" height="192" rx="10" ry="10" fill="#000000" fill-opacity="0.06"/>
+<rect x="506" y="635" width="428" height="192" rx="10" ry="10" fill="#FFFFFF" stroke="#009E73" stroke-width="2.0"/>
+<path d="M 516,635 H 924 Q 934,635 934,645 V 665 H 506 V 645 Q 506,635 516,635 Z" fill="#009E73"/>
+<text x="518" y="656" fill="#FFFFFF" font-size="13.5" font-weight="700">B3. Paralogs vs. Xenologs &amp; Divergence (Fig. 4)</text>
+<text x="518" y="685" fill="#1A202C" font-size="11.8"><tspan font-weight="700">Layer 1 (DIAMOND HGT):</tspan> clade-exclusion Alien Index vs. eggNOG</text>
+<text x="518" y="702.0" fill="#1A202C" font-size="11.8"><tspan font-weight="700">  75,246 prots (197 spp.):</tspan> 16.6% (SC) → 26.1% (90% non-Tnp)</text>
+<text x="518" y="719.0" fill="#1A202C" font-size="11.8"><tspan font-weight="700">Layer 2 (Composition/Context):</tspan> 2.92M non-Tnp proteins</text>
+<text x="518" y="736.0" fill="#1A202C" font-size="11.8"><tspan font-weight="700">  90% vs. SC:</tspan> |ΔGC| +81%, ≤5 ORFs of Tnp 3.0× (10.3%)</text>
+<text x="518" y="753.0" fill="#1A202C" font-size="11.8"><tspan font-weight="700">Layer 3 (ML Trees &amp; dS):</tspan> 180 IQ-TREE 3 trees (1,661 pairs)</text>
+<text x="518" y="770.0" fill="#1A202C" font-size="11.8"><tspan font-weight="700">  dS (1,556 pairs, 60 closed):</tspan> 90% med=0.050 vs 70–89% 0.789</text>
+<text x="518" y="787.0" fill="#1A202C" font-size="11.8"><tspan font-weight="700">Layer 4 (Pangenomes):</tspan> top 10 species (304 genomes)</text>
+<text x="518" y="804.0" fill="#1A202C" font-size="11.8"><tspan font-weight="700">  40-69% = Core;</tspan> 90% non-Tnp = Accessory (OR 2.2–15.1×)</text><line x1="720" y1="423" x2="720" y2="443" stroke="#009E73" stroke-width="2.2" marker-end="url(#arrow-teal)"/><line x1="720" y1="612" x2="720" y2="632" stroke="#009E73" stroke-width="2.2" marker-end="url(#arrow-teal)"/><polyline points="466,528 486,528 486,528 503,528" fill="none" stroke="#475569" stroke-width="1.8" stroke-linejoin="round" stroke-dasharray="6,4" marker-end="url(#arrow-slate)"/><rect x="960" y="274" width="456" height="568" rx="12" ry="12" fill="#FEF5EE" stroke="#D55E00" stroke-width="2.0"/><text x="974" y="297" fill="#9A3E00" font-size="13.5" font-weight="700">TRACK C — TRANSPOSASES &amp; INTER-DOMAIN HGT</text><rect x="976" y="312" width="428" height="114" rx="10" ry="10" fill="#000000" fill-opacity="0.06"/>
+<rect x="974" y="309" width="428" height="114" rx="10" ry="10" fill="#FFFFFF" stroke="#D55E00" stroke-width="2.0"/>
+<path d="M 984,309 H 1392 Q 1402,309 1402,319 V 339 H 974 V 319 Q 974,309 984,309 Z" fill="#D55E00"/>
+<text x="986" y="330" fill="#FFFFFF" font-size="13.5" font-weight="700">C1. Curated Transposase Reference Catalogue</text>
+<text x="986" y="359" fill="#1A202C" font-size="12.0"><tspan font-weight="700">Source:</tspan> 10,657 seed proteins (TnCentral + ISfinder)</text>
+<text x="986" y="376.2" fill="#1A202C" font-size="12.0"><tspan font-weight="700">Clustering:</tspan> MMseqs2 40% id → 2,086 Tnp reference families</text>
+<text x="986" y="393.4" fill="#1A202C" font-size="12.0"><tspan font-weight="700">Accounting:</tspan> 1,617 Bac-only, 184 Arc-only, 95 Shared,</text>
+<text x="986" y="410.59999999999997" fill="#1A202C" font-size="12.0"><tspan font-weight="700">  190 no-hit</tspan> above strict bidirectional cutoff (= 2,086)</text><rect x="976" y="449" width="428" height="152" rx="10" ry="10" fill="#000000" fill-opacity="0.06"/>
+<rect x="974" y="446" width="428" height="152" rx="10" ry="10" fill="#FFFFFF" stroke="#D55E00" stroke-width="2.0"/>
+<path d="M 984,446 H 1392 Q 1402,446 1402,456 V 476 H 974 V 456 Q 974,446 984,446 Z" fill="#D55E00"/>
+<text x="986" y="467" fill="#FFFFFF" font-size="13.5" font-weight="700">C2. Uncapped Cross-Domain DIAMOND Search</text>
+<text x="986" y="496" fill="#1A202C" font-size="11.9"><tspan font-weight="700">Uncapped search:</tspan> --max-target-seqs 0 (no 500-hit cap)</text>
+<text x="986" y="513.0" fill="#1A202C" font-size="11.9"><tspan font-weight="700">Strict filter:</tspan> --id 40 --query-cover 70 --subject-cover 70</text>
+<text x="986" y="530.0" fill="#1A202C" font-size="11.9"><tspan font-weight="700">Unique mapping:</tspan> 1 best-hit per protein (no WP_ ambiguity)</text>
+<text x="986" y="547.0" fill="#1A202C" font-size="11.9"><tspan font-weight="700">Panel:</tspan> 978 Archaea (805 w/ Tnp) vs. 4,445 eggNOG v5</text>
+<text x="986" y="564.0" fill="#1A202C" font-size="11.9"><tspan font-weight="700">  Bacteria (3,949 w/ Tnp;</tspan> 79,724 bacterial Tnp proteins)</text>
+<text x="986" y="581.0" fill="#1A202C" font-size="11.9"><tspan font-weight="700">Table 4:</tspan> domain-normalized prevalence + Fisher BH-FDR</text><rect x="976" y="624" width="428" height="206" rx="10" ry="10" fill="#000000" fill-opacity="0.06"/>
+<rect x="974" y="621" width="428" height="206" rx="10" ry="10" fill="#FFFFFF" stroke="#D55E00" stroke-width="2.0"/>
+<path d="M 984,621 H 1392 Q 1402,621 1402,631 V 651 H 974 V 631 Q 974,621 984,621 Z" fill="#D55E00"/>
+<text x="986" y="642" fill="#FFFFFF" font-size="13.5" font-weight="700">C3. Ordination, ML HGT Trees &amp; Pairwise ID (Fig. 5)</text>
+<text x="986" y="671" fill="#1A202C" font-size="11.8"><tspan font-weight="700">Community structure (Fig. 5a):</tspan> Bray-Curtis PCoA +</text>
+<text x="986" y="688.1" fill="#1A202C" font-size="11.8"><tspan font-weight="700">  PERMANOVA &amp; betadisper()</tspan> (Domain R²=0.0185 vs Phyla 0.103)</text>
+<text x="986" y="705.2" fill="#1A202C" font-size="11.8"><tspan font-weight="700">Inter-domain HGT test (Fig. 5b):</tspan> Top 12 shared Tnp families</text>
+<text x="986" y="722.3000000000001" fill="#1A202C" font-size="11.8"><tspan font-weight="700">  Max Arc-vs-Bac identity +</tspan> IQ-TREE 3 (LG+G, 1,000 UFBoot)</text>
+<text x="986" y="739.4000000000001" fill="#1A202C" font-size="11.8"><tspan font-weight="700">  Result:</tspan> 8/12 families HGT-supported (UFBoot ≥ 80%),</text>
+<text x="986" y="756.5000000000001" fill="#1A202C" font-size="11.8"><tspan font-weight="700">  e.g. tnp_6437 (80.9%), tnp_8744 (74.6%);</tspan> 4/12 ancient</text>
+<text x="986" y="773.6000000000001" fill="#1A202C" font-size="11.8"><tspan font-weight="700">True intra-genomic pairwise ID (Fig. 5c–d, Table 3):</tspan></text>
+<text x="986" y="790.7000000000002" fill="#1A202C" font-size="11.8"><tspan font-weight="700">  Closed N. gelatinilyticum (chr+2 pls) &amp; T. bergensis</tspan></text><line x1="1188" y1="423" x2="1188" y2="443" stroke="#D55E00" stroke-width="2.2" marker-end="url(#arrow-orange)"/><line x1="1188" y1="598" x2="1188" y2="618" stroke="#D55E00" stroke-width="2.2" marker-end="url(#arrow-orange)"/><polyline points="974,528 954,528 954,710 937,710" fill="none" stroke="#475569" stroke-width="1.8" stroke-linejoin="round" stroke-dasharray="6,4" marker-end="url(#arrow-slate)"/><rect x="24" y="854" width="1392" height="56" rx="8" ry="8" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.2"/><text x="40" y="877" fill="#1E293B" font-size="12.2"><tspan font-weight="700">Reproducibility &amp; Anti-Inflation Safeguard:</tspan>&#160;Strain redundancy is eliminated in Stage 1 (GTDB v232 species dereplication + TreeCluster sensitivity across t = 0.05–0.30). Intergenomic orthology is strictly</text><text x="40" y="896" fill="#1E293B" font-size="12.2">isolated from intragenomic counts: Track A relies solely on per-genome self-clustering, Track B uses global clusters exclusively for annotation/xenology, and dashed arrows denote cross-track feature links.</text>
+</svg>

@@ -1,0 +1,979 @@
+GCF_ID	phylum	class	species	ncbi_assembly_level	in_closed_only	total_proteome	mge_total	nomge_proteome	ex40	mc40	mge_in_mc40	mge_frac_mc40	nomge_ex40	nomge_mc40	ex70	mc70	mge_in_mc70	mge_frac_mc70	nomge_ex70	nomge_mc70	ex90	mc90	mge_in_mc90	mge_frac_mc90	nomge_ex90	nomge_mc90
+GCF_000007185	p__JAADCQ01	c__Methanopyri	s__Methanopyrus kandleri	Complete Genome	TRUE	1814	8	1806	55	94	0	0.0	55	94	15	19	0	0.0	15	19	0	0	0	0.0	0	0
+GCF_000007225	p__Thermoproteota	c__Thermoprotei	s__Pyrobaculum aerophilum	Complete Genome	TRUE	2631	19	2612	201	316	4	1.266	198	311	60	93	2	2.151	59	91	24	41	2	4.878	23	39
+GCF_000007305	p__Methanobacteriota_B	c__Thermococci	s__Pyrococcus furiosus	Complete Genome	TRUE	2102	57	2045	142	234	31	13.248	114	203	41	57	31	54.386	13	26	28	35	31	88.571	2	4
+GCF_000007345	p__Halobacteriota	c__Methanosarcinia	s__Methanosarcina acetivorans	Complete Genome	TRUE	4884	276	4608	922	1399	199	14.224	760	1198	395	599	184	30.718	245	413	223	303	179	59.076	80	123
+GCF_000008265	p__Thermoplasmatota	c__Thermoplasmata	s__Picrophilus oshimae	Complete Genome	TRUE	1599	11	1588	46	86	0	0.0	46	86	4	8	0	0.0	4	8	1	2	0	0.0	1	2
+GCF_000008645	p__Methanobacteriota	c__Methanobacteria	s__Methanothermobacter thermautotrophicus	Complete Genome	TRUE	1876	22	1854	78	145	6	4.138	75	139	17	33	2	6.061	16	31	5	10	0	0.0	5	10
+GCF_000008665	p__Halobacteriota	c__Archaeoglobi	s__Archaeoglobus fulgidus	Complete Genome	TRUE	2518	34	2484	199	331	13	3.927	190	318	45	80	11	13.75	38	69	21	34	8	23.529	16	26
+GCF_000009965	p__Methanobacteriota_B	c__Thermococci	s__Thermococcus kodakarensis	Complete Genome	TRUE	2314	24	2290	142	247	8	3.239	137	239	28	54	3	5.556	26	51	15	30	0	0.0	15	30
+GCF_000011005	p__Halobacteriota	c__Methanocellia	s__Methanocella paludicola	Complete Genome	TRUE	3055	47	3008	348	604	24	3.974	332	580	72	125	21	16.8	59	104	25	47	12	25.532	18	35
+GCF_000011085	p__Halobacteriota	c__Halobacteria	s__Haloarcula marismortui	Complete Genome	TRUE	4453	124	4329	528	895	61	6.816	488	833	125	218	45	20.642	97	172	51	88	29	32.955	32	59
+GCF_000011105	p__Methanobacteriota_B	c__Thermococci	s__Pyrococcus horikoshii	Complete Genome	TRUE	1881	16	1865	87	148	2	1.351	86	146	6	12	2	16.667	5	10	3	6	2	33.333	2	4
+GCF_000011125	p__Thermoproteota	c__Thermoprotei_A	s__Aeropyrum pernix	Complete Genome	TRUE	1718	15	1703	55	92	1	1.087	54	90	6	10	0	0.0	6	10	4	7	0	0.0	4	7
+GCF_000011185	p__Thermoplasmatota	c__Thermoplasmata	s__Thermoplasma volcanium	Complete Genome	TRUE	1635	62	1573	39	76	15	19.737	31	61	16	31	13	41.935	9	18	10	19	11	57.895	4	8
+GCF_000011205	p__Thermoproteota	c__Thermoprotei_A	s__Sulfurisphaera tokodaii	Complete Genome	TRUE	3005	137	2868	261	434	94	21.659	189	335	83	128	84	65.625	21	40	61	90	71	78.889	9	17
+GCF_000012285	p__Thermoproteota	c__Thermoprotei_A	s__Sulfolobus acidocaldarius	Complete Genome	TRUE	2355	22	2333	115	212	2	0.943	114	210	13	26	2	7.692	12	24	3	6	2	33.333	2	4
+GCF_000012545	p__Methanobacteriota	c__Methanobacteria	s__Methanosphaera stadtmanae	Complete Genome	TRUE	1552	36	1516	87	153	9	5.882	82	144	16	27	4	14.815	14	23	8	13	0	0.0	8	13
+GCF_000013445	p__Halobacteriota	c__Methanomicrobia	s__Methanospirillum hungatei	Complete Genome	TRUE	3415	106	3309	393	622	69	11.093	338	553	128	187	62	33.155	79	125	87	118	58	49.153	41	60
+GCF_000013725	p__Halobacteriota	c__Methanosarcinia	s__Methanococcoides burtonii	Complete Genome	TRUE	2616	151	2465	253	396	101	25.505	169	295	135	193	100	51.813	52	93	100	134	89	66.418	27	45
+GCF_000014945	p__Halobacteriota	c__Methanosarcinia	s__Methanothrix_B thermoacetophila	Complete Genome	TRUE	1810	38	1772	103	163	19	11.656	87	144	44	63	19	30.159	28	44	33	44	19	43.182	17	25
+GCF_000015145	p__Thermoproteota	c__Thermoprotei_A	s__Hyperthermus butylicus	Complete Genome	TRUE	1828	6	1822	51	96	1	1.042	50	94	2	4	0	0.0	2	4	2	4	0	0.0	2	4
+GCF_000015205	p__Thermoproteota	c__Thermoprotei	s__Pyrobaculum islandicum	Complete Genome	TRUE	2176	93	2083	153	244	63	25.82	102	178	71	105	54	51.429	30	50	14	24	4	16.667	12	20
+GCF_000015225	p__Thermoproteota	c__Thermoprotei	s__Thermofilum pendens	Complete Genome	TRUE	1931	9	1922	110	172	1	0.581	109	170	32	41	0	0.0	32	41	4	6	0	0.0	4	6
+GCF_000015765	p__Halobacteriota	c__Methanomicrobia	s__Methanocorpusculum labreanum	Complete Genome	TRUE	1816	13	1803	129	227	0	0.0	129	227	40	69	0	0.0	40	69	18	28	0	0.0	18	28
+GCF_000015805	p__Thermoproteota	c__Thermoprotei	s__Pyrobaculum calidifontis	Complete Genome	TRUE	2292	14	2278	148	242	0	0.0	148	242	26	43	0	0.0	26	43	4	7	0	0.0	4	7
+GCF_000015825	p__Halobacteriota	c__Methanomicrobia	s__Methanoculleus marisnigri	Complete Genome	TRUE	2481	21	2460	215	394	7	1.777	211	387	46	87	5	5.747	43	82	16	32	4	12.5	14	28
+GCF_000015945	p__Thermoproteota	c__Thermoprotei_A	s__Staphylothermus marinus	Complete Genome	TRUE	1659	16	1643	44	75	5	6.667	40	69	3	4	4	100.0	0	0	0	0	0	0.0	0	0
+GCF_000016125	p__AGJL01	c__Methanococci	s__Methanococcus maripaludis_D	Complete Genome	TRUE	1888	20	1868	129	228	10	4.386	123	218	36	68	2	2.941	35	66	11	22	2	9.091	10	20
+GCF_000016385	p__Thermoproteota	c__Thermoprotei	s__Pyrobaculum arsenaticum	Complete Genome	TRUE	2490	16	2474	161	271	1	0.369	160	269	31	51	0	0.0	31	51	6	12	0	0.0	6	12
+GCF_000016525	p__Methanobacteriota	c__Methanobacteria	s__Methanocatella smithii	Complete Genome	TRUE	1782	47	1735	95	164	14	8.537	86	150	24	35	10	28.571	17	25	17	22	10	45.455	10	12
+GCF_000016605	p__Thermoproteota	c__Thermoprotei_A	s__Metallosphaera sedula	Complete Genome	TRUE	2391	40	2351	95	179	2	1.117	94	177	6	12	2	16.667	5	10	0	0	0	0.0	0	0
+GCF_000017165	p__AGJL01	c__Methanococci	s__Methanococcus vannielii	Complete Genome	TRUE	1746	13	1733	102	180	3	1.667	100	177	32	53	0	0.0	32	53	25	40	0	0.0	25	40
+GCF_000017185	p__AGJL01	c__Methanococci	s__Methanofervidicoccus aeolicus	Complete Genome	TRUE	1525	17	1508	69	126	4	3.175	66	121	20	37	4	10.811	17	32	6	10	3	30.0	4	7
+GCF_000017625	p__Halobacteriota	c__Methanomicrobia	s__Methanoregula boonei	Complete Genome	TRUE	2527	18	2509	219	383	0	0.0	219	383	49	95	0	0.0	49	95	5	10	0	0.0	5	10
+GCF_000017945	p__Thermoproteota	c__Thermoprotei_A	s__Ignicoccus hospitalis	Complete Genome	TRUE	1490	12	1478	26	52	1	1.923	25	50	3	6	0	0.0	3	6	1	2	0	0.0	1	2
+GCF_000018305	p__Thermoproteota	c__Thermoprotei	s__Caldivirga maquilingensis	Complete Genome	TRUE	2077	23	2054	100	169	0	0.0	100	169	12	24	0	0.0	12	24	4	8	0	0.0	4	8
+GCF_000018365	p__Methanobacteriota_B	c__Thermococci	s__Thermococcus onnurineus	Complete Genome	TRUE	1998	13	1985	117	206	0	0.0	117	206	20	33	0	0.0	20	33	0	0	0	0.0	0	0
+GCF_000018465	p__Thermoproteota	c__Nitrososphaeria	s__Nitrosopumilus maritimus	Complete Genome	TRUE	1947	16	1931	118	207	2	0.966	117	205	26	51	0	0.0	26	51	2	4	0	0.0	2	4
+GCF_000019605	p__Korarchaeota	c__Korarchaeia	s__Korarchaeum cryptofilum	Complete Genome	TRUE	1683	16	1667	82	140	6	4.286	79	134	7	14	6	42.857	4	8	3	6	4	66.667	1	2
+GCF_000019805	p__Thermoproteota	c__Thermoprotei	s__Pyrobaculum neutrophilum	Complete Genome	TRUE	2051	18	2033	109	188	6	3.191	105	181	21	35	5	14.286	18	30	7	11	0	0.0	7	11
+GCF_000020905	p__Thermoproteota	c__Thermoprotei_A	s__Desulfurococcus amylolyticus	Complete Genome	TRUE	1434	30	1404	45	77	15	19.481	32	61	13	16	14	87.5	1	2	8	12	10	83.333	1	2
+GCF_000021965	p__Halobacteriota	c__Methanomicrobia	s__Methanosphaerula palustris	Complete Genome	TRUE	2779	43	2736	267	458	17	3.712	255	438	80	143	16	11.189	71	127	17	34	4	11.765	15	30
+GCF_000022205	p__Halobacteriota	c__Halobacteria	s__Halorubrum lacusprofundi	Complete Genome	TRUE	3643	163	3480	441	694	114	16.427	345	579	187	285	103	36.14	106	181	107	159	89	55.975	37	69
+GCF_000022365	p__Methanobacteriota_B	c__Thermococci	s__Thermococcus gammatolerans	Complete Genome	TRUE	2175	12	2163	126	217	0	0.0	126	217	7	14	0	0.0	7	14	0	0	0	0.0	0	0
+GCF_000022485	p__Thermoproteota	c__Thermoprotei_A	s__Saccharolobus islandicus	Complete Genome	TRUE	3256	333	2923	402	599	255	42.571	194	339	232	310	227	73.226	49	81	182	232	192	82.759	25	40
+GCF_000022545	p__Methanobacteriota_B	c__Thermococci	s__Thermococcus_A sibiricus	Complete Genome	TRUE	2021	34	1987	118	210	17	8.095	109	193	13	25	13	52.0	6	12	5	10	8	80.0	1	2
+GCF_000023945	p__Halobacteriota	c__Halobacteria	s__Halorhabdus utahensis	Complete Genome	TRUE	3043	38	3005	224	392	11	2.806	217	381	33	60	5	8.333	30	55	7	13	0	0.0	7	13
+GCF_000023965	p__Halobacteriota	c__Halobacteria	s__Halomicrobium mukohataei	Complete Genome	TRUE	3386	62	3324	286	500	24	4.8	271	475	49	89	13	14.607	41	76	23	42	11	26.19	16	31
+GCF_000023985	p__AGJL01	c__Methanococci	s__Methanocaldococcus fervens	Complete Genome	TRUE	1640	17	1623	48	90	2	2.222	47	88	9	17	0	0.0	9	17	4	8	0	0.0	4	8
+GCF_000024185	p__Methanobacteriota	c__Methanobacteria	s__Methanobrevibacter ruminantium	Complete Genome	TRUE	2199	46	2153	165	282	20	7.092	151	262	35	60	17	28.333	23	43	18	29	15	51.724	7	14
+GCF_000024625	p__AGJL01	c__Methanococci	s__Methanocaldococcus vulcanius	Complete Genome	TRUE	1761	13	1748	80	146	0	0.0	80	146	17	33	0	0.0	17	33	10	20	0	0.0	10	20
+GCF_000025285	p__Halobacteriota	c__Archaeoglobi	s__Archaeoglobus_B profundus	Complete Genome	TRUE	1873	46	1827	72	136	9	6.618	66	127	21	41	4	9.756	19	37	5	10	0	0.0	5	10
+GCF_000025325	p__Halobacteriota	c__Halobacteria	s__Haloterrigena turkmenica	Complete Genome	TRUE	5224	82	5142	946	1496	29	1.939	926	1465	180	322	15	4.658	171	307	42	79	8	10.127	37	71
+GCF_000025505	p__Halobacteriota	c__Archaeoglobi	s__Ferroglobus placidus	Complete Genome	TRUE	2599	51	2548	166	276	25	9.058	145	251	41	58	23	39.655	21	35	32	41	22	53.659	13	19
+GCF_000025525	p__AGJL01	c__Methanococci	s__Methanocaldococcus sp000025525	Complete Genome	TRUE	1875	24	1851	109	190	7	3.684	105	183	36	64	6	9.375	33	58	10	19	2	10.526	9	17
+GCF_000025625	p__Halobacteriota	c__Halobacteria	s__Natrialba magadii	Complete Genome	TRUE	4317	109	4208	512	853	54	6.331	476	797	91	159	39	24.528	66	119	28	49	25	51.02	14	24
+GCF_000025665	p__Thermoplasmatota	c__Thermoplasmata	s__Aciduliprofundum boonei	Complete Genome	TRUE	1558	23	1535	64	108	10	9.259	55	98	15	22	10	45.455	6	12	9	12	8	66.667	2	4
+GCF_000025685	p__Halobacteriota	c__Halobacteria	s__Haloferax volcanii	Complete Genome	TRUE	4026	147	3879	523	826	101	12.228	441	723	139	209	76	36.364	72	132	83	112	73	65.179	20	39
+GCF_000025865	p__Halobacteriota	c__Methanosarcinia	s__Methanohalophilus mahii	Complete Genome	TRUE	2012	27	1985	120	213	10	4.695	114	203	22	41	10	24.39	16	31	14	27	6	22.222	11	21
+GCF_000026045	p__Halobacteriota	c__Halobacteria	s__Natronomonas pharaonis	Complete Genome	TRUE	2849	62	2787	286	501	40	7.984	256	461	79	149	22	14.765	67	127	52	103	17	16.505	43	86
+GCF_000063445	p__Halobacteriota	c__Methanocellia	s__Methanocella_A arvoryzae	Complete Genome	TRUE	3117	47	3070	305	532	30	5.639	281	501	59	102	26	25.49	40	76	39	67	25	37.313	22	42
+GCF_000091665	p__AGJL01	c__Methanococci	s__Methanocaldococcus jannaschii	Complete Genome	TRUE	1877	28	1849	92	155	6	3.871	89	149	30	51	6	11.765	27	45	11	20	6	30.0	8	14
+GCF_000092185	p__Thermoproteota	c__Thermoprotei_A	s__Thermosphaera aggregans	Complete Genome	TRUE	1415	16	1399	27	50	0	0.0	27	50	1	2	0	0.0	1	2	0	0	0	0.0	0	0
+GCF_000092305	p__AGJL01	c__Methanococci	s__Methanocaldococcus infernus	Complete Genome	TRUE	1474	15	1459	60	102	4	3.922	58	98	15	26	4	15.385	13	22	6	12	4	33.333	4	8
+GCF_000092465	p__Thermoproteota	c__Thermoprotei_A	s__Staphylothermus hellenicus	Complete Genome	TRUE	1646	23	1623	33	54	6	11.111	30	48	1	2	2	100.0	0	0	0	0	0	0.0	0	0
+GCF_000144915	p__Thermoproteota	c__Thermoprotei_A	s__Acidilobus saccharovorans	Complete Genome	TRUE	1502	9	1493	49	88	1	1.136	48	86	6	12	0	0.0	6	12	0	0	0	0.0	0	0
+GCF_000145295	p__Methanobacteriota	c__Methanobacteria	s__Methanothermobacter marburgensis	Complete Genome	TRUE	1750	17	1733	75	141	0	0.0	75	141	16	31	0	0.0	16	31	2	4	0	0.0	2	4
+GCF_000147875	p__Halobacteriota	c__Methanomicrobia	s__Methanolacinia petrolearia	Complete Genome	TRUE	2821	34	2787	287	481	7	1.455	281	473	70	128	6	4.688	65	122	23	43	6	13.953	19	37
+GCF_000148385	p__Thermoproteota	c__Thermoprotei	s__Vulcanisaeta distributa	Complete Genome	TRUE	2570	15	2555	154	248	0	0.0	154	248	13	19	0	0.0	13	19	2	3	0	0.0	2	3
+GCF_000151105	p__Methanobacteriota_B	c__Thermococci	s__Thermococcus_B barophilus	Complete Genome	TRUE	2228	21	2207	127	225	4	1.778	125	221	9	17	4	23.529	7	13	3	5	0	0.0	3	5
+GCF_000151205	p__Methanobacteriota_B	c__Thermococci	s__Thermococcus sp000151205	Complete Genome	TRUE	2274	12	2262	175	296	0	0.0	175	296	9	18	0	0.0	9	18	2	4	0	0.0	2	4
+GCF_000172995	p__Halobacteriota	c__Halobacteria	s__Halogeometricum borinquense	Complete Genome	TRUE	3954	73	3881	371	629	24	3.816	353	602	45	81	14	17.284	35	66	11	17	11	64.706	3	6
+GCF_000179575	p__AGJL01	c__Methanococci	s__Methanofervidicoccus okinawensis	Complete Genome	TRUE	1665	18	1647	79	128	4	3.125	76	124	27	44	4	9.091	24	40	17	26	4	15.385	14	22
+GCF_000186365	p__Thermoproteota	c__Thermoprotei_A	s__Desulfurococcus mucosus	Complete Genome	TRUE	1373	19	1354	43	74	8	10.811	37	66	7	10	8	80.0	1	2	2	3	3	100.0	0	0
+GCF_000190315	p__Thermoproteota	c__Thermoprotei	s__Vulcanisaeta moutnovskia	Complete Genome	TRUE	2508	28	2480	139	243	7	2.881	134	235	19	33	3	9.091	17	30	6	11	0	0.0	6	11
+GCF_000191585	p__Methanobacteriota	c__Methanobacteria	s__Methanobacterium_B lacus	Complete Genome	TRUE	2522	27	2495	244	420	10	2.381	237	410	39	75	3	4.0	37	72	5	10	2	20.0	4	8
+GCF_000193375	p__Thermoproteota	c__Thermoprotei	s__Thermoproteus uzoniensis_A	Complete Genome	TRUE	2198	14	2184	133	228	1	0.439	132	226	15	28	0	0.0	15	28	5	9	0	0.0	5	9
+GCF_000194625	p__Halobacteriota	c__Archaeoglobi	s__Archaeoglobus_C veneficus	Complete Genome	TRUE	2153	53	2100	139	233	36	15.451	110	197	44	65	36	55.385	15	29	31	43	35	81.395	4	8
+GCF_000195915	p__Thermoplasmatota	c__Thermoplasmata	s__Thermoplasma acidophilum	Complete Genome	TRUE	1570	38	1532	36	70	6	8.571	33	64	6	12	6	50.0	3	6	3	6	2	33.333	2	4
+GCF_000195935	p__Methanobacteriota_B	c__Thermococci	s__Pyrococcus abyssi	Complete Genome	TRUE	1915	19	1896	99	171	0	0.0	99	171	6	12	0	0.0	6	12	2	4	0	0.0	2	4
+GCF_000196655	p__Halobacteriota	c__Methanosarcinia	s__Methanohalobium evestigatum	Complete Genome	TRUE	2403	158	2245	284	444	112	25.225	194	332	142	223	104	46.637	64	119	98	146	91	62.329	29	55
+GCF_000196895	p__Halobacteriota	c__Halobacteria	s__Halalkalicoccus jeotgali	Complete Genome	TRUE	3930	48	3882	524	903	16	1.772	512	884	180	334	15	4.491	170	318	124	244	10	4.098	118	233
+GCF_000204415	p__Halobacteriota	c__Methanosarcinia	s__Methanothrix soehngenii	Complete Genome	TRUE	3049	224	2825	408	628	169	26.911	273	459	190	282	152	53.901	74	130	138	203	145	71.429	30	57
+GCF_000204925	p__Thermoproteota	c__Thermoprotei_A	s__Metallosphaera cuprina	Complete Genome	TRUE	1992	13	1979	69	136	0	0.0	69	136	4	8	0	0.0	4	8	0	0	0	0.0	0	0
+GCF_000211475	p__Methanobacteriota_B	c__Thermococci	s__Pyrococcus sp000211475	Complete Genome	TRUE	2005	24	1981	98	171	2	1.17	97	169	9	17	0	0.0	9	17	1	2	0	0.0	1	2
+GCF_000213215	p__Thermoproteota	c__Thermoprotei_A	s__Acidianus hospitalis	Complete Genome	TRUE	2484	61	2423	156	261	33	12.644	129	227	42	68	25	36.765	23	43	14	23	8	34.783	8	15
+GCF_000214415	p__AGJL01	c__Methanococci	s__Methanotorris igneus	Complete Genome	TRUE	1822	64	1758	158	248	50	20.161	118	198	85	125	48	38.4	47	77	54	78	44	56.41	19	34
+GCF_000214725	p__Methanobacteriota	c__Methanobacteria	s__Methanobacterium_C paludis	Complete Genome	TRUE	2451	29	2422	256	443	11	2.483	248	431	63	119	5	4.202	60	114	14	26	0	0.0	14	26
+GCF_000215995	p__Methanobacteriota_B	c__Thermococci	s__Pyrococcus yayanosii	Complete Genome	TRUE	1882	20	1862	96	177	4	2.26	94	173	15	30	4	13.333	13	26	2	4	0	0.0	2	4
+GCF_000217715	p__Halobacteriota	c__Halobacteria	s__Halopiger xanaduensis	Complete Genome	TRUE	4264	37	4227	556	937	7	0.747	551	928	89	163	0	0.0	89	163	13	23	0	0.0	13	23
+GCF_000217995	p__Halobacteriota	c__Methanosarcinia	s__Methanosalsum zhilinae	Complete Genome	TRUE	2027	39	1988	148	250	19	7.6	136	231	40	72	13	18.056	31	59	17	27	10	37.037	10	17
+GCF_000221185	p__Methanobacteriota_B	c__Thermococci	s__Thermococcus sp000221185	Complete Genome	TRUE	2118	16	2102	126	224	4	1.786	124	220	4	8	0	0.0	4	8	0	0	0	0.0	0	0
+GCF_000223395	p__Thermoproteota	c__Thermoprotei_A	s__Pyrolobus fumarii	Complete Genome	TRUE	2037	9	2028	92	148	0	0.0	92	148	8	14	0	0.0	8	14	1	2	0	0.0	1	2
+GCF_000223905	p__Halobacteriota	c__Halobacteria	s__Haloarcula hispanica	Complete Genome	TRUE	3908	48	3860	409	709	17	2.398	400	691	71	135	15	11.111	63	119	35	68	12	17.647	29	56
+GCF_000226975	p__Halobacteriota	c__Halobacteria	s__Natronobacterium lacisalsi	Complete Genome	TRUE	4253	107	4146	534	905	61	6.74	492	843	94	159	47	29.56	61	112	43	69	41	59.42	14	28
+GCF_000230715	p__Halobacteriota	c__Halobacteria	s__Natronobacterium gregoryi	Complete Genome	TRUE	3762	166	3596	454	736	113	15.353	365	623	121	182	97	53.297	44	85	78	106	90	84.906	8	16
+GCF_000230735	p__Halobacteriota	c__Halobacteria	s__Natrinema pellirubrum	Complete Genome	TRUE	4353	219	4134	706	1140	142	12.456	590	997	256	402	122	30.348	158	280	119	172	103	59.884	39	69
+GCF_000234805	p__Thermoproteota	c__Thermoprotei	s__Pyrobaculum ferrireducens	Complete Genome	TRUE	2804	31	2773	256	420	12	2.857	249	407	56	94	6	6.383	53	88	15	28	0	0.0	15	28
+GCF_000235565	p__Halobacteriota	c__Methanosarcinia	s__Methanocrinis harundinaceus	Complete Genome	TRUE	2481	42	2439	209	343	25	7.289	189	318	56	88	20	22.727	40	68	27	43	14	32.558	16	29
+GCF_000237865	p__Halobacteriota	c__Halobacteria	s__Haloquadratum walsbyi	Complete Genome	TRUE	3095	109	2986	209	361	57	15.789	167	303	63	104	46	44.231	30	58	42	67	43	64.179	12	24
+GCF_000243255	p__Halobacteriota	c__Methanomicrobia	s__Methanoplanus limicola	Chromosome	TRUE	3052	89	2963	293	499	46	9.218	263	453	95	165	40	24.242	69	125	47	85	26	30.588	32	59
+GCF_000243315	p__Thermoproteota	c__Thermoprotei_A	s__Metallosphaera yellowstonensis	Scaffold	FALSE	3330	520	2810	583	813	421	51.784	234	380	409	535	363	67.85	116	167	258	362	235	64.917	84	124
+GCF_000243455	p__AGJL01	c__Methanococci	s__Methanotorris formicicus	Contig	FALSE	2045	99	1946	220	334	67	20.06	172	267	140	195	60	30.769	96	135	108	153	55	35.948	68	98
+GCF_000246985	p__Methanobacteriota_B	c__Thermococci	s__Thermococcus_A litoralis	Complete Genome	TRUE	2497	48	2449	173	283	23	8.127	158	260	48	67	17	25.373	37	50	35	45	12	26.667	28	33
+GCF_000251105	p__Halobacteriota	c__Methanocellia	s__Methanocella conradii	Complete Genome	TRUE	2514	47	2467	205	361	12	3.324	198	348	26	51	5	9.804	23	46	13	26	2	7.692	12	24
+GCF_000253055	p__Thermoproteota	c__Thermoprotei	s__Thermoproteus tenax	Complete Genome	TRUE	2090	22	2068	101	184	7	3.804	97	176	18	34	2	5.882	17	32	10	18	2	11.111	9	16
+GCF_000258425	p__Thermoproteota	c__Thermoprotei_A	s__Fervidicoccus fontis	Complete Genome	TRUE	1354	8	1346	33	63	0	0.0	33	63	4	8	0	0.0	4	8	0	0	0	0.0	0	0
+GCF_000263735	p__Methanobacteriota_B	c__Thermococci	s__Pyrococcus sp000263735	Complete Genome	TRUE	1831	20	1811	85	147	2	1.361	84	145	6	11	0	0.0	6	11	1	2	0	0.0	1	2
+GCF_000264495	p__Thermoproteota	c__Thermoprotei_A	s__Thermogladius calderae	Complete Genome	TRUE	1421	13	1408	42	76	5	6.579	39	70	2	4	2	50.0	1	2	0	0	0	0.0	0	0
+GCF_000265525	p__Methanobacteriota_B	c__Thermococci	s__Thermococcus cleftensis	Complete Genome	TRUE	2074	17	2057	114	204	0	0.0	114	204	4	8	0	0.0	4	8	0	0	0	0.0	0	0
+GCF_000275865	p__Halobacteriota	c__Methanomicrobia	s__Methanofollis liminatans	Chromosome	TRUE	2441	34	2407	187	330	7	2.121	182	322	36	68	0	0.0	36	68	11	20	0	0.0	11	20
+GCF_000281695	p__Halobacteriota	c__Halobacteria	s__Natrinema gari	Complete Genome	TRUE	3805	71	3734	417	696	24	3.448	399	672	83	148	18	12.162	70	130	31	53	13	24.528	21	40
+GCF_000299365	p__Thermoproteota	c__Nitrososphaeria	s__Nitrosopumilus koreensis	Complete Genome	TRUE	2031	9	2022	90	156	0	0.0	90	156	19	35	0	0.0	19	35	1	2	0	0.0	1	2
+GCF_000299395	p__Thermoproteota	c__Nitrososphaeria	s__Nitrosopumilus sediminis	Complete Genome	TRUE	2112	9	2103	128	225	0	0.0	128	225	26	47	0	0.0	26	47	6	12	0	0.0	6	12
+GCF_000300255	p__Thermoplasmatota	c__Thermoplasmata	s__Methanomethylophilus alvi	Complete Genome	TRUE	1636	34	1602	80	138	14	10.145	71	124	11	20	8	40.0	6	12	6	11	7	63.636	2	4
+GCF_000302455	p__Methanobacteriota	c__Methanobacteria	s__Methanobacterium formicicum_A	Contig	FALSE	2536	36	2500	251	432	16	3.704	240	416	34	63	6	9.524	30	57	4	8	2	25.0	3	6
+GCF_000303155	p__Thermoproteota	c__Nitrososphaeria	s__Nitrososphaera gargensis	Complete Genome	TRUE	3768	139	3629	384	659	69	10.47	334	588	138	243	46	18.93	104	197	65	117	30	25.641	44	87
+GCF_000304355	p__Halobacteriota	c__Methanomicrobia	s__Methanoculleus bourgensis	Complete Genome	TRUE	2674	59	2615	260	451	30	6.652	239	420	69	125	24	19.2	54	101	21	39	17	43.59	11	22
+GCF_000306765	p__Halobacteriota	c__Halobacteria	s__Haloferax mediterranei	Complete Genome	TRUE	3954	59	3895	414	698	16	2.292	404	681	53	97	9	9.278	48	88	13	24	7	29.167	9	17
+GCF_000308215	p__Thermoplasmatota	c__Thermoplasmata	s__Methanomassiliicoccus luminyensis	Contig	FALSE	2607	32	2575	215	362	14	3.867	208	348	31	56	6	10.714	28	50	5	10	2	20.0	4	8
+GCF_000317795	p__Thermoproteota	c__Thermoprotei_A	s__Caldisphaera lagunensis	Complete Genome	TRUE	1525	16	1509	48	84	0	0.0	48	84	16	28	0	0.0	16	28	7	14	0	0.0	7	14
+GCF_000327485	p__Halobacteriota	c__Methanomicrobia	s__Methanoregula formicica	Complete Genome	TRUE	2880	22	2858	257	455	4	0.879	255	451	56	106	2	1.887	55	104	11	21	2	9.524	10	19
+GCF_000327505	p__Thermoplasmatota	c__Thermoplasmata	s__Aciduliprofundum sp000327505	Complete Genome	TRUE	1534	18	1516	79	149	4	2.685	77	145	33	66	4	6.061	31	62	31	62	4	6.452	29	58
+GCF_000328525	p__Halobacteriota	c__Halobacteria	s__Halovivax ruber	Complete Genome	TRUE	3132	29	3103	277	462	5	1.082	274	456	39	65	0	0.0	39	65	4	8	0	0.0	4	8
+GCF_000328665	p__Halobacteriota	c__Methanosarcinia	s__Methanomethylovorans hollandica	Complete Genome	TRUE	2638	85	2553	207	348	50	14.368	174	298	54	96	42	43.75	28	54	28	50	32	64.0	9	18
+GCF_000328685	p__Halobacteriota	c__Halobacteria	s__Natronococcus occultus	Complete Genome	TRUE	4301	78	4223	661	1087	29	2.668	640	1057	87	153	11	7.19	80	142	10	20	6	30.0	7	14
+GCF_000334895	p__Halobacteriota	c__Halobacteria	s__Halococcus agarilyticus	Contig	FALSE	3475	63	3412	387	639	16	2.504	377	622	35	66	8	12.121	31	58	11	22	2	9.091	10	20
+GCF_000336615	p__Halobacteriota	c__Halobacteria	s__Haloarcula amylolytica	Contig	FALSE	4327	108	4219	476	809	26	3.214	460	782	107	185	16	8.649	98	168	47	80	4	5.0	45	76
+GCF_000336635	p__Halobacteriota	c__Halobacteria	s__Haloarcula japonica	Contig	FALSE	4384	76	4308	518	886	23	2.596	504	862	89	168	14	8.333	81	153	14	27	4	14.815	12	23
+GCF_000336675	p__Halobacteriota	c__Halobacteria	s__Halococcus hamelinensis	Contig	FALSE	3516	44	3472	435	741	14	1.889	425	725	60	117	4	3.419	58	113	8	16	0	0.0	8	16
+GCF_000336715	p__Halobacteriota	c__Halobacteria	s__Halococcus thailandensis	Contig	FALSE	4366	320	4046	715	1163	181	15.563	590	978	295	526	128	24.335	221	397	122	230	64	27.826	88	166
+GCF_000336755	p__Halobacteriota	c__Halobacteria	s__Haloferax elongans	Contig	FALSE	3994	67	3927	366	613	26	4.241	351	586	48	90	8	8.889	43	81	10	18	8	44.444	5	9
+GCF_000336895	p__Halobacteriota	c__Halobacteria	s__Haloarcula argentinensis	Contig	FALSE	4272	46	4226	470	811	8	0.986	464	802	97	176	4	2.273	94	171	21	39	3	7.692	19	36
+GCF_000336915	p__Halobacteriota	c__Halobacteria	s__Halococcus saccharolyticus	Contig	FALSE	3582	58	3524	381	657	16	2.435	372	641	59	113	2	1.77	58	111	11	21	0	0.0	11	21
+GCF_000336995	p__Halobacteriota	c__Halobacteria	s__Halorubrum aidingense	Contig	FALSE	3062	37	3025	230	400	8	2.0	225	392	25	48	2	4.167	24	46	11	22	2	9.091	10	20
+GCF_000337035	p__Halobacteriota	c__Halobacteria	s__Halorubrum coriense	Contig	FALSE	3623	91	3532	343	579	35	6.045	320	543	86	153	19	12.418	75	134	33	59	11	18.644	27	48
+GCF_000337095	p__Halobacteriota	c__Halobacteria	s__Halogeometricum pallidum	Contig	FALSE	4349	78	4271	624	1020	39	3.824	598	981	123	224	18	8.036	114	206	27	53	10	18.868	22	43
+GCF_000337135	p__Halobacteriota	c__Halobacteria	s__Natrialba chahannaoensis	Contig	FALSE	4262	117	4145	488	812	47	5.788	455	764	117	200	28	14.0	99	172	51	85	17	20.0	39	68
+GCF_000337195	p__Halobacteriota	c__Halobacteria	s__Natrinema versiforme	Contig	FALSE	4285	104	4181	516	871	41	4.707	489	830	107	193	20	10.363	96	173	25	48	15	31.25	17	33
+GCF_000337215	p__Halobacteriota	c__Halobacteria	s__Natronolimnohabitans innermongolicus	Contig	FALSE	4467	71	4396	666	1082	23	2.126	649	1057	73	138	9	6.522	68	129	14	27	4	14.815	12	23
+GCF_000337355	p__Halobacteriota	c__Halobacteria	s__Halorubrum kocurii	Contig	FALSE	3571	94	3477	326	558	46	8.244	294	512	60	112	19	16.964	50	93	15	29	8	27.586	11	21
+GCF_000337375	p__Halobacteriota	c__Halobacteria	s__Halorubrum lipolyticum	Contig	FALSE	3308	45	3263	256	449	11	2.45	249	438	23	44	2	4.545	22	42	1	2	0	0.0	1	2
+GCF_000337415	p__Halobacteriota	c__Halobacteria	s__Halorubrum tebenquichense	Contig	FALSE	3354	64	3290	297	504	24	4.762	282	479	59	103	17	16.505	49	86	18	32	10	31.25	13	22
+GCF_000337475	p__Halobacteriota	c__Halobacteria	s__Natrinema limicola	Contig	FALSE	3657	91	3566	405	699	29	4.149	387	667	95	173	15	8.671	87	158	39	75	8	10.667	35	67
+GCF_000337495	p__Halobacteriota	c__Halobacteria	s__Haloterrigena salina	Contig	FALSE	4652	42	4610	664	1107	13	1.174	655	1092	92	170	0	0.0	92	170	8	15	0	0.0	8	15
+GCF_000337515	p__Halobacteriota	c__Halobacteria	s__Halovivax asiaticus	Contig	FALSE	3215	28	3187	274	469	4	0.853	271	463	26	40	0	0.0	26	40	0	0	0	0.0	0	0
+GCF_000337555	p__Halobacteriota	c__Halobacteria	s__Natrialba asiatica	Contig	FALSE	4319	48	4271	489	812	14	1.724	477	797	64	117	2	1.709	63	115	13	25	2	8.0	12	23
+GCF_000337575	p__Halobacteriota	c__Halobacteria	s__Natrialba hulunbeirensis	Contig	FALSE	3984	73	3911	412	694	23	3.314	398	671	51	98	10	10.204	46	88	11	21	4	19.048	9	17
+GCF_000337595	p__Halobacteriota	c__Halobacteria	s__Natrialba taiwanensis	Contig	FALSE	4604	166	4438	573	951	75	7.886	524	875	88	161	40	24.845	65	121	17	30	15	50.0	9	15
+GCF_000337675	p__Halobacteriota	c__Halobacteria	s__Natronococcus amylolyticus	Contig	FALSE	4459	64	4395	685	1137	32	2.814	665	1104	108	192	11	5.729	102	181	19	37	4	10.811	17	33
+GCF_000337735	p__Halobacteriota	c__Halobacteria	s__Natronorubrum sulfidifaciens	Contig	FALSE	3516	45	3471	343	579	8	1.382	338	570	42	79	0	0.0	42	79	7	13	0	0.0	7	13
+GCF_000337795	p__Halobacteriota	c__Halobacteria	s__Haloferax denitrificans	Contig	FALSE	3809	40	3769	473	788	12	1.523	466	776	66	121	2	1.653	65	119	17	33	0	0.0	17	33
+GCF_000337815	p__Halobacteriota	c__Halobacteria	s__Haloferax mucosum	Contig	FALSE	3454	42	3412	290	499	8	1.603	284	490	29	52	2	3.846	28	50	4	7	2	28.571	3	5
+GCF_000337915	p__Halobacteriota	c__Halobacteria	s__Halorubrum saccharovorum	Contig	FALSE	3353	60	3293	256	454	17	3.744	245	436	46	87	7	8.046	42	80	12	23	3	13.043	10	20
+GCF_000371805	p__AGJL01	c__Methanococci	s__Methanocaldococcus villosus	Contig	FALSE	1379	11	1368	37	69	0	0.0	37	69	6	12	0	0.0	6	12	4	8	0	0.0	4	8
+GCF_000379085	p__Halobacteriota	c__Halobacteria	s__Halomicrobium katesii	Scaffold	FALSE	3669	151	3518	391	641	96	14.977	316	543	129	198	88	44.444	62	110	89	128	83	64.844	27	45
+GCF_000383975	p__Halobacteriota	c__Halobacteria	s__Natronorubrum tibetense	Scaffold	FALSE	4752	88	4664	695	1121	46	4.103	663	1075	97	174	29	16.667	80	145	22	43	18	41.86	13	25
+GCF_000385565	p__Halobacteriota	c__Archaeoglobi	s__Archaeoglobus_A sulfaticallidus	Complete Genome	TRUE	2245	58	2187	121	208	17	8.173	111	191	28	52	12	23.077	21	40	8	16	6	37.5	5	10
+GCF_000403645	p__Halobacteriota	c__Halobacteria	s__Salinarchaeum sp000403645	Complete Genome	TRUE	3105	29	3076	198	351	5	1.425	195	346	19	33	0	0.0	19	33	1	2	0	0.0	1	2
+GCF_000404165	p__Methanobacteriota	c__Methanobacteria	s__Methanarmilla boviskoreani	Complete Genome	TRUE	1702	39	1663	95	166	18	10.843	81	148	20	30	18	60.0	6	12	15	20	18	90.0	1	2
+GCF_000404225	p__Thermoplasmatota	c__Thermoplasmata	s__Methanomassiliicoccus_A intestinalis	Complete Genome	TRUE	1855	21	1834	133	223	5	2.242	130	217	10	20	0	0.0	10	20	5	10	0	0.0	5	10
+GCF_000415985	p__Halobacteriota	c__Halobacteria	s__Haloquadratum walsbyi_B	Scaffold	FALSE	3828	151	3677	303	526	60	11.407	263	460	103	197	16	8.122	95	181	31	61	2	3.279	30	59
+GCF_000427685	p__Halobacteriota	c__Halobacteria	s__Haloplanus natans	Scaffold	FALSE	3969	132	3837	393	664	71	10.693	338	591	67	123	28	22.764	50	94	14	26	8	30.769	9	18
+GCF_000430485	p__Methanobacteriota_B	c__Thermococci	s__Thermococcus_A bergensis	Scaffold	FALSE	2491	174	2317	357	519	139	26.782	244	380	240	317	124	39.117	139	193	193	251	106	42.231	109	145
+GCF_000430905	p__Halobacteriota	c__Methanomicrobia	s__Methanocorpusculum parvum	Scaffold	FALSE	1751	19	1732	102	188	4	2.128	100	184	28	53	4	7.547	26	49	15	28	4	14.286	13	24
+GCF_000446015	p__Thermoproteota	c__Thermoprotei	s__Thermofilum adornatum	Complete Genome	TRUE	1882	10	1872	72	124	0	0.0	72	124	8	15	0	0.0	8	15	3	5	0	0.0	3	5
+GCF_000455345	p__Halobacteriota	c__Halobacteria	s__Halopiger_A goleimassiliensis	Scaffold	FALSE	3853	28	3825	414	706	4	0.567	411	700	36	65	0	0.0	36	65	2	4	0	0.0	2	4
+GCF_000455365	p__Halobacteriota	c__Halobacteria	s__Halopiger_B djelfimassiliensis	Scaffold	FALSE	3729	55	3674	372	631	10	1.585	366	621	38	67	4	5.97	36	63	7	14	2	14.286	6	12
+GCF_000470655	p__Halobacteriota	c__Halobacteria	s__Halorhabdus tiamatea	Complete Genome	TRUE	3161	116	3045	327	541	66	12.2	279	475	99	164	50	30.488	66	114	57	86	48	55.814	25	38
+GCF_000495475	p__Halobacteriota	c__Halobacteria	s__Halobonum tyrrellense	Contig	FALSE	3525	35	3490	378	625	6	0.96	374	618	38	70	2	2.857	37	68	7	13	0	0.0	7	13
+GCF_000504205	p__Halobacteriota	c__Methanosarcinia	s__Methanolobus tindarius	Contig	FALSE	2955	51	2904	280	479	34	7.098	254	445	74	124	28	22.581	51	96	33	46	25	54.348	12	21
+GCF_000517445	p__Methanobacteriota_B	c__Thermococci	s__Thermococcus_B paralvinellae	Complete Genome	TRUE	2136	24	2112	162	279	6	2.151	159	273	27	48	6	12.5	24	42	9	18	0	0.0	9	18
+GCF_000517625	p__Halobacteriota	c__Halobacteria	s__Halostagnicola larsenii	Complete Genome	TRUE	4092	78	4014	574	986	27	2.738	553	957	172	326	15	4.601	163	311	114	225	11	4.889	108	214
+GCF_000529525	p__Methanobacteriota	c__Methanobacteria	s__Methanocatella oralis	Scaffold	FALSE	2312	118	2194	112	204	40	19.608	85	160	29	53	19	35.849	17	33	8	15	7	46.667	4	8
+GCF_000585495	p__Methanobacteriota_B	c__Thermococci	s__Thermococcus nautili	Complete Genome	TRUE	2181	23	2158	135	232	7	3.017	130	225	11	19	7	36.842	6	12	2	4	2	50.0	1	2
+GCF_000591035	p__Thermoproteota	c__Thermoprotei_A	s__Aeropyrum camini	Complete Genome	TRUE	1634	16	1618	40	64	0	0.0	40	64	0	0	0	0.0	0	0	0	0	0	0.0	0	0
+GCF_000591055	p__Halobacteriota	c__Halobacteria	s__Natronomonas moolapensis	Complete Genome	TRUE	2923	121	2802	275	453	77	16.998	213	376	103	162	68	41.975	51	94	62	97	56	57.732	21	41
+GCF_000621965	p__Methanobacteriota	c__Methanobacteria	s__Methanarmilla wolinii	Scaffold	FALSE	1703	49	1654	91	155	23	14.839	73	132	29	41	17	41.463	14	24	16	19	17	89.474	1	2
+GCF_000632495	p__Thermoproteota	c__Thermoprotei_A	s__Acidianus copahuensis	Contig	FALSE	2555	59	2496	160	280	31	11.071	136	248	54	89	30	33.708	31	59	38	65	25	38.462	21	40
+GCF_000685155	p__Halobacteriota	c__Methanosarcinia	s__Methanoperedens nitratireducens	Scaffold	FALSE	3432	51	3381	313	529	16	3.025	303	513	84	153	9	5.882	78	144	18	36	2	5.556	17	34
+GCF_000691865	p__Halobacteriota	c__Methanomicrobia	s__Methanoculleus sp000691865	Contig	FALSE	2802	36	2766	250	448	13	2.902	243	435	97	187	12	6.417	90	175	63	124	8	6.452	59	116
+GCF_000698785	p__Thermoproteota	c__Nitrososphaeria	s__Nitrososphaera viennensis	Complete Genome	TRUE	3015	47	2968	246	423	19	4.492	233	404	52	91	10	10.989	45	81	17	29	10	34.483	10	19
+GCF_000710615	p__Halobacteriota	c__Halobacteria	s__Haladaptatus cibarius	Contig	FALSE	4125	32	4093	485	803	5	0.623	482	797	41	76	0	0.0	41	76	5	9	0	0.0	5	9
+GCF_000711215	p__Halobacteriota	c__Methanomicrobia	s__Methanomicrobium mobile	Contig	FALSE	1630	10	1620	72	130	0	0.0	72	130	11	21	0	0.0	11	21	2	4	0	0.0	2	4
+GCF_000711905	p__Halobacteriota	c__Methanosarcinia	s__Methermicoccus shengliensis	Scaffold	FALSE	1612	21	1591	52	93	0	0.0	52	93	7	12	0	0.0	7	12	4	6	0	0.0	4	6
+GCF_000723185	p__Thermoproteota	c__Nitrososphaeria	s__Nitrosotenuis uzonensis	Contig	FALSE	1921	27	1894	97	163	6	3.681	94	157	12	23	0	0.0	12	23	1	2	0	0.0	1	2
+GCF_000723845	p__Halobacteriota	c__Halobacteria	s__Haloferax prahovense	Scaffold	FALSE	3848	57	3791	433	720	28	3.889	416	691	46	85	7	8.235	42	78	10	19	6	31.579	7	13
+GCF_000725425	p__Methanobacteriota_B	c__Thermococci	s__Palaeococcus pacificus	Complete Genome	TRUE	1991	12	1979	114	201	2	0.995	113	199	6	12	2	16.667	5	10	2	4	0	0.0	2	4
+GCF_000730285	p__Thermoproteota	c__Nitrososphaeria	s__Nitrososphaera evergladensis	Complete Genome	TRUE	3528	38	3490	386	654	10	1.529	380	644	89	167	2	1.198	88	165	26	50	2	4.0	25	48
+GCF_000739065	p__AGJL01	c__Methanococci	s__Methanocaldococcus bathoardescens	Complete Genome	TRUE	1676	24	1652	88	156	12	7.692	79	144	30	49	10	20.408	22	39	15	24	10	41.667	7	14
+GCF_000739555	p__Halobacteriota	c__Halobacteria	s__Halolamina rubra	Contig	FALSE	3123	31	3092	222	386	2	0.518	221	384	13	23	0	0.0	13	23	7	11	0	0.0	7	11
+GCF_000739575	p__Halobacteriota	c__Halobacteria	s__Haloquadratum rufum	Contig	FALSE	3971	116	3855	500	831	64	7.702	458	766	113	205	31	15.122	95	173	32	61	9	14.754	27	52
+GCF_000739595	p__Halobacteriota	c__Halobacteria	s__Halorubrum halophilum	Contig	FALSE	3670	154	3516	404	676	94	13.905	334	581	120	213	69	32.394	78	143	48	86	40	46.512	24	46
+GCF_000744455	p__Methanobacteriota	c__Methanobacteria	s__Methanobacterium_B sp000744455	Contig	FALSE	2622	49	2573	329	531	16	3.013	319	515	122	208	11	5.288	115	197	38	61	0	0.0	38	61
+GCF_000745485	p__Methanobacteriota	c__Methanobacteria	s__Methanobacterium_D veterum	Scaffold	FALSE	3289	53	3236	462	770	21	2.727	446	746	86	156	6	3.846	82	150	7	14	2	14.286	6	12
+GCF_000746205	p__Halobacteriota	c__Halobacteria	s__Halorubrum sp000746205	Scaffold	FALSE	2765	43	2722	214	371	13	3.504	205	357	53	98	6	6.122	50	92	22	44	4	9.091	20	40
+GCF_000755245	p__Halobacteriota	c__Halobacteria	s__Halococcus sediminicola	Contig	FALSE	3907	137	3770	581	964	67	6.95	541	896	190	344	37	10.756	170	307	55	104	21	20.192	43	83
+GCF_000762265	p__Methanobacteriota	c__Methanobacteria	s__Methanobacterium formicicum	Complete Genome	TRUE	2403	54	2349	226	384	33	8.594	200	351	43	71	24	33.803	24	47	19	25	23	92.0	1	2
+GCF_000765475	p__Halobacteriota	c__Methanosarcinia	s__Methanococcoides methylutens	Contig	FALSE	2464	28	2436	193	338	3	0.888	191	335	39	71	3	4.225	37	68	19	33	3	9.091	17	30
+GCF_000769655	p__Methanobacteriota_B	c__Thermococci	s__Thermococcus eurythermalis	Complete Genome	TRUE	2280	31	2249	133	239	15	6.276	123	224	18	32	10	31.25	11	22	2	4	2	50.0	1	2
+GCF_000784355	p__Halobacteriota	c__Methanomicrobia	s__Methanolacinia paynteri	Scaffold	FALSE	2774	30	2744	273	454	8	1.762	269	446	73	130	4	3.077	71	126	25	46	2	4.348	24	44
+GCF_000789255	p__Halobacteriota	c__Archaeoglobi	s__Geoglobus acetivorans_B	Complete Genome	TRUE	2232	39	2193	125	213	12	5.634	114	201	22	35	11	31.429	12	24	15	21	11	52.381	5	10
+GCF_000800805	p__Thermoplasmatota	c__Thermoplasmata	s__Methanoplasma termitum	Complete Genome	TRUE	1419	33	1386	58	101	18	17.822	44	83	20	31	16	51.613	8	15	16	23	16	69.565	4	7
+GCF_000802205	p__Thermoproteota	c__Nitrososphaeria	s__Nitrosocosmicus oleophilus	Complete Genome	TRUE	3739	75	3664	472	755	48	6.358	430	707	189	311	43	13.826	150	268	78	115	42	36.522	40	73
+GCF_000812185	p__Thermoproteota	c__Nitrososphaeria	s__Nitrosopelagicus brevis	Complete Genome	TRUE	1470	6	1464	34	63	0	0.0	34	63	8	16	0	0.0	8	16	2	4	0	0.0	2	4
+GCF_000816105	p__Methanobacteriota_B	c__Thermococci	s__Thermococcus guaymasensis	Complete Genome	TRUE	2107	24	2083	128	223	11	4.933	120	212	11	17	9	52.941	4	8	2	4	4	100.0	0	0
+GCF_000828575	p__Methanobacteriota	c__Methanobacteria	s__Methanothermobacter sp000828575	Complete Genome	TRUE	1790	23	1767	82	152	3	1.974	80	149	20	36	2	5.556	19	34	9	15	0	0.0	9	15
+GCF_000875775	p__Thermoproteota	c__Nitrososphaeria	s__Nitrosopumilus piranensis	Complete Genome	TRUE	2145	16	2129	138	241	4	1.66	135	236	15	29	0	0.0	15	29	2	4	0	0.0	2	4
+GCF_000955905	p__Thermoproteota	c__Nitrososphaeria	s__Nitrosotenuis cloacae	Complete Genome	TRUE	1877	12	1865	89	149	0	0.0	89	149	12	23	0	0.0	12	23	1	2	0	0.0	1	2
+GCF_000956175	p__Thermoproteota	c__Nitrososphaeria	s__Nitrosopumilus adriaticus	Complete Genome	TRUE	2210	13	2197	146	253	2	0.791	145	251	21	38	0	0.0	21	38	1	2	0	0.0	1	2
+GCF_000966265	p__Methanobacteriota_B	c__Thermococci	s__Palaeococcus ferrophilus	Contig	FALSE	2350	27	2323	126	220	5	2.273	123	215	11	21	5	23.81	8	16	1	2	0	0.0	1	2
+GCF_000969885	p__Halobacteriota	c__Methanosarcinia	s__Methanosarcina thermophila	Complete Genome	TRUE	2712	41	2671	274	458	19	4.148	258	438	86	142	18	12.676	71	124	39	64	16	25.0	26	48
+GCF_000969905	p__Halobacteriota	c__Methanosarcinia	s__Methanosarcina vacuolata	Complete Genome	TRUE	3737	166	3571	620	1010	118	11.683	538	891	257	437	104	23.799	183	332	99	155	85	54.839	37	70
+GCF_000969965	p__Halobacteriota	c__Methanosarcinia	s__Methanosarcina sp000969965	Complete Genome	TRUE	3668	261	3407	572	869	188	21.634	418	680	270	377	172	45.623	126	204	182	231	156	67.532	54	75
+GCF_000969985	p__Halobacteriota	c__Methanosarcinia	s__Methanosarcina barkeri_B	Complete Genome	TRUE	4066	210	3856	654	1040	128	12.308	560	911	265	431	117	27.146	180	313	116	177	86	48.588	54	91
+GCF_000970025	p__Halobacteriota	c__Methanosarcinia	s__Methanosarcina barkeri	Complete Genome	TRUE	3834	163	3671	549	880	95	10.795	473	784	238	387	90	23.256	165	296	105	155	78	50.323	41	77
+GCF_000970045	p__Halobacteriota	c__Methanosarcinia	s__MTP4 sp000970045	Complete Genome	TRUE	3520	68	3452	502	826	27	3.269	484	799	148	258	24	9.302	132	234	56	100	23	23.0	41	77
+GCF_000970085	p__Halobacteriota	c__Methanosarcinia	s__Methanosarcina siciliae	Complete Genome	TRUE	4232	181	4051	700	1106	115	10.398	616	990	245	414	108	26.087	168	306	116	185	94	50.811	49	91
+GCF_000970205	p__Halobacteriota	c__Methanosarcinia	s__Methanosarcina mazei	Complete Genome	TRUE	3558	170	3388	527	841	122	14.507	427	718	235	372	121	32.527	138	251	144	206	117	56.796	51	89
+GCF_000970265	p__Halobacteriota	c__Methanosarcinia	s__Methanosarcina lacustris	Complete Genome	TRUE	3469	214	3255	549	841	140	16.647	445	701	289	432	130	30.093	194	302	190	264	121	45.833	104	143
+GCF_000970285	p__Halobacteriota	c__Methanosarcinia	s__Methanosarcina horonobensis	Complete Genome	TRUE	4415	130	4285	705	1127	74	6.566	648	1052	248	414	69	16.667	196	344	90	142	54	38.028	49	88
+GCF_000970305	p__Halobacteriota	c__Methanosarcinia	s__Methanosarcina barkeri_A	Complete Genome	TRUE	3766	62	3704	605	987	27	2.736	586	960	205	362	26	7.182	187	336	61	107	24	22.43	45	83
+GCF_000970325	p__Halobacteriota	c__Methanosarcinia	s__Methanococcoides methylutens_A	Complete Genome	TRUE	2328	22	2306	185	324	5	1.543	182	319	34	64	3	4.688	32	61	16	29	3	10.345	14	26
+GCF_000979455	p__Halobacteriota	c__Methanosarcinia	s__Methanosarcina sp000979455	Scaffold	FALSE	3446	68	3378	422	695	19	2.734	409	675	106	189	16	8.466	95	172	25	44	5	11.364	21	38
+GCF_000993805	p__Thermoproteota	c__Thermoprotei	s__Thermofilum uzonense	Complete Genome	TRUE	1695	16	1679	71	117	4	3.419	69	113	18	30	2	6.667	17	28	7	13	2	15.385	6	11
+GCF_001006045	p__Halobacteriota	c__Archaeoglobi	s__Geoglobus ahangari	Complete Genome	TRUE	2033	13	2020	101	180	0	0.0	101	180	10	20	0	0.0	10	20	1	2	0	0.0	1	2
+GCF_001011115	p__Halobacteriota	c__Halobacteria	s__Halanaeroarchaeum sulfurireducens	Complete Genome	TRUE	2259	64	2195	137	239	32	13.389	116	207	30	54	14	25.926	23	40	10	19	10	52.632	5	9
+GCF_001017125	p__Halobacteriota	c__Methanomicrobia	s__Methanoculleus sediminis	Scaffold	FALSE	2473	21	2452	182	330	3	0.909	180	327	24	43	3	6.977	22	40	2	4	2	50.0	1	2
+GCF_001190965	p__Halobacteriota	c__Halobacteria	s__Haloferax gibbonsii	Complete Genome	TRUE	3862	42	3820	452	744	15	2.016	443	728	48	91	6	6.593	45	85	9	17	4	23.529	7	13
+GCF_001261915	p__Halobacteriota	c__Halobacteria	s__Halorubrum sp001261915	Scaffold	FALSE	3285	60	3225	268	466	14	3.004	258	452	62	119	7	5.882	58	112	19	38	0	0.0	19	38
+GCF_001282785	p__Halobacteriota	c__Halobacteria	s__Halolamina sediminis	Contig	FALSE	2886	37	2849	238	406	10	2.463	233	396	12	22	4	18.182	10	18	5	8	2	25.0	4	6
+GCF_001304615	p__Halobacteriota	c__Methanosarcinia	s__Methanosarcina flavescens	Complete Genome	TRUE	2826	69	2757	287	477	44	9.224	249	433	100	158	43	27.215	63	115	46	64	40	62.5	12	24
+GCF_001317345	p__Methanobacteriota_B	c__Thermococci	s__Thermococcus_A sp001317345	Contig	FALSE	1977	17	1960	112	203	4	1.97	110	199	9	18	0	0.0	9	18	0	0	0	0.0	0	0
+GCF_001368915	p__Halobacteriota	c__Halobacteria	s__Haloferax massiliensis	Scaffold	FALSE	3922	54	3868	462	778	18	2.314	451	760	75	144	0	0.0	75	144	37	74	0	0.0	37	74
+GCF_001412615	p__Thermoproteota	c__Thermoprotei_A	s__Pyrodictium delaneyi	Complete Genome	TRUE	2107	15	2092	72	135	1	0.741	71	133	8	15	0	0.0	8	15	3	6	0	0.0	3	6
+GCF_001462205	p__Halobacteriota	c__Halobacteria	s__Haloparvum sedimenti	Scaffold	FALSE	3307	70	3237	294	519	17	3.276	284	502	54	101	7	6.931	50	94	8	16	7	43.75	4	8
+GCF_001462395	p__Thermoproteota	c__Thermoprotei_A	s__Pyrodictium occultum	Contig	FALSE	1682	12	1670	49	90	1	1.111	48	88	3	6	0	0.0	3	6	1	2	0	0.0	1	2
+GCF_001469865	p__Halobacteriota	c__Halobacteria	s__Haloferax profundi	Contig	FALSE	4341	76	4265	378	650	31	4.769	360	619	56	103	13	12.621	49	90	16	31	6	19.355	13	25
+GCF_001469875	p__Halobacteriota	c__Halobacteria	s__Haloferax marisrubri	Scaffold	FALSE	3895	53	3842	450	744	17	2.285	439	726	72	131	5	3.817	69	126	29	55	5	9.091	26	50
+GCF_001469955	p__Halobacteriota	c__Halobacteria	s__Haloprofundus marisrubri	Contig	FALSE	4029	44	3985	419	707	15	2.122	409	690	46	83	6	7.229	43	77	9	17	2	11.765	8	15
+GCF_001477655	p__Methanobacteriota	c__Methanobacteria	s__Methanocatella millerae_A	Complete Genome	TRUE	2316	114	2202	217	370	53	14.324	183	316	47	83	32	38.554	27	51	35	60	32	53.333	15	28
+GCF_001481685	p__Thermoproteota	c__Thermoprotei_A	s__Ignicoccus islandicus	Complete Genome	TRUE	1544	13	1531	30	54	0	0.0	30	54	6	10	0	0.0	6	10	1	2	0	0.0	1	2
+GCF_001482285	p__Halobacteriota	c__Halobacteria	s__Haloferax sp001482285	Scaffold	FALSE	4026	75	3951	449	747	37	4.953	425	709	66	122	20	16.393	55	102	16	31	16	51.613	8	15
+GCF_001484685	p__Methanobacteriota_B	c__Thermococci	s__Thermococcus_A sp001484685	Complete Genome	TRUE	2174	54	2120	137	236	32	13.559	113	204	43	72	30	41.667	21	42	25	40	22	55.0	9	18
+GCF_001485535	p__Halobacteriota	c__Halobacteria	s__Halobacterium sp001485535	Contig	FALSE	3209	73	3136	340	571	41	7.18	308	529	86	151	28	18.543	68	123	25	44	16	36.364	14	28
+GCF_001485575	p__Halobacteriota	c__Halobacteria	s__Haloarcula sp001485575	Contig	FALSE	4486	72	4414	611	981	34	3.466	587	945	239	365	25	6.849	221	338	142	244	17	6.967	130	227
+GCF_001488575	p__Halobacteriota	c__Halobacteria	s__Halobacterium hubeiense	Complete Genome	TRUE	3304	53	3251	373	622	22	3.537	358	600	84	153	15	9.804	76	138	22	43	10	23.256	17	33
+GCF_001512385	p__Halobacteriota	c__Methanomicrobia	s__Methanoculleus thermophilus	Scaffold	FALSE	2170	17	2153	131	241	2	0.83	130	239	19	37	2	5.405	18	35	2	4	0	0.0	2	4
+GCF_001541925	p__Thermoproteota	c__Nitrososphaeria	s__Nitrosopumilus sp001541925	Contig	FALSE	1735	10	1725	66	117	2	1.709	65	115	13	23	0	0.0	13	23	3	6	0	0.0	3	6
+GCF_001542905	p__Halobacteriota	c__Halobacteria	s__Halorubrum aethiopicum	Contig	FALSE	3255	44	3211	279	481	2	0.416	278	479	29	54	2	3.704	28	52	4	8	2	25.0	3	6
+GCF_001548675	p__Methanobacteriota	c__Methanobacteria	s__Methanocatella sp001548675	Complete Genome	TRUE	2082	26	2056	187	325	5	1.538	184	320	58	109	0	0.0	58	109	19	37	0	0.0	19	37
+GCF_001563245	p__Methanobacteriota	c__Methanobacteria	s__Methanobrevibacter olleyae	Complete Genome	TRUE	1841	65	1776	116	196	37	18.878	89	159	28	44	25	56.818	10	19	12	18	14	77.778	2	4
+GCF_001571385	p__Halobacteriota	c__Methanomicrobia	s__Methanofollis ethanolicus	Contig	FALSE	2661	41	2620	228	394	12	3.046	219	382	61	112	12	10.714	54	100	20	38	5	13.158	17	32
+GCF_001577775	p__Methanobacteriota_B	c__Thermococci	s__Pyrococcus kukulkanii	Complete Genome	TRUE	2221	18	2203	153	253	2	0.791	152	251	7	13	2	15.385	6	11	1	2	0	0.0	1	2
+GCF_001592435	p__Methanobacteriota_B	c__Thermococci	s__Thermococcus peptonophilus	Complete Genome	TRUE	2059	14	2045	98	178	0	0.0	98	178	6	12	0	0.0	6	12	0	0	0	0.0	0	0
+GCF_001593955	p__Halobacteriota	c__Halobacteria	s__Halalkalicoccus paucihalophilus	Contig	FALSE	4188	64	4124	602	987	20	2.026	588	966	157	275	9	3.273	152	266	55	103	2	1.942	54	101
+GCF_001602375	p__Halobacteriota	c__Methanomicrobia	s__Methanoculleus horonobensis	Contig	FALSE	2441	21	2420	179	324	2	0.617	178	322	26	50	0	0.0	26	50	3	6	0	0.0	3	6
+GCF_001625445	p__Halobacteriota	c__Halobacteria	s__Haladaptatus sp001625445	Contig	FALSE	5361	36	5325	702	1120	11	0.982	696	1108	84	161	6	3.727	81	155	9	18	0	0.0	9	18
+GCF_001639265	p__Methanobacteriota	c__Methanobacteria	s__Methanacia filiformis	Contig	FALSE	2097	140	1957	326	458	103	22.489	241	354	181	244	99	40.574	99	145	139	177	95	53.672	59	82
+GCF_001639285	p__Methanobacteriota	c__Methanobacteria	s__Methanobaculum cuticulare	Contig	FALSE	2156	159	1997	256	394	82	20.812	200	308	96	156	64	41.026	57	90	39	66	30	45.455	23	36
+GCF_001639295	p__Methanobacteriota	c__Methanobacteria	s__Methanoflexus curvatus	Contig	FALSE	2027	92	1935	278	407	32	7.862	257	374	129	189	28	14.815	112	160	59	99	17	17.172	50	82
+GCF_001647085	p__Methanobacteriota_B	c__Thermococci	s__Thermococcus piezophilus	Complete Genome	TRUE	2270	24	2246	91	169	4	2.367	89	165	17	34	4	11.765	15	30	1	2	0	0.0	1	2
+GCF_001663375	p__Thermoproteota	c__Thermoprotei	s__Caldivirga sp001663375	Contig	FALSE	2417	62	2355	195	321	37	11.526	167	283	71	119	28	23.529	49	91	25	49	3	6.122	23	46
+GCF_001719125	p__Thermoproteota	c__Thermoprotei_A	s__Saccharolobus sp001719125	Complete Genome	TRUE	2718	52	2666	179	315	22	6.984	168	293	26	51	12	23.529	20	39	9	18	4	22.222	7	14
+GCF_001729965	p__Methanobacteriota	c__Methanobacteria	s__Methanosphaera sp001729965	Contig	FALSE	1601	32	1569	85	154	11	7.143	77	142	14	25	3	12.0	12	22	4	8	0	0.0	4	8
+GCF_001748385	p__Thermoproteota	c__Thermoprotei	s__Vulcanisaeta thermophila	Contig	FALSE	2171	23	2148	96	173	3	1.734	93	169	7	14	2	14.286	6	12	1	2	0	0.0	1	2
+GCF_001861355	p__Halobacteriota	c__Halobacteria	s__Natrialba sp001861355	Contig	FALSE	4456	137	4319	633	1037	61	5.882	588	975	112	199	38	19.095	89	161	40	77	24	31.169	27	53
+GCF_001870125	p__Thermoproteota	c__Nitrososphaeria	s__Nitrosocosmicus hydrocola	Complete Genome	TRUE	3206	37	3169	471	766	11	1.436	464	755	146	258	6	2.326	143	252	46	85	0	0.0	46	85
+GCF_001886955	p__Halobacteriota	c__Halobacteria	s__Halodesulfurarchaeum formicicum	Complete Genome	TRUE	2142	30	2112	108	196	7	3.571	103	188	14	27	4	14.815	12	23	5	10	2	20.0	4	8
+GCF_001889405	p__Halobacteriota	c__Methanosarcinia	s__Methanohalophilus halophilus	Complete Genome	TRUE	2038	21	2017	115	203	8	3.941	111	195	18	36	2	5.556	17	34	10	20	0	0.0	10	20
+GCF_001953745	p__Halobacteriota	c__Halobacteria	s__Natrinema saccharevitans	Contig	FALSE	4012	66	3946	517	870	26	2.989	499	844	112	199	16	8.04	102	183	57	102	11	10.784	50	91
+GCF_001971705	p__Halobacteriota	c__Halobacteria	s__Natronorubrum daqingense	Complete Genome	TRUE	3810	46	3764	418	710	15	2.113	409	695	48	90	9	10.0	42	81	8	15	5	33.333	5	10
+GCF_001989615	p__Halobacteriota	c__Halobacteria	s__Halorientalis sp001989615	Complete Genome	TRUE	3912	55	3857	434	749	24	3.204	420	725	72	134	10	7.463	67	124	36	70	10	14.286	31	60
+GCF_002009985	p__Thermoproteota	c__Bathyarchaeia	s__Hecatella orcuttiae	Scaffold	FALSE	1890	11	1879	143	238	7	2.941	139	230	10	20	0	0.0	10	20	1	2	0	0.0	1	2
+GCF_002025255	p__Halobacteriota	c__Halobacteria	s__Halolamina sp002025255	Complete Genome	TRUE	3581	113	3468	459	739	73	9.878	402	666	138	227	46	20.264	107	180	54	94	27	28.723	37	67
+GCF_002067035	p__Halobacteriota	c__Methanomicrobia	s__Methanoregula sp002067035	Contig	FALSE	2916	27	2889	244	441	9	2.041	239	432	61	117	6	5.128	58	111	15	29	6	20.69	12	23
+GCF_002072215	p__Methanobacteriota	c__Methanobacteria	s__Methanobinarius arboriphilicus	Contig	FALSE	1964	51	1913	165	272	21	7.721	150	251	54	86	13	15.116	44	73	25	41	13	31.707	15	28
+GCF_002078355	p__Thermoplasmatota	c__Thermoplasmata	s__Ferroplasma acidiphilum	Complete Genome	TRUE	1829	96	1733	94	161	63	39.13	49	97	55	84	60	71.429	12	24	40	58	52	89.655	3	6
+GCF_002116695	p__Thermoproteota	c__Thermoprotei_A	s__Acidianus manzaensis	Complete Genome	TRUE	2776	55	2721	225	396	24	6.061	209	372	57	103	22	21.359	42	81	25	46	13	28.261	17	33
+GCF_002153915	p__Halobacteriota	c__Methanonatronarchaeia	s__Methanonatronarchaeum thermophilum	Contig	FALSE	1523	20	1503	102	189	12	6.349	94	177	61	119	10	8.403	55	109	39	78	6	7.692	36	72
+GCF_002156705	p__Halobacteriota	c__Halobacteria	s__Natrarchaeobaculum aegyptiacum	Complete Genome	TRUE	3804	95	3709	486	808	47	5.817	455	760	78	134	32	23.881	57	102	29	48	22	45.833	13	26
+GCF_002156965	p__Thermoproteota	c__Nitrososphaeria	s__Nitrosopumilus catalinensis	Complete Genome	TRUE	1677	8	1669	52	94	2	2.128	51	92	7	13	0	0.0	7	13	0	0	0	0.0	0	0
+GCF_002177135	p__Halobacteriota	c__Halobacteria	s__Natronolimnobius baerhuensis	Contig	FALSE	3894	56	3838	397	685	17	2.482	386	668	61	114	4	3.509	59	110	12	24	2	8.333	11	22
+GCF_002201895	p__JAADCQ01	c__Methanopyri	s__Methanopyrus sp002201895	Chromosome	TRUE	1545	8	1537	25	48	0	0.0	25	48	4	8	0	0.0	4	8	3	6	0	0.0	3	6
+GCF_002208625	p__Methanobacteriota	c__Methanobacteria	s__Methanarmilla sp002208625	Contig	FALSE	1645	23	1622	63	118	5	4.237	60	113	7	13	0	0.0	7	13	1	2	0	0.0	1	2
+GCF_002214165	p__Micrarchaeota	c__Micrarchaeia	s__Mancarchaeum acidiphilum	Complete Genome	TRUE	974	29	945	51	75	17	22.667	37	58	27	39	15	38.462	15	24	20	30	14	46.667	11	16
+GCF_002214365	p__Methanobacteriota_B	c__Thermococci	s__Thermococcus celer	Complete Genome	TRUE	1987	21	1966	99	176	7	3.977	94	169	20	35	7	20.0	15	28	14	23	7	30.435	9	16
+GCF_002214385	p__Methanobacteriota_B	c__Thermococci	s__Thermococcus gorgonarius	Complete Genome	TRUE	1864	10	1854	80	145	2	1.379	79	143	6	12	0	0.0	6	12	1	2	0	0.0	1	2
+GCF_002214465	p__Methanobacteriota_B	c__Thermococci	s__Thermococcus barossii	Complete Genome	TRUE	2035	11	2024	109	195	0	0.0	109	195	5	10	0	0.0	5	10	1	2	0	0.0	1	2
+GCF_002214485	p__Methanobacteriota_B	c__Thermococci	s__Thermococcus pacificus	Complete Genome	TRUE	1950	13	1937	82	154	2	1.299	81	152	8	16	2	12.5	7	14	1	2	0	0.0	1	2
+GCF_002214505	p__Methanobacteriota_B	c__Thermococci	s__Thermococcus siculi	Complete Genome	TRUE	2139	16	2123	137	240	0	0.0	137	240	4	8	0	0.0	4	8	0	0	0	0.0	0	0
+GCF_002214525	p__Methanobacteriota_B	c__Thermococci	s__Thermococcus sp002214525	Complete Genome	TRUE	1613	11	1602	55	97	0	0.0	55	97	3	6	0	0.0	3	6	2	4	0	0.0	2	4
+GCF_002214545	p__Methanobacteriota_B	c__Thermococci	s__Thermococcus thioreducens	Complete Genome	TRUE	2310	26	2284	121	212	10	4.717	113	202	11	16	8	50.0	4	8	0	0	0	0.0	0	0
+GCF_002214565	p__Methanobacteriota_B	c__Thermococci	s__Thermococcus radiotolerans	Complete Genome	TRUE	2021	17	2004	113	204	4	1.961	111	200	4	8	0	0.0	4	8	0	0	0	0.0	0	0
+GCF_002214585	p__Methanobacteriota_B	c__Thermococci	s__Thermococcus profundus	Complete Genome	TRUE	2123	10	2113	109	193	2	1.036	108	191	5	10	0	0.0	5	10	0	0	0	0.0	0	0
+GCF_002214605	p__Methanobacteriota_B	c__Thermococci	s__Pyrococcus chitonophagus	Complete Genome	TRUE	2178	21	2157	122	208	0	0.0	122	208	5	9	0	0.0	5	9	1	2	0	0.0	1	2
+GCF_002243045	p__Halobacteriota	c__Methanosarcinia	s__Methanolobus psychrotolerans	Contig	FALSE	3052	106	2946	277	476	46	9.664	249	429	97	175	45	25.714	70	129	53	92	35	38.043	33	57
+GCF_002252755	p__Halobacteriota	c__Halobacteria	s__Halorubrum sp002252755	Scaffold	FALSE	3741	72	3669	374	637	25	3.925	358	612	47	86	10	11.628	42	76	12	24	8	33.333	8	16
+GCF_002252985	p__Halobacteriota	c__Halobacteria	s__Halorubrum halodurans	Scaffold	FALSE	3364	67	3297	301	523	27	5.163	285	496	53	101	13	12.871	46	88	16	32	8	25.0	12	24
+GCF_002286985	p__Halobacteriota	c__Halobacteria	s__Halorubrum salipaludis	Contig	FALSE	3352	61	3291	327	561	28	4.991	308	532	77	142	22	15.493	65	120	34	63	16	25.397	25	47
+GCF_002287175	p__Methanobacteriota	c__Methanobacteria	s__Methanobacterium_D bryantii	Contig	FALSE	3334	62	3272	469	786	30	3.817	449	756	87	160	5	3.125	83	155	11	22	2	9.091	10	20
+GCF_002287235	p__Halobacteriota	c__Methanosarcinia	s__Methanosarcina spelaei	Contig	FALSE	4428	301	4127	839	1290	220	17.054	658	1068	415	617	207	33.549	242	408	241	321	200	62.305	77	120
+GCF_002355635	p__Halobacteriota	c__Halobacteria	s__Halopenitus persicus_A	Complete Genome	TRUE	3006	82	2924	288	464	46	9.914	249	417	60	94	42	44.681	28	52	35	49	35	71.429	7	14
+GCF_002355655	p__Halobacteriota	c__Halobacteria	s__Halorubrum trapanicum_A	Complete Genome	TRUE	2963	45	2918	247	431	26	6.032	229	402	54	103	16	15.534	45	86	12	24	11	45.833	6	12
+GCF_002487355	p__Halobacteriota	c__Methanosarcinia	s__Methanoperedens sp002487355	Contig	FALSE	4043	85	3958	436	750	33	4.4	416	717	156	289	19	6.574	144	270	35	64	10	15.625	30	54
+GCF_002496565	p__Halobacteriota	c__Methanosarcinia	s__Methanosarcina sp002496565	Scaffold	FALSE	3095	45	3050	353	602	7	1.163	348	594	97	178	4	2.247	94	174	12	23	2	8.696	11	21
+GCF_002498065	p__Halobacteriota	c__Methanomicrobia	s__Methanoculleus sp002498065	Scaffold	FALSE	2502	27	2475	190	347	6	1.729	187	341	29	58	2	3.448	28	56	1	2	0	0.0	1	2
+GCF_002498315	p__Halobacteriota	c__Methanomicrobia	s__Methanofollis sp002498315	Scaffold	FALSE	2304	21	2283	156	283	2	0.707	155	281	26	47	2	4.255	25	45	6	12	0	0.0	6	12
+GCF_002501655	p__Halobacteriota	c__Methanomicrobia	s__Methanoculleus sp002501655	Scaffold	FALSE	2574	67	2507	246	450	23	5.111	232	427	78	149	20	13.423	66	129	16	29	9	31.034	10	20
+GCF_002502735	p__Halobacteriota	c__Methanomicrobia	s__Methanoregula sp002502735	Scaffold	FALSE	2403	15	2388	180	325	4	1.231	178	321	28	54	0	0.0	28	54	4	8	0	0.0	4	8
+GCF_002505485	p__Halobacteriota	c__Methanosarcinia	s__Methanosarcina sp002505485	Scaffold	FALSE	3355	101	3254	444	746	50	6.702	410	694	165	297	35	11.785	143	262	36	72	16	22.222	28	56
+GCF_002506515	p__Thermoproteota	c__Thermoprotei	s__Caldivirga sp002506515	Scaffold	FALSE	1980	16	1964	75	132	0	0.0	75	132	1	2	0	0.0	1	2	0	0	0	0.0	0	0
+GCF_002506585	p__Halobacteriota	c__Methanomicrobia	s__Methanoculleus sp002506585	Scaffold	FALSE	2682	56	2626	246	436	25	5.734	230	411	53	98	15	15.306	43	83	7	14	2	14.286	6	12
+GCF_002507545	p__Halobacteriota	c__Archaeoglobi	s__Archaeoglobus sp002507545	Scaffold	FALSE	2666	34	2632	205	351	8	2.279	200	343	35	66	5	7.576	32	61	7	13	3	23.077	5	10
+GCF_002508765	p__Halobacteriota	c__Methanomicrobia	s__Methanoculleus palmolei	Scaffold	FALSE	2816	38	2778	221	397	14	3.526	212	382	55	104	4	3.846	53	100	5	10	2	20.0	4	8
+GCF_002509015	p__Methanobacteriota	c__Methanobacteria	s__Methanocatella sp900314695	Scaffold	FALSE	2221	62	2159	163	280	28	10.0	143	252	23	41	11	26.829	15	30	3	6	0	0.0	3	6
+GCF_002572525	p__Halobacteriota	c__Halobacteria	s__Natrinema sp002572525	Contig	FALSE	5118	206	4912	863	1369	123	8.985	770	1243	242	417	90	21.583	180	327	103	189	64	33.862	63	125
+GCF_002727125	p__Halobacteriota	c__Halobacteria	s__Halorubrum persicum	Scaffold	FALSE	3582	116	3466	346	588	61	10.374	304	525	104	191	39	20.419	82	152	29	57	23	40.351	17	34
+GCF_002761295	p__Halobacteriota	c__Methanosarcinia	s__Methanohalophilus portucalensis	Chromosome	TRUE	2110	27	2083	114	199	4	2.01	112	195	17	34	2	5.882	16	32	9	18	0	0.0	9	18
+GCF_002787055	p__Thermoproteota	c__Nitrososphaeria	s__Nitrosotenuis aquarius	Complete Genome	TRUE	2009	24	1985	114	190	8	4.211	108	182	18	30	6	20.0	14	24	2	4	2	50.0	1	2
+GCF_002788215	p__Halobacteriota	c__Halobacteria	s__Halohasta litchfieldiae	Complete Genome	TRUE	3446	128	3318	384	614	79	12.866	317	534	160	241	62	25.726	107	179	83	108	54	50.0	35	54
+GCF_002813695	p__Methanobacteriota	c__Methanobacteria	s__Methanobacterium subterraneum	Complete Genome	TRUE	2438	88	2350	228	380	63	16.579	179	317	72	112	55	49.107	31	57	44	62	50	80.645	7	12
+GCF_002835825	p__Halobacteriota	c__Methanomicrobia	s__Methanoregula sp002835825	Contig	FALSE	3197	31	3166	247	449	4	0.891	245	445	74	148	2	1.351	73	146	7	14	0	0.0	7	14
+GCF_002844195	p__Halobacteriota	c__Halobacteria	s__Halegenticoccus soli	Scaffold	FALSE	4565	89	4476	742	1209	31	2.564	720	1176	121	210	10	4.762	115	200	17	33	5	15.152	14	28
+GCF_002906575	p__Halobacteriota	c__Halobacteria	s__Salinigranum rubrum	Complete Genome	TRUE	5123	77	5046	644	1065	27	2.535	627	1037	96	185	8	4.324	92	177	26	51	6	11.765	23	45
+GCF_002945325	p__AGJL01	c__Methanococci	s__Methanococcus maripaludis	Complete Genome	TRUE	1819	14	1805	95	163	3	1.84	93	160	19	33	0	0.0	19	33	5	7	0	0.0	5	7
+GCF_002952775	p__Halobacteriota	c__Halobacteria	s__Halalkaliarchaeum desulfuricum	Complete Genome	TRUE	3301	80	3221	318	553	33	5.967	297	519	52	94	23	24.468	38	71	27	49	19	38.776	15	30
+GCF_003058365	p__Halobacteriota	c__Halobacteria	s__Halococcoides cellulosivorans	Complete Genome	TRUE	2643	27	2616	198	336	10	2.976	192	326	25	44	3	6.818	23	41	5	9	3	33.333	3	6
+GCF_003111605	p__Methanobacteriota	c__Methanobacteria	s__Methanocatella woesei	Contig	FALSE	1585	18	1567	63	117	5	4.274	60	111	5	10	2	20.0	4	8	1	2	2	100.0	0	0
+GCF_003111625	p__Methanobacteriota	c__Methanobacteria	s__Methanocatella thaueri	Contig	FALSE	2153	53	2100	194	341	25	7.331	178	316	39	70	12	17.143	31	58	18	33	12	36.364	11	21
+GCF_003149675	p__Methanobacteriota	c__Methanobacteria	s__Methanosphaera cuniculi	Contig	FALSE	1594	62	1532	104	183	19	10.383	91	164	22	43	6	13.953	19	37	2	4	0	0.0	2	4
+GCF_003170075	p__Halobacteriota	c__Methanomicrobia	s__Methanoregula sp003170075	Scaffold	FALSE	2001	19	1982	124	228	4	1.754	122	224	28	52	2	3.846	27	50	3	6	0	0.0	3	6
+GCF_003201675	p__Thermoproteota	c__Thermoprotei_A	s__Metallosphaera hakonensis	Complete Genome	TRUE	2723	203	2520	247	383	141	36.815	139	240	138	183	132	72.131	38	50	124	158	118	74.684	32	39
+GCF_003201765	p__Thermoproteota	c__Thermoprotei_A	s__Acidianus sulfidivorans	Complete Genome	TRUE	2333	27	2306	124	224	10	4.464	118	214	16	30	8	26.667	11	22	5	10	4	40.0	3	6
+GCF_003201835	p__Thermoproteota	c__Thermoprotei_A	s__Aramenus brierleyi	Complete Genome	TRUE	3263	195	3068	358	549	142	25.865	244	407	173	230	135	58.696	66	94	144	180	125	69.444	43	55
+GCF_003205235	p__Thermoplasmatota	c__Thermoplasmata	s__Thermoplasma sp003205235	Contig	FALSE	1836	91	1745	71	123	47	38.211	40	76	40	65	46	70.769	10	19	30	52	39	75.0	7	13
+GCF_003264935	p__Methanobacteriota	c__Methanobacteria	s__Methanothermobacter_A tenebrarum_A	Contig	FALSE	1600	19	1581	56	102	5	4.902	53	96	12	22	3	13.636	10	18	2	4	3	75.0	0	0
+GCF_003268005	p__Methanobacteriota	c__Methanobacteria	s__Methanosphaera sp003268005	Complete Genome	TRUE	2205	153	2052	246	403	80	19.851	191	322	67	114	61	53.509	27	53	43	66	47	71.212	10	19
+GCF_003287355	p__Halobacteriota	c__Halobacteria	s__Halorubrum sp003287355	Contig	FALSE	3499	78	3421	326	562	33	5.872	307	527	48	85	14	16.471	41	71	8	15	4	26.667	6	11
+GCF_003336245	p__Halobacteriota	c__Halobacteria	s__Haloplanus salinus	Contig	FALSE	3620	72	3548	350	602	34	5.648	327	568	48	89	14	15.73	39	74	6	12	4	33.333	4	8
+GCF_003342675	p__Halobacteriota	c__Halobacteria	s__Haloplanus rubicundus	Complete Genome	TRUE	3892	94	3798	479	809	54	6.675	438	754	99	181	31	17.127	80	149	27	52	14	26.923	19	38
+GCF_003351065	p__Halobacteriota	c__Halobacteria	s__Halopelagius longus	Scaffold	FALSE	3818	37	3781	435	734	13	1.771	426	720	57	108	2	1.852	56	106	5	10	2	20.0	4	8
+GCF_003351865	p__AGJL01	c__Methanococci	s__Methanofervidicoccus sp003351865	Complete Genome	TRUE	1330	18	1312	45	75	11	14.667	35	64	18	26	11	42.308	8	15	12	15	11	73.333	2	4
+GCF_003369835	p__Halobacteriota	c__Halobacteria	s__Halorussus rarus	Contig	FALSE	4306	41	4265	559	931	6	0.644	554	924	65	119	1	0.84	64	117	3	6	0	0.0	3	6
+GCF_003382685	p__Halobacteriota	c__Halobacteria	s__Halorussus litoreus	Scaffold	FALSE	3765	34	3731	447	764	12	1.571	440	750	104	192	7	3.646	100	184	33	65	0	0.0	33	65
+GCF_003383095	p__Halobacteriota	c__Halobacteria	s__Haloferax sp003383095	Contig	FALSE	4083	55	4028	452	743	15	2.019	442	727	58	109	6	5.505	55	103	13	25	2	8.0	12	23
+GCF_003430825	p__Halobacteriota	c__Halobacteria	s__Natrarchaeobaculum sulfurireducens	Complete Genome	TRUE	3711	93	3618	428	732	48	6.557	394	683	78	137	35	25.547	54	102	33	54	31	57.407	12	23
+GCF_003431325	p__Thermoproteota	c__Thermoprotei_A	s__Acidilobus sp003431325	Complete Genome	TRUE	1546	31	1515	67	119	12	10.084	60	106	13	24	5	20.833	10	19	3	6	2	33.333	2	4
+GCF_003491305	p__Methanobacteriota	c__Methanobacteria	s__Methanobacterium sp003491305	Complete Genome	TRUE	2372	29	2343	200	352	11	3.125	193	341	23	44	4	9.091	21	40	3	6	4	66.667	1	2
+GCF_003605575	p__Halobacteriota	c__Halobacteria	s__Halonotius aquaticus	Scaffold	FALSE	2577	24	2553	176	311	8	2.572	171	302	21	37	6	16.216	18	31	4	8	2	25.0	3	6
+GCF_003605635	p__Halobacteriota	c__Halobacteria	s__Halonotius pteroides	Contig	FALSE	3195	118	3077	335	565	62	10.973	295	502	95	177	34	19.209	76	143	26	51	11	21.569	20	40
+GCF_003610195	p__Halobacteriota	c__Halobacteria	s__Halopiger aswanensis	Scaffold	FALSE	4664	42	4622	717	1187	9	0.758	711	1176	161	294	2	0.68	160	292	50	97	2	2.062	49	95
+GCF_003665885	p__Halobacteriota	c__Halobacteria	s__Haloarcula taiwanensis	Contig	FALSE	4447	66	4381	452	778	30	3.856	433	747	93	167	19	11.377	81	147	41	76	11	14.474	34	65
+GCF_003666015	p__Halobacteriota	c__Halobacteria	s__Halorubrum sp003666015	Contig	FALSE	4431	145	4286	427	734	65	8.856	380	669	116	219	41	18.721	91	178	51	94	31	32.979	32	63
+GCF_003675855	p__Halobacteriota	c__Halobacteria	s__Halostella salina	Contig	FALSE	3846	75	3771	419	705	34	4.823	394	669	62	113	11	9.735	56	102	21	41	9	21.951	16	32
+GCF_003675875	p__Halobacteriota	c__Halobacteria	s__Halostella limicola	Scaffold	FALSE	4167	41	4126	556	919	13	1.415	547	905	68	122	2	1.639	67	120	16	32	2	6.25	15	30
+GCF_003697815	p__Halobacteriota	c__Halobacteria	s__Halalkalicoccus subterraneus	Scaffold	FALSE	3867	51	3816	497	843	15	1.779	488	827	154	266	10	3.759	148	256	59	107	3	2.804	57	104
+GCF_003721175	p__Halobacteriota	c__Halobacteria	s__Halarchaeum grantii	Complete Genome	TRUE	3186	47	3139	403	674	18	2.671	391	656	113	200	13	6.5	105	187	42	75	11	14.667	35	64
+GCF_003721435	p__Halobacteriota	c__Halobacteria	s__Halorubrum sp003721435	Complete Genome	TRUE	3567	66	3501	424	726	27	3.719	406	699	123	227	13	5.727	116	214	60	120	12	10.0	54	108
+GCF_003722075	p__Halobacteriota	c__Methanosarcinia	s__Methanohalophilus sp003722075	Contig	FALSE	2053	41	2012	103	181	12	6.63	95	169	21	39	11	28.205	14	28	9	17	5	29.412	6	12
+GCF_003730195	p__Halobacteriota	c__Halobacteria	s__Halosimplex salinum	Contig	FALSE	4892	60	4832	682	1143	19	1.662	670	1122	80	143	11	7.692	74	132	17	27	3	11.111	15	24
+GCF_003781945	p__Halobacteriota	c__Halobacteria	s__Halorubrum sp003781945	Contig	FALSE	3621	111	3510	407	696	65	9.339	358	629	113	197	49	24.873	78	148	43	74	36	48.649	19	38
+GCF_003814835	p__Methanobacteriota	c__Methanobacteria	s__Methanocatella gottschalkii	Scaffold	FALSE	1847	49	1798	106	193	4	2.073	104	189	16	32	2	6.25	15	30	6	12	0	0.0	6	12
+GCF_003838065	p__Halobacteriota	c__Methanomicrobia	s__Methanocalculus sp003838065	Contig	FALSE	1913	46	1867	95	180	6	3.333	92	174	47	91	4	4.396	45	87	23	45	2	4.444	22	43
+GCF_003841465	p__Halobacteriota	c__Halobacteria	s__Natrarchaeobius oligotrophus	Contig	FALSE	4499	143	4356	721	1178	74	6.282	672	1102	136	240	55	22.917	101	185	44	74	37	50.0	19	37
+GCF_003841485	p__Halobacteriota	c__Halobacteria	s__Natrarchaeobius halalkaliphilus	Contig	FALSE	3459	72	3387	344	585	19	3.248	332	565	44	85	8	9.412	40	77	5	10	6	60.0	2	4
+GCF_003841505	p__Halobacteriota	c__Halobacteria	s__Natrarchaeobius chitinivorans	Contig	FALSE	4453	167	4286	701	1148	86	7.491	638	1061	125	203	59	29.064	82	144	61	95	57	60.0	19	38
+GCF_003852095	p__Thermoproteota	c__Thermoprotei_A	s__Saccharolobus solfataricus	Complete Genome	TRUE	2967	359	2608	402	593	289	48.735	170	300	256	343	270	78.717	42	72	225	297	250	84.175	28	46
+GCF_003856835	p__Halobacteriota	c__Halobacteria	s__Haloplanus aerogenes	Complete Genome	TRUE	3612	57	3555	366	626	12	1.917	357	613	39	72	7	9.722	34	65	7	12	6	50.0	3	6
+GCF_003862495	p__Halobacteriota	c__Halobacteria	s__Halocatena pleomorpha	Contig	FALSE	3795	85	3710	401	665	32	4.812	378	631	76	131	22	16.794	63	109	27	49	15	30.612	19	34
+GCF_003967175	p__Thermoproteota	c__Thermoprotei_A	s__Sulfodiicoccus acidiphilus	Complete Genome	TRUE	2576	83	2493	123	208	31	14.904	103	176	28	47	24	51.064	14	23	13	23	14	60.87	5	9
+GCF_003990725	p__Halobacteriota	c__Halobacteria	s__Halorubrum sp003990725	Complete Genome	TRUE	3013	60	2953	220	379	24	6.332	204	355	29	53	14	26.415	21	39	7	13	7	53.846	3	6
+GCF_004015825	p__Halobacteriota	c__Halobacteria	s__Halovenus amylolytica	Scaffold	FALSE	3764	135	3629	371	642	58	9.034	333	584	77	132	39	29.545	50	93	31	51	33	64.706	9	18
+GCF_004087835	p__Halobacteriota	c__Halobacteria	s__Halorussus pelagicus	Complete Genome	TRUE	3515	44	3471	310	534	11	2.06	304	523	28	48	3	6.25	26	45	4	7	0	0.0	4	7
+GCF_004099695	p__Halobacteriota	c__Methanosarcinia	s__Methanosarcina sp004099695	Contig	FALSE	3064	34	3030	355	589	13	2.207	347	575	88	159	8	5.031	83	151	19	38	6	15.789	16	32
+GCF_004102725	p__Halobacteriota	c__Methanomicrobia	s__Methanoculleus_A taiwanensis	Scaffold	FALSE	2673	31	2642	223	402	2	0.498	222	400	35	67	2	2.985	34	65	6	11	0	0.0	6	11
+GCF_004104135	p__Halobacteriota	c__Methanosarcinia	s__Methanohalophilus euhalobius	Contig	FALSE	2080	84	1996	121	216	32	14.815	103	184	46	87	31	35.632	29	56	31	59	21	35.593	19	38
+GCF_004114375	p__Halobacteriota	c__Halobacteria	s__Halorubrum sp004114375	Complete Genome	TRUE	3601	138	3463	370	616	72	11.688	316	543	123	198	53	26.768	83	145	68	102	45	44.118	32	57
+GCF_004118325	p__Halobacteriota	c__Halobacteria	s__Halorientalis pallida	Scaffold	FALSE	4206	67	4139	421	712	13	1.826	413	699	53	95	4	4.211	51	91	11	20	0	0.0	11	20
+GCF_004126515	p__Halobacteriota	c__Halobacteria	s__Halorubrum ezzemoulense	Complete Genome	TRUE	3674	193	3481	455	714	146	20.448	337	567	175	273	131	47.985	80	142	107	163	101	61.963	35	62
+GCF_004143485	p__Halobacteriota	c__Halobacteria	s__Halorussus amylolyticus	Scaffold	FALSE	3858	42	3816	455	767	8	1.043	448	758	102	193	6	3.109	99	187	71	140	6	4.286	68	134
+GCF_004209855	p__Halobacteriota	c__Halobacteria	s__Natrinema altunense	Scaffold	FALSE	3650	63	3587	360	619	17	2.746	350	602	51	93	8	8.602	47	85	6	12	2	16.667	5	10
+GCF_004297185	p__Halobacteriota	c__Methanomicrobia	s__Methanofollis fontis	Contig	FALSE	2301	36	2265	168	301	5	1.661	165	296	37	67	2	2.985	36	65	19	33	0	0.0	19	33
+GCF_004310395	p__AGJL01	c__Methanococci	s__Methanofervidicoccus abyssi	Contig	FALSE	1258	7	1251	26	48	0	0.0	26	48	6	11	0	0.0	6	11	3	5	0	0.0	3	5
+GCF_004698125	p__Halobacteriota	c__Halobacteria	s__Halosimplex halophilum	Scaffold	FALSE	4358	29	4329	561	933	6	0.643	557	927	68	128	0	0.0	68	128	35	67	0	0.0	35	67
+GCF_004745425	p__Halobacteriota	c__Methanosarcinia	s__Methanolobus halotolerans	Contig	FALSE	2578	76	2502	235	391	33	8.44	213	358	60	109	28	25.688	41	81	23	43	17	39.535	13	26
+GCF_004765785	p__Halobacteriota	c__Halobacteria	s__Halorussus ruber	Scaffold	FALSE	4337	77	4260	504	839	42	5.006	473	796	91	156	27	17.308	72	129	38	65	21	32.308	23	44
+GCF_004765795	p__Halobacteriota	c__Halobacteria	s__Halorussus marinus	Scaffold	FALSE	3810	87	3723	459	787	38	4.828	435	748	97	174	23	13.218	82	151	34	63	19	30.159	22	44
+GCF_004765815	p__Halobacteriota	c__Halobacteria	s__Halorussus salinus	Scaffold	FALSE	4724	67	4657	608	991	28	2.825	589	960	94	159	6	3.774	91	153	26	52	4	7.692	24	48
+GCF_004785955	p__Halobacteriota	c__Halobacteria	s__Halostella litorea	Scaffold	FALSE	3880	47	3833	515	882	17	1.927	506	864	129	227	6	2.643	126	221	55	108	4	3.704	53	104
+GCF_004799645	p__Halobacteriota	c__Halobacteria	s__Natronorubrum bangense	Complete Genome	TRUE	4377	85	4292	863	1484	46	3.1	830	1434	448	872	23	2.638	434	849	398	787	19	2.414	387	768
+GCF_004799665	p__Halobacteriota	c__Halobacteria	s__Halapricum salinum	Complete Genome	TRUE	3452	39	3413	255	446	5	1.121	252	441	32	61	2	3.279	31	59	3	5	0	0.0	3	5
+GCF_004799685	p__Halobacteriota	c__Halobacteria	s__Haloquadratum limi	Complete Genome	TRUE	3710	61	3649	406	684	27	3.947	388	657	57	103	8	7.767	52	95	13	25	6	24.0	10	19
+GCF_004944975	p__Halobacteriota	c__Halobacteria	s__Halorhabdus amylolytica	Scaffold	FALSE	3469	79	3390	331	583	22	3.774	317	561	62	119	8	6.723	58	111	8	15	6	40.0	5	9
+GCF_005049285	p__Halobacteriota	c__Halobacteria	s__Halorientalis salina	Contig	FALSE	3712	84	3628	424	714	39	5.462	400	674	57	105	20	19.048	47	85	7	12	4	33.333	5	8
+GCF_005155585	p__Halobacteriota	c__Halobacteria	s__Haloprofundus halophilus	Complete Genome	TRUE	3089	27	3062	240	416	3	0.721	237	412	24	41	0	0.0	24	41	2	3	0	0.0	2	3
+GCF_005239425	p__Halobacteriota	c__Halobacteria	s__Natronorubrum halophilum	Scaffold	FALSE	4595	65	4530	736	1173	23	1.961	720	1148	132	229	4	1.747	130	225	55	91	0	0.0	55	91
+GCF_005406125	p__Halobacteriota	c__Halobacteria	s__Haloarcula mannanilytica	Contig	FALSE	4295	110	4185	539	906	56	6.181	502	848	109	200	36	18.0	87	164	33	63	24	38.095	20	39
+GCF_005435135	p__Halobacteriota	c__Halobacteria	s__Halorubrum tropicale	Scaffold	FALSE	3675	70	3605	321	549	35	6.375	297	511	67	120	11	9.167	61	109	28	52	7	13.462	24	45
+GCF_005435165	p__Halobacteriota	c__Halobacteria	s__Halorubrum sp005435165	Contig	FALSE	3314	107	3207	306	508	62	12.205	261	445	97	165	44	26.667	67	121	61	108	34	31.481	39	74
+GCF_005435175	p__Halobacteriota	c__Halobacteria	s__Halorubrum californiense	Scaffold	FALSE	3504	127	3377	356	593	66	11.13	307	525	107	198	36	18.182	86	162	27	50	16	32.0	17	34
+GCF_005543295	p__Halobacteriota	c__Halobacteria	s__Halalkalirubrum salinum	Scaffold	FALSE	3484	85	3399	328	572	35	6.119	306	535	65	119	23	19.328	53	96	18	33	4	12.121	16	29
+GCF_005576615	p__Halobacteriota	c__Halobacteria	s__Natrinema versiforme_A	Complete Genome	TRUE	4680	94	4586	660	1106	36	3.255	636	1070	142	256	20	7.812	130	236	33	59	9	15.254	27	50
+GCF_005890195	p__Halobacteriota	c__Halobacteria	s__Natrinema pallidum	Complete Genome	TRUE	3792	69	3723	380	631	24	3.803	363	607	74	133	18	13.534	63	115	22	41	10	24.39	16	31
+GCF_006274605	p__Methanobacteriota_B	c__Thermococci	s__Thermococcus indicus	Complete Genome	TRUE	2406	41	2365	170	293	23	7.85	151	270	25	36	22	61.111	7	14	2	4	4	100.0	0	0
+GCF_006543045	p__Halobacteriota	c__Halobacteria	s__Salinadaptatus halalkaliphilus	Scaffold	FALSE	4485	116	4369	661	1083	35	3.232	638	1047	134	236	16	6.78	125	220	45	81	9	11.111	40	72
+GCF_006546655	p__Halobacteriota	c__Methanosarcinia	s__Methanolobus vulcani_A	Contig	FALSE	2771	46	2725	256	438	18	4.11	244	420	49	90	11	12.222	42	79	13	23	5	21.739	10	18
+GCF_006740685	p__Thermoproteota	c__Nitrososphaeria	s__Nitrosopumilus sp006740685	Complete Genome	TRUE	1833	7	1826	89	158	0	0.0	89	158	17	32	0	0.0	17	32	4	7	0	0.0	4	7
+GCF_006861655	p__Halobacteriota	c__Halobacteria	s__Halonotius roseus	Scaffold	FALSE	2697	20	2677	204	352	0	0.0	204	352	21	36	0	0.0	21	36	4	8	0	0.0	4	8
+GCF_006861665	p__Halobacteriota	c__Halobacteria	s__Halonotius terrestris	Scaffold	FALSE	3068	38	3030	392	641	15	2.34	382	626	169	296	9	3.041	163	287	63	119	9	7.563	57	110
+GCF_007004735	p__Halobacteriota	c__Halobacteria	s__Salinigranum halophilum	Scaffold	FALSE	4146	83	4063	482	807	24	2.974	466	781	49	91	12	13.187	42	79	14	27	10	37.037	9	17
+GCF_007421925	p__Halobacteriota	c__Halobacteria	s__Haloglomus irregulare	Scaffold	FALSE	3996	104	3892	431	728	48	6.593	396	680	61	115	19	16.522	50	96	10	18	6	33.333	6	12
+GCF_007655485	p__Halobacteriota	c__Halobacteria	s__Haloquadratum captivum	Scaffold	FALSE	3288	61	3227	363	598	22	3.679	348	576	71	128	6	4.688	67	122	15	29	2	6.897	14	27
+GCF_007671685	p__Halobacteriota	c__Halobacteria	s__Halorubrum salsamenti	Scaffold	FALSE	3597	86	3511	398	683	37	5.417	371	644	114	213	19	8.92	102	194	35	69	13	18.841	28	56
+GCF_007671725	p__Halobacteriota	c__Halobacteria	s__Halorubrum depositum	Contig	FALSE	3134	35	3099	261	452	4	0.885	258	446	23	43	0	0.0	23	43	5	10	0	0.0	5	10
+GCF_007826885	p__Thermoproteota	c__Nitrososphaeria	s__Nitrosocosmicus arcticus	Scaffold	FALSE	2970	35	2935	287	497	9	1.811	281	488	103	195	2	1.026	102	193	20	37	0	0.0	20	37
+GCF_007833275	p__Halobacteriota	c__Halobacteria	s__Salarchaeum sp007833275	Complete Genome	TRUE	2627	44	2583	189	324	13	4.012	180	311	18	34	6	17.647	15	28	4	8	4	50.0	2	4
+GCF_008000775	p__Asgardarchaeota	c__Lokiarchaeia	s__Promethearchaeum syntrophicum	Complete Genome	TRUE	3881	23	3858	252	430	15	3.488	241	415	41	69	11	15.942	33	58	18	26	11	42.308	10	15
+GCF_008122205	p__Halobacteriota	c__Halobacteria	s__Natronococcus pandeyae	Contig	FALSE	5205	97	5108	914	1481	55	3.714	876	1425	146	262	30	11.45	126	231	32	63	19	30.159	22	44
+GCF_008152015	p__Methanobacteriota_B	c__Thermococci	s__Thermococcus celericrescens	Complete Genome	TRUE	2353	45	2308	155	269	22	8.178	139	247	22	34	18	52.941	8	16	2	4	2	50.0	1	2
+GCF_008326425	p__Thermoproteota	c__Thermoprotei_A	s__Sulfuracidifex tepidarius	Complete Genome	TRUE	2711	79	2632	166	277	39	14.079	136	237	62	100	35	35.0	36	64	29	46	25	54.348	11	20
+GCF_008389435	p__Thermoproteota	c__Nitrososphaeria	s__Nitrosocosmicus agrestis	Scaffold	FALSE	3399	77	3322	423	685	53	7.737	378	631	136	228	35	15.351	110	192	43	77	9	11.688	38	68
+GCF_008709555	p__Thermoplasmatota	c__Thermoplasmata	s__Thermoplasma sp008709555	Scaffold	FALSE	1493	21	1472	33	64	3	4.688	31	60	3	6	2	33.333	2	4	0	0	0	0.0	0	0
+GCF_008729015	p__Halobacteriota	c__Halobacteria	s__Haloarcula sp008729015	Contig	FALSE	4162	90	4072	499	825	51	6.182	459	772	146	242	45	18.595	113	196	95	157	43	27.389	64	114
+GCF_008831545	p__Halobacteriota	c__Halobacteria	s__Halorussus halophilus	Complete Genome	TRUE	4481	52	4429	546	916	24	2.62	530	892	56	105	9	8.571	51	96	7	14	4	28.571	5	10
+GCF_009184545	p__Halobacteriota	c__Halobacteria	s__Halosegnis rubeus	Scaffold	FALSE	2815	55	2760	223	392	17	4.337	211	375	48	90	9	10.0	42	81	11	22	4	18.182	9	18
+GCF_009392895	p__Halobacteriota	c__Halobacteria	s__Natronorubrum aibiense	Complete Genome	TRUE	4319	120	4199	640	1055	69	6.54	589	983	129	232	45	19.397	101	186	45	85	27	31.765	29	57
+GCF_009601705	p__Thermoproteota	c__Thermoprotei_A	s__Saccharolobus sp009601705	Complete Genome	TRUE	2690	109	2581	190	321	70	21.807	133	248	78	118	65	55.085	27	52	61	87	58	66.667	15	29
+GCF_009617975	p__Nanohalarchaeota	c__Nanosalinia	s__Nanohalobium constans	Complete Genome	TRUE	1192	7	1185	27	53	0	0.0	27	53	1	2	0	0.0	1	2	0	0	0	0.0	0	0
+GCF_009617995	p__Halobacteriota	c__Halobacteria	s__Halomicrobium sp009617995	Complete Genome	TRUE	3391	59	3332	273	459	19	4.139	259	439	34	61	11	18.033	28	50	12	23	8	34.783	8	15
+GCF_009663395	p__Halobacteriota	c__Halobacteria	s__Halosegnis longus	Scaffold	FALSE	2984	28	2956	186	319	8	2.508	179	310	19	35	2	5.714	18	33	3	6	2	33.333	2	4
+GCF_009674585	p__Halobacteriota	c__Halobacteria	s__Haloferax marinisediminis	Contig	FALSE	3520	33	3487	359	599	11	1.836	352	588	71	116	3	2.586	69	113	40	60	3	5.0	38	57
+GCF_009674605	p__Halobacteriota	c__Halobacteria	s__Haloferax litoreum	Contig	FALSE	3633	43	3590	355	614	14	2.28	347	600	36	66	4	6.061	34	62	5	9	0	0.0	5	9
+GCF_009674625	p__Halobacteriota	c__Halobacteria	s__Haloferax marinum	Contig	FALSE	3512	26	3486	321	557	11	1.975	314	546	35	64	0	0.0	35	64	4	8	0	0.0	4	8
+GCF_009690625	p__Halobacteriota	c__Halobacteria	s__Halorhabdus sp009690625	Complete Genome	TRUE	2678	36	2642	153	273	6	2.198	150	267	13	22	0	0.0	13	22	1	2	0	0.0	1	2
+GCF_009729015	p__Thermoproteota	c__Thermoprotei_A	s__Acidianus ambivalens	Complete Genome	TRUE	2647	75	2572	183	284	45	15.845	143	238	56	82	38	46.341	23	44	27	39	30	76.923	5	9
+GCF_009729035	p__Thermoproteota	c__Thermoprotei_A	s__Stygiolobus azoricus	Complete Genome	TRUE	2194	19	2175	80	144	6	4.167	77	138	8	15	4	26.667	6	11	4	8	4	50.0	2	4
+GCF_009729055	p__Thermoproteota	c__Thermoprotei_A	s__Sulfurisphaera ohwakuensis	Complete Genome	TRUE	3047	137	2910	287	463	91	19.654	219	371	111	158	81	51.266	53	77	88	117	74	63.248	34	43
+GCF_009729515	p__Thermoproteota	c__Thermoprotei_A	s__Sulfuracidifex metallicus	Contig	FALSE	2376	41	2335	99	172	12	6.977	89	159	27	45	11	24.444	18	34	15	25	8	32.0	9	17
+GCF_009729545	p__Thermoproteota	c__Thermoprotei_A	s__Acidianus infernus	Contig	FALSE	2443	48	2395	132	234	12	5.128	124	222	29	54	10	18.519	23	44	11	21	4	19.048	9	17
+GCF_009741925	p__Halobacteriota	c__Halobacteria	s__Natronomonas sp009741925	Contig	FALSE	3760	40	3720	369	622	16	2.572	358	606	43	81	4	4.938	41	77	4	8	0	0.0	4	8
+GCF_009778815	p__Thermoproteota	c__Bathyarchaeia	s__Bathycorpusculum hydrogenotrophicum	Contig	FALSE	2483	73	2410	245	396	38	9.596	220	357	76	134	23	17.164	63	111	26	41	11	26.829	19	30
+GCF_009785285	p__Thermoproteota	c__Bathyarchaeia	s__Bathycorpusculum acetigenes	Contig	FALSE	2055	44	2011	162	273	15	5.495	150	257	59	100	9	9.0	52	91	31	53	9	16.981	25	44
+GCF_009786585	p__Thermoproteota	c__Bathyarchaeia	s__Bathycorpusculum acidaminoxidans	Contig	FALSE	1772	91	1681	105	177	37	20.904	79	138	31	50	23	46.0	14	27	9	17	5	29.412	6	12
+GCF_009791395	p__Halobacteriota	c__Halobacteria	s__Halomarina oriensis	Contig	FALSE	4297	41	4256	467	789	11	1.394	459	777	51	91	2	2.198	50	89	13	24	0	0.0	13	24
+GCF_009806985	p__Halobacteriota	c__Halobacteria	s__Halorubrum sp009806985	Scaffold	FALSE	2962	50	2912	272	461	13	2.82	265	448	23	41	6	14.634	20	35	6	12	4	33.333	4	8
+GCF_009807105	p__Halobacteriota	c__Halobacteria	s__Natrarchaeobius swarupiae	Scaffold	FALSE	4112	154	3958	526	876	75	8.562	476	801	103	189	44	23.28	77	145	28	52	22	42.308	15	30
+GCF_009831455	p__Halobacteriota	c__Halobacteria	s__Salinirussus salinus	Contig	FALSE	3471	36	3435	420	694	14	2.017	411	679	34	66	4	6.061	32	62	4	8	2	25.0	3	6
+GCF_009831555	p__Halobacteriota	c__Halobacteria	s__Halobacterium bonnevillei	Contig	FALSE	3945	43	3902	384	647	11	1.7	376	635	49	86	0	0.0	49	86	14	26	0	0.0	14	26
+GCF_009831575	p__Halobacteriota	c__Halobacteria	s__Halovenus carboxidivorans	Contig	FALSE	3288	33	3255	266	456	10	2.193	259	446	22	40	0	0.0	22	40	6	12	0	0.0	6	12
+GCF_009831625	p__Halobacteriota	c__Halobacteria	s__Halobaculum saliterrae	Contig	FALSE	3736	33	3703	413	698	3	0.43	411	694	108	198	2	1.01	107	196	39	74	2	2.703	38	72
+GCF_009834785	p__Halobacteriota	c__Halobacteria	s__Natronorubrum halalkaliphilum	Scaffold	FALSE	4444	80	4364	597	985	27	2.741	579	958	79	144	12	8.333	72	132	20	38	8	21.053	16	30
+GCF_009900715	p__Halobacteriota	c__Halobacteria	s__Halococcus salsus	Scaffold	FALSE	3571	92	3479	503	833	53	6.363	468	779	127	223	32	14.35	108	191	39	76	14	18.421	31	62
+GCF_009914725	p__Halobacteriota	c__Methanomicrobia	s__Methanogenium sp009914725	Contig	FALSE	2285	50	2235	106	198	13	6.566	98	185	28	53	11	20.755	21	42	7	13	7	53.846	3	6
+GCF_010119195	p__Halobacteriota	c__Halobacteria	s__Haloarcula salina	Scaffold	FALSE	3817	36	3781	437	742	9	1.213	431	731	49	92	2	2.174	48	90	6	12	0	0.0	6	12
+GCF_010119205	p__Halobacteriota	c__Halobacteria	s__Haloarcula limicola	Contig	FALSE	3898	31	3867	480	812	5	0.616	476	805	47	89	2	2.247	46	87	15	28	2	7.143	14	26
+GCF_010747475	p__Halobacteriota	c__Halobacteria	s__Halorussus sp010747475	Contig	FALSE	4511	35	4476	475	794	7	0.882	470	786	52	95	0	0.0	52	95	5	10	0	0.0	5	10
+GCF_011043775	p__Halobacteriota	c__Halobacteria	s__Natronolimnobius sp011043775	Contig	FALSE	4508	107	4401	568	927	45	4.854	537	881	94	177	18	10.169	84	159	20	38	7	18.421	16	31
+GCF_011440375	p__Halobacteriota	c__Halobacteria	s__Halorubellus sp011440375	Scaffold	FALSE	3677	36	3641	340	587	8	1.363	335	578	29	53	0	0.0	29	53	2	4	0	0.0	2	4
+GCF_011602445	p__Halobacteriota	c__Halobacteria	s__Haloarcula pellucida	Complete Genome	TRUE	5141	163	4978	764	1281	73	5.699	714	1207	193	357	42	11.765	166	315	78	141	34	24.113	56	107
+GCF_011620785	p__Halobacteriota	c__Methanosarcinia	s__Methanothrix sp011620785	Scaffold	FALSE	2268	33	2235	123	218	3	1.376	121	214	29	52	0	0.0	29	52	2	4	0	0.0	2	4
+GCF_011620795	p__Halobacteriota	c__Methanomicrobia	s__Methanoculleus marisnigri_B	Scaffold	FALSE	2451	59	2392	182	334	25	7.485	164	309	38	64	24	37.5	21	40	15	20	16	80.0	2	4
+GCF_011627345	p__Halobacteriota	c__Halobacteria	s__Halolamina pelagica	Scaffold	FALSE	3212	67	3145	314	544	29	5.331	295	514	74	137	19	13.869	64	118	27	49	7	14.286	23	42
+GCF_011734195	p__Halobacteriota	c__Halobacteria	s__Halobacterium sp011734195	Contig	FALSE	3121	38	3083	297	504	17	3.373	285	484	33	58	4	6.897	31	54	6	11	0	0.0	6	11
+GCF_012027305	p__Methanobacteriota_B	c__Thermococci	s__Thermococcus sp012027305	Contig	FALSE	2242	25	2217	148	262	8	3.053	143	254	8	14	6	42.857	4	8	0	0	0	0.0	0	0
+GCF_012027325	p__Methanobacteriota_B	c__Thermococci	s__Thermococcus_B sp012027325	Contig	FALSE	2490	47	2443	243	411	23	5.596	230	388	57	106	17	16.038	48	89	18	36	8	22.222	14	28
+GCF_012027355	p__Methanobacteriota_B	c__Thermococci	s__Thermococcus sp012027355	Contig	FALSE	2374	30	2344	119	215	11	5.116	111	203	21	38	11	28.947	13	26	3	6	2	33.333	2	4
+GCF_012027395	p__Methanobacteriota_B	c__Thermococci	s__Thermococcus sp012027395	Contig	FALSE	2202	18	2184	164	282	4	1.418	161	278	28	49	3	6.122	26	46	3	6	0	0.0	3	6
+GCF_012027425	p__Methanobacteriota_B	c__Thermococci	s__Thermococcus_A sp012027425	Contig	FALSE	2245	37	2208	136	235	14	5.957	127	221	12	23	5	21.739	9	18	3	5	5	100.0	0	0
+GCF_012027495	p__Methanobacteriota_B	c__Thermococci	s__Thermococcus sp012027495	Contig	FALSE	2333	22	2311	144	247	7	2.834	138	240	16	27	7	25.926	10	20	5	10	2	20.0	4	8
+GCF_012027555	p__Methanobacteriota_B	c__Thermococci	s__Thermococcus sp012027555	Contig	FALSE	1946	12	1934	106	191	0	0.0	106	191	16	32	0	0.0	16	32	2	4	0	0.0	2	4
+GCF_012027595	p__Methanobacteriota_B	c__Thermococci	s__Thermococcus sp012027595	Contig	FALSE	2312	19	2293	110	200	2	1.0	109	198	12	24	2	8.333	11	22	0	0	0	0.0	0	0
+GCF_012027615	p__Methanobacteriota_B	c__Thermococci	s__Thermococcus sp012027615	Contig	FALSE	2549	45	2504	195	332	25	7.53	177	307	25	39	19	48.718	11	20	13	19	12	63.158	4	7
+GCF_012027635	p__Methanobacteriota_B	c__Thermococci	s__Thermococcus sp012027635	Contig	FALSE	2178	13	2165	101	178	2	1.124	100	176	8	16	2	12.5	7	14	0	0	0	0.0	0	0
+GCF_012027645	p__Methanobacteriota_B	c__Thermococci	s__Thermococcus sp012027645	Contig	FALSE	2085	13	2072	126	226	0	0.0	126	226	4	8	0	0.0	4	8	0	0	0	0.0	0	0
+GCF_012163165	p__Halobacteriota	c__Halobacteria	s__Natronococcus jeotgali	Scaffold	FALSE	4116	126	3990	589	994	65	6.539	550	928	124	222	46	20.721	98	176	39	73	30	41.096	22	43
+GCF_012222305	p__Thermoproteota	c__Thermoprotei_A	s__Sulfurisphaera sp012222305	Complete Genome	TRUE	3000	132	2868	232	397	80	20.151	174	316	75	117	73	62.393	22	43	47	69	58	84.058	6	11
+GCF_012726155	p__Halobacteriota	c__Halobacteria	s__Haloarcula rubripromontorii	Scaffold	FALSE	4024	50	3974	448	777	12	1.544	441	765	79	149	7	4.698	75	142	18	35	5	14.286	15	30
+GCF_013267195	p__Halobacteriota	c__Halobacteria	s__Halorubrum salinarum	Complete Genome	TRUE	3290	57	3233	311	531	20	3.766	299	510	47	89	4	4.494	45	85	10	20	4	20.0	8	16
+GCF_013329165	p__Halobacteriota	c__Methanomicrobia	s__Methanocalculus sp9912u	Scaffold	FALSE	2117	53	2064	119	223	10	4.484	114	213	38	73	6	8.219	35	67	22	43	4	9.302	20	39
+GCF_013340765	p__Thermoproteota	c__Nitrososphaeria	s__Conexivisphaera calida	Complete Genome	TRUE	1614	34	1580	110	195	14	7.179	101	181	42	78	12	15.385	34	66	19	36	9	25.0	14	27
+GCF_013342145	p__Halobacteriota	c__Halobacteria	s__Haloterrigena gelatinilytica	Contig	FALSE	4541	46	4495	542	921	9	0.977	536	911	69	128	0	0.0	69	128	8	15	0	0.0	8	15
+GCF_013343295	p__Thermoproteota	c__Thermoprotei_A	s__Metallosphaera tengchongensis	Complete Genome	TRUE	2335	73	2262	107	191	42	21.99	79	148	28	46	26	56.522	11	20	5	9	2	22.222	4	7
+GCF_013377755	p__Halobacteriota	c__Methanomicrobia	s__Methanofollis tationis	Contig	FALSE	2313	127	2186	218	355	96	27.042	140	259	109	156	93	59.615	32	63	87	116	90	77.586	13	26
+GCF_013388255	p__Halobacteriota	c__Methanosarcinia	s__Methanolobus zinderi	Complete Genome	TRUE	2659	34	2625	249	420	14	3.333	240	405	36	69	10	14.493	30	59	19	36	8	22.222	14	28
+GCF_013388945	p__Thermoproteota	c__Nitrososphaeria	s__Nitrososphaera sp013388945	Contig	FALSE	2443	25	2418	148	265	8	3.019	142	257	21	40	5	12.5	18	35	6	12	0	0.0	6	12
+GCF_013391085	p__Halobacteriota	c__Halobacteria	s__Natronomonas halophila	Complete Genome	TRUE	3392	33	3359	367	637	9	1.413	361	627	84	161	4	2.484	82	157	54	108	4	3.704	52	104
+GCF_013391105	p__Halobacteriota	c__Halobacteria	s__Natronomonas salina	Complete Genome	TRUE	3913	45	3868	481	802	19	2.369	466	781	62	110	5	4.545	59	105	8	15	0	0.0	8	15
+GCF_013401515	p__Halobacteriota	c__Halobacteria	s__Halorarum halophilum	Complete Genome	TRUE	4293	39	4254	570	930	9	0.968	562	921	64	114	0	0.0	64	114	10	18	0	0.0	10	18
+GCF_013402815	p__Halobacteriota	c__Halobacteria	s__Natrinema halophilum	Complete Genome	TRUE	4843	103	4740	534	912	28	3.07	515	882	94	170	9	5.294	89	161	21	41	6	14.634	18	35
+GCF_013402875	p__Halobacteriota	c__Halobacteria	s__Halorarum salinum	Complete Genome	TRUE	4294	44	4250	495	839	8	0.954	488	830	46	84	0	0.0	46	84	7	14	0	0.0	7	14
+GCF_013407145	p__Thermoproteota	c__Nitrososphaeria	s__Nitrosopumilus cobalaminigenes	Complete Genome	TRUE	1906	11	1895	91	164	0	0.0	91	164	16	30	0	0.0	16	30	1	2	0	0.0	1	2
+GCF_013407165	p__Thermoproteota	c__Nitrososphaeria	s__Nitrosopumilus oxyclinae	Complete Genome	TRUE	1890	9	1881	90	161	0	0.0	90	161	19	34	0	0.0	19	34	5	8	0	0.0	5	8
+GCF_013407185	p__Thermoproteota	c__Nitrososphaeria	s__Nitrosopumilus ureiphilus	Complete Genome	TRUE	2638	40	2598	219	366	13	3.552	211	353	53	92	11	11.957	47	81	18	33	6	18.182	15	27
+GCF_013407275	p__Thermoproteota	c__Nitrososphaeria	s__Nitrosotenuis sp013407275	Complete Genome	TRUE	2150	17	2133	131	223	6	2.691	128	217	20	38	4	10.526	18	34	2	4	0	0.0	2	4
+GCF_013407385	p__Thermoproteota	c__Nitrososphaeria	s__Nitrosarchaeum koreense	Complete Genome	TRUE	2144	18	2126	108	189	4	2.116	106	185	20	37	0	0.0	20	37	4	8	0	0.0	4	8
+GCF_013415885	p__Halobacteriota	c__Halobacteria	s__Halosimplex rubrum	Complete Genome	TRUE	4418	87	4331	575	961	44	4.579	543	916	96	167	26	15.569	78	140	32	54	21	38.889	18	33
+GCF_013415905	p__Halobacteriota	c__Halobacteria	s__Halosimplex pelagicum	Complete Genome	TRUE	5131	128	5003	690	1124	63	5.605	641	1059	158	282	44	15.603	129	238	98	177	30	16.949	78	147
+GCF_013456555	p__Halobacteriota	c__Halobacteria	s__Natrinema zhouii	Complete Genome	TRUE	5431	152	5279	958	1548	55	3.553	923	1493	334	570	36	6.316	313	534	155	271	20	7.38	143	251
+GCF_013760955	p__AGJL01	c__Methanococci	s__Methanococcus maripaludis_A	Scaffold	FALSE	1837	17	1820	128	231	8	3.463	123	223	41	78	2	2.564	40	76	9	18	0	0.0	9	18
+GCF_013839425	p__Halobacteriota	c__Halobacteria	s__Halorhabdus salina	Scaffold	FALSE	2901	53	2848	175	310	11	3.548	168	299	16	28	2	7.143	15	26	3	6	0	0.0	3	6
+GCF_013839515	p__Halobacteriota	c__Halobacteria	s__Natronomonas sp013839515	Scaffold	FALSE	2837	62	2775	196	344	17	4.942	184	326	31	58	10	17.241	26	48	9	16	4	25.0	7	12
+GCF_014078525	p__Thermoproteota	c__Nitrososphaeria	s__Nitrosopumilus sp014078525	Scaffold	FALSE	2162	24	2138	163	280	9	3.214	157	271	36	67	4	5.97	34	63	8	15	0	0.0	8	15
+GCF_014212355	p__Halobacteriota	c__Halobacteria	s__Haloquadratum rubrum	Contig	FALSE	3427	68	3359	272	466	18	3.863	260	447	41	76	11	14.474	35	65	6	10	3	30.0	4	7
+GCF_014646535	p__Thermoproteota	c__Thermoprotei	s__Thermocladium modestius	Scaffold	FALSE	1959	30	1929	46	89	8	8.989	42	81	4	8	4	50.0	2	4	3	6	2	33.333	2	4
+GCF_014646795	p__Thermoplasmatota	c__Thermoplasmata	s__Thermogymnomonas acidicola	Scaffold	FALSE	1696	22	1674	36	69	1	1.449	35	67	1	2	1	50.0	0	0	0	0	0	0.0	0	0
+GCF_014646875	p__Halobacteriota	c__Halobacteria	s__Haloquadratum salinum	Scaffold	FALSE	3015	102	2913	198	353	20	5.666	187	333	31	57	13	22.807	24	44	13	23	11	47.826	7	12
+GCF_014647115	p__Halobacteriota	c__Halobacteria	s__Halarchaeum rubridurum	Contig	FALSE	2893	58	2835	308	528	14	2.652	299	512	74	138	9	6.522	69	128	21	42	7	16.667	17	34
+GCF_014647155	p__Halobacteriota	c__Halobacteria	s__Halarchaeum nitratireducens	Contig	FALSE	3219	76	3143	410	701	25	3.566	395	676	107	197	12	6.091	100	185	20	40	4	10.0	18	36
+GCF_014647415	p__Halobacteriota	c__Halobacteria	s__Haloarcula sebkhae	Scaffold	FALSE	4301	69	4232	450	765	21	2.745	437	743	69	122	13	10.656	61	108	15	27	4	14.815	12	23
+GCF_014647475	p__Halobacteriota	c__Halobacteria	s__Halocalculus aciditolerans	Contig	FALSE	3460	60	3400	369	621	18	2.899	356	601	50	92	2	2.174	49	90	6	12	2	16.667	5	10
+GCF_014876775	p__Thermoproteota	c__Thermoprotei	s__Thermofilum lucidum	Complete Genome	TRUE	1768	15	1753	72	127	0	0.0	72	127	6	12	0	0.0	6	12	0	0	0	0.0	0	0
+GCF_014889545	p__Methanobacteriota	c__Methanobacteria	s__Methanothermobacter thermautotrophicus_A	Contig	FALSE	1774	20	1754	66	123	2	1.626	65	121	11	21	0	0.0	11	21	1	2	0	0.0	1	2
+GCF_014962245	p__Thermoproteota	c__Thermoprotei_A	s__Thermosphaera chiliense	Complete Genome	TRUE	1407	11	1396	29	51	0	0.0	29	51	2	4	0	0.0	2	4	0	0	0	0.0	0	0
+GCF_015062915	p__Methanobacteriota	c__Methanobacteria	s__Methanocatella thaueri_B	Scaffold	FALSE	1911	42	1869	116	208	20	9.615	103	188	21	38	12	31.579	13	26	10	16	12	75.0	2	4
+GCF_015062935	p__Methanobacteriota	c__Methanobacteria	s__Methanocatella sp015062935	Scaffold	FALSE	2358	75	2283	307	501	37	7.385	284	464	121	194	17	8.763	110	177	46	75	16	21.333	35	59
+GCF_015062985	p__Methanobacteriota	c__Methanobacteria	s__Methanocatella sp015062985	Scaffold	FALSE	1937	23	1914	144	256	2	0.781	143	254	39	76	0	0.0	39	76	4	8	0	0.0	4	8
+GCF_015063065	p__Methanobacteriota	c__Methanobacteria	s__Methanocatella sp017434555	Contig	FALSE	2306	74	2232	191	334	14	4.192	183	318	30	60	9	15.0	25	50	14	28	5	17.857	11	22
+GCF_015521575	p__Halobacteriota	c__Archaeoglobi	s__Ferroglobus sp015520115	Contig	FALSE	2235	15	2220	127	226	0	0.0	127	226	23	46	0	0.0	23	46	18	36	0	0.0	18	36
+GCF_015523155	p__AGJL01	c__Methanococci	s__Methanofervidicoccus sp015523155	Contig	FALSE	1519	23	1496	50	98	4	4.082	48	94	15	30	4	13.333	13	26	7	14	4	28.571	5	10
+GCF_016065055	p__Halobacteriota	c__Halobacteria	s__Halosimplex litoreum	Complete Genome	TRUE	4056	36	4020	451	755	11	1.457	444	744	35	63	2	3.175	34	61	6	9	0	0.0	6	9
+GCF_016222945	p__Methanobacteriota	c__Methanobacteria	s__Methanobacterium_D sp016222945	Scaffold	FALSE	2318	34	2284	186	333	9	2.703	180	323	29	52	4	7.692	27	48	6	10	0	0.0	6	10
+GCF_016278365	p__Halobacteriota	c__Methanosarcinia	s__Methanolobus sp016278365	Scaffold	FALSE	2775	56	2719	256	425	22	5.176	242	403	62	117	19	16.239	51	98	14	27	7	25.926	10	20
+GCF_016278385	p__Halobacteriota	c__Methanosarcinia	s__Methanolobus sp016278385	Scaffold	FALSE	2866	59	2807	219	382	16	4.188	208	365	56	101	13	12.871	48	87	10	20	6	30.0	7	14
+GCF_016282985	p__Methanobacteriota	c__Methanobacteria	s__Methanosphaera sp016282985	Contig	FALSE	1825	59	1766	84	148	17	11.486	72	130	10	19	6	31.579	7	13	3	6	2	33.333	2	4
+GCF_016757965	p__Halobacteriota	c__Archaeoglobi	s__Archaeoglobus neptunius	Contig	FALSE	2446	17	2429	171	297	6	2.02	168	291	28	56	6	10.714	25	50	12	24	6	25.0	9	18
+GCF_016806735	p__Micrarchaeota	c__Micrarchaeia	s__Micrarchaeum_A acidiphilum_A	Complete Genome	TRUE	1020	7	1013	24	43	3	6.977	22	40	6	12	2	16.667	5	10	3	6	2	33.333	2	4
+GCF_016906025	p__Halobacteriota	c__Halobacteria	s__Haloterrigena salifodinae	Complete Genome	TRUE	4934	62	4872	697	1162	25	2.151	682	1135	111	200	9	4.5	106	191	20	38	6	15.789	17	32
+GCF_016917835	p__Halobacteriota	c__Halobacteria	s__Halobacterium salinarum	Complete Genome	TRUE	2551	47	2504	176	314	12	3.822	170	302	42	78	6	7.692	39	72	11	22	4	18.182	9	18
+GCF_017094465	p__Halobacteriota	c__Halobacteria	s__Halapricum sp017094465	Complete Genome	TRUE	2875	65	2810	241	419	29	6.921	222	390	43	80	15	18.75	34	65	9	17	7	41.176	5	10
+GCF_017094485	p__Halobacteriota	c__Halobacteria	s__Natranaeroarchaeum sulfidigenes	Complete Genome	TRUE	3160	41	3119	263	463	18	3.888	252	444	36	65	8	12.308	32	57	10	20	4	20.0	8	16
+GCF_017094505	p__Halobacteriota	c__Halobacteria	s__Halapricum sp017094505	Complete Genome	TRUE	2944	37	2907	249	433	12	2.771	241	421	32	60	7	11.667	28	53	7	12	3	25.0	5	9
+GCF_017094525	p__Halobacteriota	c__Halobacteria	s__Halapricum desulfuricans	Complete Genome	TRUE	2950	101	2849	273	467	49	10.493	238	418	66	116	39	33.621	40	77	34	56	34	60.714	11	22
+GCF_017352095	p__Halobacteriota	c__Halobacteria	s__Natrinema longum	Complete Genome	TRUE	3555	56	3499	370	629	17	2.703	356	611	65	116	11	9.483	56	105	30	50	11	22.0	21	39
+GCF_017352155	p__Halobacteriota	c__Halobacteria	s__Haloterrigena alkaliphila	Complete Genome	TRUE	4141	59	4082	568	945	22	2.328	552	921	80	148	6	4.054	76	142	15	27	6	22.222	11	21
+GCF_017357105	p__Halobacteriota	c__Halobacteria	s__Natronosalvus caseinilyticus	Complete Genome	TRUE	4112	80	4032	497	827	41	4.958	469	785	77	146	18	12.329	67	128	20	40	6	15.0	17	34
+GCF_017357525	p__Halobacteriota	c__Methanomicrobia	s__Methanofollis aquaemaris	Complete Genome	TRUE	2551	29	2522	207	370	4	1.081	205	366	37	72	4	5.556	35	68	4	8	4	50.0	2	4
+GCF_017406825	p__Methanobacteriota	c__Methanobacteria	s__Methanocatella sp017406825	Contig	FALSE	1857	33	1824	192	325	13	4.0	185	312	87	156	2	1.282	86	154	49	95	2	2.105	48	93
+GCF_017409525	p__Methanobacteriota	c__Methanobacteria	s__Methanocatella sp017409525	Contig	FALSE	2073	49	2024	146	262	9	3.435	141	252	26	51	2	3.922	25	49	11	22	2	9.091	10	20
+GCF_017410345	p__Methanobacteriota	c__Methanobacteria	s__Methanobrevibacter sp017410345	Contig	FALSE	1696	23	1673	97	176	2	1.136	96	174	9	18	0	0.0	9	18	1	2	0	0.0	1	2
+GCF_017447225	p__Methanobacteriota	c__Methanobacteria	s__Methanocatella sp017447225	Contig	FALSE	2161	66	2095	168	297	17	5.724	159	279	36	69	8	11.594	32	61	15	29	8	27.586	11	21
+GCF_017468685	p__Methanobacteriota	c__Methanobacteria	s__Methanocatella sp017468685	Contig	FALSE	2372	65	2307	214	376	30	7.979	197	346	53	98	15	15.306	44	83	20	38	14	36.842	12	24
+GCF_017519255	p__Methanobacteriota	c__Methanobacteria	s__Methanocatella sp902770715	Contig	FALSE	1960	27	1933	123	220	9	4.091	118	211	21	42	0	0.0	21	42	5	10	0	0.0	5	10
+GCF_017539065	p__Methanobacteriota	c__Methanobacteria	s__Methanocatella sp017539065	Contig	FALSE	1787	25	1762	106	197	6	3.046	103	191	17	31	0	0.0	17	31	4	8	0	0.0	4	8
+GCF_017622775	p__Methanobacteriota	c__Methanobacteria	s__Methanocatella millerae_B	Contig	FALSE	2268	55	2213	210	366	15	4.098	202	350	50	100	6	6.0	47	94	11	22	2	9.091	10	20
+GCF_017656475	p__Halobacteriota	c__Archaeoglobi	s__Archaeoglobus sp017656475	Contig	FALSE	2381	39	2342	187	325	8	2.462	183	317	65	116	2	1.724	64	114	36	70	2	2.857	35	68
+GCF_017656495	p__Methanobacteriota_B	c__Thermococci	s__Thermococcus_B sp017656495	Contig	FALSE	2245	17	2228	142	247	3	1.215	140	244	8	16	2	12.5	7	14	2	4	0	0.0	2	4
+GCF_017873335	p__Methanobacteriota_B	c__Thermococci	s__Thermococcus stetteri	Contig	FALSE	2282	45	2237	131	229	23	10.044	116	206	31	56	16	28.571	20	40	12	21	11	52.381	5	10
+GCF_017873415	p__Halobacteriota	c__Methanosarcinia	s__Methanolobus bombayensis	Contig	FALSE	2877	66	2811	286	473	36	7.611	260	437	82	146	36	24.658	57	110	35	60	28	46.667	17	32
+GCF_017873555	p__Halobacteriota	c__Halobacteria	s__Halorubrum trapanicum	Contig	FALSE	2993	53	2940	267	455	23	5.055	252	430	59	107	15	14.019	50	92	16	29	10	34.483	11	19
+GCF_017873815	p__Halobacteriota	c__Halobacteria	s__Halorubrum alkaliphilum	Contig	FALSE	3095	92	3003	293	510	45	8.824	266	465	73	134	23	17.164	60	111	27	52	13	25.0	20	39
+GCF_017873855	p__Halobacteriota	c__Methanomicrobia	s__Methanolinea_B mesophila	Contig	FALSE	2525	10	2515	179	310	0	0.0	179	310	26	45	0	0.0	26	45	7	13	0	0.0	7	13
+GCF_017874235	p__Halobacteriota	c__Halobacteria	s__Halolamina salifodinae	Contig	FALSE	2818	44	2774	214	373	15	4.021	205	357	18	34	4	11.765	16	30	9	17	4	23.529	7	13
+GCF_017874375	p__Halobacteriota	c__Methanosarcinia	s__Methanohalophilus levihalophilus	Contig	FALSE	2225	25	2200	123	226	6	2.655	120	220	18	36	4	11.111	16	32	7	14	0	0.0	7	14
+GCF_017874455	p__Methanobacteriota	c__Methanobacteria	s__Methanobacterium_C aggregans	Contig	FALSE	2250	23	2227	210	369	6	1.626	207	363	57	108	4	3.704	55	104	14	27	0	0.0	14	27
+GCF_017875315	p__Halobacteriota	c__Methanomicrobia	s__Methanomicrobium sp017875315	Contig	FALSE	2478	24	2454	217	353	3	0.85	215	350	49	86	3	3.488	47	83	10	15	0	0.0	10	15
+GCF_017875325	p__Halobacteriota	c__Methanomicrobia	s__Methanofollis sp017875325	Contig	FALSE	2668	36	2632	176	318	8	2.516	172	310	27	54	2	3.704	26	52	2	4	0	0.0	2	4
+GCF_017875395	p__AGJL01	c__Methanococci	s__Methanococcus voltae_C	Contig	FALSE	1671	18	1653	75	136	4	2.941	73	132	7	14	2	14.286	6	12	0	0	0	0.0	0	0
+GCF_017940815	p__Methanobacteriota	c__Methanobacteria	s__Methanocatella sp017940815	Contig	FALSE	2041	76	1965	169	285	37	12.982	143	246	32	55	24	43.636	15	30	18	29	23	79.31	3	6
+GCF_018128925	p__Thermoproteota	c__Nitrososphaeria	s__HKST03 sp018128925	Complete Genome	TRUE	1984	14	1970	106	185	0	0.0	106	185	18	35	0	0.0	18	35	1	2	0	0.0	1	2
+GCF_018132105	p__Halobacteriota	c__Methanomicrobia	s__Methanocalculus chunghsingensis	Scaffold	FALSE	2231	57	2174	144	262	22	8.397	132	240	38	73	18	24.658	29	55	19	36	12	33.333	13	24
+GCF_018141185	p__Methanobacteriota	c__Methanobacteria	s__Methanobacterium_F alkalithermotolerans	Complete Genome	TRUE	2157	31	2126	134	243	15	6.173	124	227	25	45	10	22.222	19	35	8	12	8	66.667	3	4
+GCF_018228765	p__Halobacteriota	c__Halobacteria	s__Halorubrum ruber	Complete Genome	TRUE	2960	46	2914	215	369	23	6.233	198	345	27	48	17	35.417	17	31	10	18	12	66.667	3	6
+GCF_018433835	p__Halobacteriota	c__Methanomicrobia	s__Methanoculleus sp018433835	Contig	FALSE	2921	46	2875	287	508	12	2.362	280	495	65	126	10	7.937	60	116	11	22	4	18.182	9	18
+GCF_018434035	p__Halobacteriota	c__Methanosarcinia	s__Methanomethylovorans sp001896725	Contig	FALSE	1999	22	1977	95	174	2	1.149	94	172	12	24	2	8.333	11	22	5	10	2	20.0	4	8
+GCF_018502485	p__Halobacteriota	c__Methanomicrobia	s__Methanospirillum purgamenti	Complete Genome	TRUE	3312	101	3211	351	565	66	11.681	300	499	101	154	63	40.909	53	91	57	83	62	74.699	12	21
+GCF_018609725	p__Halobacteriota	c__Methanosarcinia	s__Methanohalobium sp018609725	Contig	FALSE	2249	107	2142	188	327	62	18.96	149	264	80	144	51	35.417	49	93	46	89	25	28.09	32	64
+GCF_018623055	p__Halobacteriota	c__Halobacteria	s__Halorubrum sp018623055	Complete Genome	TRUE	3015	48	2967	194	334	17	5.09	182	316	29	53	8	15.094	24	45	14	26	8	30.769	9	18
+GCF_018687785	p__Halobacteriota	c__Methanomicrobia	s__Methanovulcanius yangii	Contig	FALSE	2212	21	2191	135	249	3	1.205	133	245	49	85	0	0.0	49	85	34	56	0	0.0	34	56
+GCF_019175345	p__Thermoproteota	c__Thermoprotei_A	s__Saccharolobus shibatae	Complete Genome	TRUE	3165	126	3039	351	607	69	11.367	302	537	157	265	52	19.623	120	213	120	201	38	18.905	92	163
+GCF_019599405	p__Halobacteriota	c__Halobacteria	s__Haloarcula salinisoli	Scaffold	FALSE	4132	55	4077	486	821	16	1.949	477	805	100	178	6	3.371	97	172	25	45	0	0.0	25	45
+GCF_019599465	p__Halobacteriota	c__Halobacteria	s__Haloarcula rubra	Contig	FALSE	4818	118	4700	710	1186	64	5.396	664	1121	140	253	40	15.81	113	213	49	84	31	36.905	27	53
+GCF_019633745	p__Halobacteriota	c__Methanomicrobia	s__Methanofollis formosanus	Chromosome	TRUE	2673	51	2622	247	428	14	3.271	238	413	60	106	6	5.66	56	100	16	29	2	6.897	15	27
+GCF_019669925	p__Methanobacteriota	c__Methanobacteria	s__Methanobinarius arboriphilus_A	Complete Genome	TRUE	2022	50	1972	164	291	17	5.842	154	273	36	65	9	13.846	31	56	12	23	7	30.435	8	16
+GCF_019669965	p__Halobacteriota	c__Methanomicrobia	s__Methanoculleus chikugoensis	Complete Genome	TRUE	2588	35	2553	207	368	13	3.533	198	355	34	60	10	16.667	27	50	6	9	7	77.778	1	2
+GCF_019693215	p__Halobacteriota	c__Halobacteria	s__IM2453 sp019693215	Complete Genome	TRUE	2590	115	2475	186	316	64	20.253	140	251	58	92	48	52.174	27	44	28	43	28	65.116	11	15
+GCF_019704315	p__Thermoproteota	c__Thermoprotei_A	s__Stygiolobus caldivivus	Complete Genome	TRUE	3012	70	2942	191	334	29	8.683	171	303	31	55	22	40.0	16	32	15	24	16	66.667	4	8
+GCF_019823105	p__Halobacteriota	c__Halobacteria	s__Halobaculum magnesiiphilum	Complete Genome	TRUE	3719	66	3653	374	623	34	5.457	349	587	53	93	19	20.43	40	72	14	23	13	56.522	5	10
+GCF_019879105	p__Halobacteriota	c__Halobacteria	s__Natrinema sp019879105	Complete Genome	TRUE	5936	238	5698	897	1430	129	9.021	797	1298	259	410	100	24.39	182	310	121	181	78	43.094	61	103
+GCF_019880225	p__Halobacteriota	c__Halobacteria	s__Halobaculum rubrum	Complete Genome	TRUE	3043	34	3009	260	447	6	1.342	256	440	64	120	5	4.167	61	114	41	82	4	4.878	39	78
+GCF_019880245	p__Halobacteriota	c__Halobacteria	s__Halobaculum roseum	Complete Genome	TRUE	3722	58	3664	406	693	29	4.185	387	662	89	159	16	10.063	79	142	24	45	11	24.444	17	34
+GCF_019931065	p__Methanobacteriota	c__Methanobacteria	s__Methanobacterium_B spitsbergense	Scaffold	FALSE	2779	42	2737	335	564	14	2.482	326	550	94	171	5	2.924	90	166	17	34	0	0.0	17	34
+GCF_020097815	p__Halobacteriota	c__Halobacteria	s__Haloprofundus salinisoli	Complete Genome	TRUE	3460	27	3433	333	567	4	0.705	330	562	38	67	0	0.0	38	67	6	11	0	0.0	6	11
+GCF_020097835	p__Halobacteriota	c__Halobacteria	s__Haloprofundus halobius	Complete Genome	TRUE	4018	56	3962	484	812	17	2.094	473	794	86	150	4	2.667	84	146	13	25	0	0.0	13	25
+GCF_020148105	p__Methanobacteriota	c__Methanobacteria	s__Methanobinarius sp020148105	Contig	FALSE	1791	24	1767	136	233	7	3.004	132	226	23	45	0	0.0	23	45	9	18	0	0.0	9	18
+GCF_020150815	p__Halobacteriota	c__Halobacteria	s__Haloprofundus salilacus	Complete Genome	TRUE	3742	50	3692	413	695	16	2.302	402	677	58	99	6	6.061	54	93	8	14	2	14.286	7	12
+GCF_020177375	p__Halobacteriota	c__Halobacteria	s__Saliphagus infecundisoli	Contig	FALSE	4627	213	4414	907	1407	128	9.097	822	1278	372	602	98	16.279	311	504	177	322	69	21.429	135	253
+GCF_020216685	p__Halobacteriota	c__Methanomicrobia	s__Methanospirillum hungatei_B	Contig	FALSE	3103	47	3056	215	370	2	0.541	214	368	28	52	0	0.0	28	52	1	2	0	0.0	1	2
+GCF_020217425	p__Halobacteriota	c__Halobacteria	s__Halomicrobium urmianum	Complete Genome	TRUE	4243	104	4139	636	1015	61	6.01	590	952	228	349	44	12.607	198	305	152	219	35	15.982	129	184
+GCF_020405185	p__Halobacteriota	c__Halobacteria	s__Halomicrobium salinisoli	Complete Genome	TRUE	3752	23	3729	395	663	1	0.151	394	661	52	93	0	0.0	52	93	8	15	0	0.0	8	15
+GCF_020405205	p__Halobacteriota	c__Halobacteria	s__Natrinema salinisoli	Complete Genome	TRUE	4673	54	4619	626	1043	11	1.055	619	1031	136	232	2	0.862	135	230	34	65	2	3.077	33	63
+GCF_020405225	p__Halobacteriota	c__Halobacteria	s__Natrinema sp020405225	Complete Genome	TRUE	5362	99	5263	914	1554	42	2.703	886	1508	345	639	23	3.599	333	616	216	417	11	2.638	210	406
+GCF_020515625	p__Halobacteriota	c__Halobacteria	s__Natrinema amylolyticum	Contig	FALSE	4562	61	4501	635	1046	17	1.625	624	1027	76	139	6	4.317	73	133	15	29	4	13.793	13	25
+GCF_020567425	p__Halobacteriota	c__Halobacteria	s__Salinirubrum litoreum	Contig	FALSE	3945	39	3906	459	768	19	2.474	446	749	53	97	10	10.309	46	86	10	18	3	16.667	8	15
+GCF_020567525	p__Halobacteriota	c__Halobacteria	s__Halorubellus salinus	Contig	FALSE	3963	47	3916	366	619	11	1.777	359	607	30	54	6	11.111	27	48	4	8	4	50.0	2	4
+GCF_020614375	p__Halobacteriota	c__Halobacteria	s__Haladaptatus salinisoli	Complete Genome	TRUE	5180	47	5133	934	1500	13	0.867	923	1486	150	273	4	1.465	148	269	23	44	0	0.0	23	44
+GCF_020614395	p__Halobacteriota	c__Halobacteria	s__Salarchaeum japonicum	Complete Genome	TRUE	2546	22	2524	207	355	2	0.563	206	353	18	34	0	0.0	18	34	2	4	0	0.0	2	4
+GCF_020618475	p__Halobacteriota	c__Halobacteria	s__Haladaptatus halobius	Complete Genome	TRUE	8143	142	8001	1998	2993	74	2.472	1944	2917	651	1066	37	3.471	629	1028	141	265	6	2.264	138	259
+GCF_020696975	p__Halobacteriota	c__Methanomicrobia	s__Methanoculleus sp020696975	Contig	FALSE	2324	19	2305	156	286	0	0.0	156	286	16	31	0	0.0	16	31	0	0	0	0.0	0	0
+GCF_020700235	p__Halobacteriota	c__Halobacteria	s__Haladaptatus pallidirubidus	Complete Genome	TRUE	6785	102	6683	1773	2835	42	1.481	1743	2790	897	1631	23	1.41	885	1608	684	1332	16	1.201	676	1316
+GCF_020804225	p__Halobacteriota	c__Methanosarcinia	s__Methanosarcina sp020804225	Scaffold	FALSE	3856	114	3742	516	862	53	6.148	482	808	165	286	45	15.734	137	241	44	77	31	40.26	25	46
+GCF_020885915	p__Halobacteriota	c__Methanoliparia	s__Methanoliparum thermophilum	Complete Genome	TRUE	1350	11	1339	49	93	2	2.151	48	91	13	26	2	7.692	12	24	9	18	2	11.111	8	16
+GCF_020886315	p__Thermoproteota	c__Thermoprotei_A	s__Saccharolobus caldissimus	Complete Genome	TRUE	3318	194	3124	376	601	121	20.133	282	479	136	205	103	50.244	57	102	84	121	83	68.595	20	38
+GCF_021023085	p__Halobacteriota	c__Methanocellia	s__Methanooceanicella nereidis	Contig	FALSE	3093	22	3071	250	452	4	0.885	248	448	36	70	2	2.857	35	68	12	23	2	8.696	11	21
+GCF_021028995	p__Halobacteriota	c__Halobacteria	s__Halobacterium sp021028995	Contig	FALSE	3625	175	3450	481	777	99	12.741	407	677	149	245	65	26.531	107	180	56	100	45	45.0	30	55
+GCF_021159085	p__Methanobacteriota_B	c__Thermococci	s__Thermococcus_A sp003663525	Contig	FALSE	1877	23	1854	97	173	4	2.312	95	169	6	12	2	16.667	5	10	0	0	0	0.0	0	0
+GCF_021162525	p__Methanobacteriota_B	c__Thermococci	s__Palaeococcus sp003663695	Contig	FALSE	1972	34	1938	104	183	8	4.372	100	175	18	36	4	11.111	16	32	6	12	0	0.0	6	12
+GCF_021184045	p__Halobacteriota	c__Methanosarcinia	s__Methanococcoides orientis	Complete Genome	TRUE	2359	19	2340	183	325	3	0.923	181	322	43	82	3	3.659	41	79	16	29	3	10.345	14	26
+GCF_021233415	p__Halobacteriota	c__Halobacteria	s__Halobacterium litoreum	Complete Genome	TRUE	2917	26	2891	241	418	6	1.435	238	412	19	33	0	0.0	19	33	4	8	0	0.0	4	8
+GCF_021233435	p__Halobacteriota	c__Halobacteria	s__Halobacterium noricense	Complete Genome	TRUE	3514	143	3371	464	765	96	12.549	390	668	173	297	73	24.579	120	224	99	171	56	32.749	58	115
+GCF_021249345	p__Halobacteriota	c__Halobacteria	s__Halobacterium wangiae	Complete Genome	TRUE	3273	33	3240	352	598	10	1.672	345	587	32	56	0	0.0	32	56	5	10	0	0.0	5	10
+GCF_021249405	p__Halobacteriota	c__Halobacteria	s__Halobacterium zhouii	Complete Genome	TRUE	2899	24	2875	222	396	2	0.505	221	394	21	41	0	0.0	21	41	1	2	0	0.0	1	2
+GCF_021431925	p__Halobacteriota	c__Halobacteria	s__Halobaculum sp021431925	Complete Genome	TRUE	3382	41	3341	277	483	5	1.035	274	477	28	48	0	0.0	28	48	5	9	0	0.0	5	9
+GCF_021654415	p__Thermoproteota	c__Thermoprotei_A	s__Metallosphaera javensis	Complete Genome	TRUE	2779	254	2525	301	439	201	45.786	131	235	187	235	196	83.404	24	36	163	206	187	90.777	14	19
+GCF_021655615	p__Thermoproteota	c__Thermoprotei_A	s__Acidianus sp021655615	Complete Genome	TRUE	2913	41	2872	201	348	10	2.874	192	336	30	53	0	0.0	30	53	6	10	0	0.0	6	10
+GCF_022014235	p__Methanobacteriota	c__Methanobacteria	s__Methanothermobacter sp022014235	Scaffold	FALSE	1820	20	1800	81	151	0	0.0	81	151	12	23	0	0.0	12	23	1	2	0	0.0	1	2
+GCF_022448665	p__Thermoplasmatota	c__Poseidoniia	s__Thalassarchaeum sp002507125	Scaffold	FALSE	1229	13	1216	23	46	2	4.348	22	44	10	20	2	10.0	9	18	7	14	2	14.286	6	12
+GCF_022448685	p__Thermoplasmatota	c__Poseidoniia	s__Thalassarchaeum betae	Contig	FALSE	1293	10	1283	25	49	0	0.0	25	49	6	12	0	0.0	6	12	3	6	0	0.0	3	6
+GCF_022693705	p__Thermoproteota	c__Thermoprotei	s__Thermofilum sp002855745	Chromosome	TRUE	1934	14	1920	103	170	2	1.176	102	168	19	29	2	6.897	18	27	2	4	0	0.0	2	4
+GCF_022768985	p__Methanobacteriota	c__Methanobacteria	s__Methanosphaera sp022768985	Contig	FALSE	1430	21	1409	74	124	3	2.419	72	120	11	22	2	9.091	10	20	1	2	0	0.0	1	2
+GCF_022869805	p__Halobacteriota	c__Halobacteria	s__Halosolutus halophilus	Complete Genome	TRUE	5033	67	4966	774	1272	20	1.572	759	1251	161	291	13	4.467	152	278	52	97	8	8.247	46	89
+GCF_022870485	p__Halobacteriota	c__Halobacteria	s__Halococcus morrhuae	Complete Genome	TRUE	4065	279	3786	721	1133	195	17.211	567	937	347	543	157	28.913	228	385	208	330	136	41.212	109	194
+GCF_023008545	p__Halobacteriota	c__Halobacteria	s__Natribaculum luteum	Complete Genome	TRUE	4624	219	4405	725	1166	143	12.264	610	1019	184	295	126	42.712	89	168	111	163	114	69.939	25	49
+GCF_023016325	p__Halobacteriota	c__Methanonatronarchaeia	s__Methanonatronarchaeum sp004212035	Complete Genome	TRUE	1432	32	1400	59	107	16	14.953	49	91	16	32	10	31.25	11	22	7	14	6	42.857	4	8
+GCF_023028105	p__Halobacteriota	c__Halobacteria	s__Halosolutus gelatinilyticus	Complete Genome	TRUE	4543	39	4504	641	1046	8	0.765	634	1038	78	144	0	0.0	78	144	4	8	0	0.0	4	8
+GCF_023028225	p__Halobacteriota	c__Halobacteria	s__Halorientalis litorea	Complete Genome	TRUE	3315	45	3270	316	551	10	1.815	310	540	49	94	2	2.128	48	92	12	22	0	0.0	12	22
+GCF_023028345	p__Halobacteriota	c__Halobacteria	s__Halorientalis marina	Complete Genome	TRUE	4829	123	4706	773	1273	66	5.185	726	1205	242	424	37	8.726	218	387	153	283	23	8.127	139	260
+GCF_023074835	p__Halobacteriota	c__Halobacteria	s__Halomarina salina	Contig	FALSE	4454	72	4382	607	1015	26	2.562	592	988	119	228	6	2.632	116	222	78	154	2	1.299	77	152
+GCF_023093535	p__Halobacteriota	c__Halobacteria	s__Halovivax limisalsi	Complete Genome	TRUE	3604	35	3569	361	604	9	1.49	354	594	39	74	0	0.0	39	74	4	8	0	0.0	4	8
+GCF_023115355	p__Halobacteriota	c__Halobacteria	s__Halocatena salina	Complete Genome	TRUE	4084	62	4022	482	815	13	1.595	474	800	76	132	4	3.03	74	128	16	28	2	7.143	15	26
+GCF_023167465	p__Methanobacteriota	c__Methanobacteria	s__Methanothermobacter_A tenebrarum	Complete Genome	TRUE	1622	20	1602	49	90	5	5.556	46	85	11	21	0	0.0	11	21	2	4	0	0.0	2	4
+GCF_023169545	p__Nanobdellota	c__Nanobdellia	s__Nanobdella aerobiophila	Complete Genome	TRUE	725	4	721	24	36	0	0.0	24	36	3	6	0	0.0	3	6	0	0	0	0.0	0	0
+GCF_023195915	p__Halobacteriota	c__Methanomicrobia	s__Methanoculleus sp023195915	Contig	FALSE	2621	33	2588	255	453	7	1.545	251	445	43	79	3	3.797	41	75	6	12	1	8.333	5	10
+GCF_023204835	p__Halobacteriota	c__Halobacteria	s__Salinarchaeum laminariae	Chromosome	TRUE	3038	31	3007	184	320	5	1.562	181	315	16	28	2	7.143	15	26	1	2	0	0.0	1	2
+GCF_023227715	p__Methanobacteriota	c__Methanobacteria	s__Methanobacterium_E alcaliphilum	Contig	FALSE	2348	26	2322	152	280	9	3.214	145	270	23	43	4	9.302	21	39	1	2	2	100.0	0	0
+GCF_023227875	p__Halobacteriota	c__Methanomicrobia	s__Methanoregula sp023227875	Contig	FALSE	2934	32	2902	304	535	10	1.869	299	525	82	148	8	5.405	78	140	16	31	6	19.355	13	25
+GCF_023229265	p__Halobacteriota	c__Methanosarcinia	s__Methanothrix sp002498745	Scaffold	FALSE	2822	80	2742	227	386	32	8.29	206	353	55	103	21	20.388	42	81	17	30	16	53.333	7	14
+GCF_023238205	p__Halobacteriota	c__Halobacteria	s__Halorussus limi	Complete Genome	TRUE	4612	63	4549	619	1030	19	1.845	607	1010	114	208	11	5.288	107	197	24	46	4	8.696	21	42
+GCF_023238445	p__Halobacteriota	c__Halobacteria	s__Halorussus gelatinilyticus	Complete Genome	TRUE	3689	39	3650	376	647	7	1.082	372	639	37	71	2	2.817	36	69	3	6	0	0.0	3	6
+GCF_023256255	p__Thermoproteota	c__Thermoprotei	s__Caldivirga sp023256255	Scaffold	FALSE	2168	29	2139	130	219	4	1.826	128	215	16	30	2	6.667	15	28	4	8	2	25.0	3	6
+GCF_023256325	p__Thermoproteota	c__Thermoprotei_A	s__Caldisphaera sp023256325	Scaffold	FALSE	1565	11	1554	41	78	0	0.0	41	78	6	12	0	0.0	6	12	2	4	0	0.0	2	4
+GCF_023256435	p__Thermoplasmatota	c__Thermoplasmata	s__Thermoplasma sp023256435	Scaffold	FALSE	1574	26	1548	42	83	4	4.819	40	79	7	14	4	28.571	5	10	2	4	2	50.0	1	2
+GCF_023276355	p__Halobacteriota	c__Halobacteria	s__Haloplanus halobius	Contig	FALSE	3055	72	2983	297	513	31	6.043	277	481	81	143	15	10.49	73	128	24	46	10	21.739	19	36
+GCF_023566055	p__Halobacteriota	c__Halobacteria	s__Halosolutus amylolyticus	Contig	FALSE	4469	70	4399	600	989	25	2.528	584	964	62	114	12	10.526	56	102	9	18	6	33.333	6	12
+GCF_023617305	p__Methanobacteriota	c__Methanobacteria	s__Methanocatella intestini	Complete Genome	TRUE	1772	68	1704	103	181	30	16.575	82	150	28	44	21	47.727	12	23	19	27	21	77.778	3	6
+GCF_023638035	p__Halobacteriota	c__Halobacteria	s__Natronocalculus amylovorans	Contig	FALSE	3325	53	3272	261	445	21	4.719	248	424	34	60	13	21.667	26	47	9	18	8	44.444	5	10
+GCF_023638055	p__Halobacteriota	c__Halobacteria	s__Natranaeroarchaeum aerophilum	Scaffold	FALSE	3397	71	3326	300	515	23	4.466	284	492	44	82	10	12.195	39	72	11	22	6	27.273	8	16
+GCF_023684405	p__Halobacteriota	c__Methanosarcinia	s__Methanococcoides seepicolus	Scaffold	FALSE	2839	141	2698	372	614	94	15.309	306	520	210	356	85	23.876	151	271	149	252	77	30.556	95	175
+GCF_023698535	p__Halobacteriota	c__Halobacteria	s__Halorientalis regularis	Contig	FALSE	4213	137	4076	496	817	71	8.69	446	746	107	189	49	25.926	75	140	41	70	32	45.714	20	38
+GCF_023699475	p__Halobacteriota	c__Halobacteria	s__Halomarina rubra	Scaffold	FALSE	4223	44	4179	492	823	14	1.701	483	808	57	107	7	6.542	53	100	9	16	2	12.5	8	14
+GCF_023702065	p__Halobacteriota	c__Methanomicrobia	s__Methanoculleus oceani	Contig	FALSE	2393	23	2370	180	326	2	0.613	179	324	26	49	2	4.082	25	47	1	2	0	0.0	1	2
+GCF_023702125	p__Halobacteriota	c__Halobacteria	s__Halorubrum hochsteinianum	Complete Genome	TRUE	3018	44	2974	248	411	19	4.623	233	391	43	63	14	22.222	34	49	25	33	10	30.303	18	23
+GCF_023703775	p__Halobacteriota	c__Halobacteria	s__Haloplanus halophilus	Complete Genome	TRUE	3542	64	3478	330	578	18	3.114	319	558	45	84	8	9.524	41	76	10	20	4	20.0	8	16
+GCF_023703795	p__Halobacteriota	c__Halobacteria	s__Haloplanus pelagicus	Complete Genome	TRUE	3980	131	3849	502	857	77	8.985	450	779	122	221	43	19.457	96	178	52	99	31	31.313	34	68
+GCF_023746595	p__Methanobacteriota_B	c__Thermococci	s__Thermococcus_A argininiproducens	Complete Genome	TRUE	2073	39	2034	136	234	25	10.684	119	209	19	31	15	48.387	8	16	4	6	6	100.0	0	0
+GCF_023913515	p__Halobacteriota	c__Halobacteria	s__Natronococcus zhouii	Complete Genome	TRUE	4606	81	4525	731	1222	35	2.864	708	1186	167	319	17	5.329	158	301	86	171	10	5.848	81	161
+GCF_023973145	p__Halobacteriota	c__Halobacteria	s__Natronosalvus vescus	Complete Genome	TRUE	3651	73	3578	362	603	35	5.804	336	567	42	72	20	27.778	29	52	19	32	18	56.25	7	14
+GCF_024022995	p__Methanobacteriota_B	c__Thermococci	s__Thermococcus_A aggregans	Chromosome	TRUE	2035	24	2011	120	209	5	2.392	117	204	14	27	3	11.111	12	24	2	4	0	0.0	2	4
+GCF_024054535	p__Methanobacteriota_B	c__Thermococci	s__Thermococcus_A alcaliphilus	Contig	FALSE	2081	29	2052	127	220	11	5.0	120	209	14	25	7	28.0	9	18	8	13	7	53.846	3	6
+GCF_024138125	p__Halobacteriota	c__Halobacteria	s__Halorussus salilacus	Complete Genome	TRUE	3594	38	3556	331	575	12	2.087	323	562	42	74	4	5.405	39	70	8	13	4	30.769	5	9
+GCF_024138145	p__Halobacteriota	c__Halobacteria	s__Natronosalvus halobius	Complete Genome	TRUE	3725	54	3671	375	637	20	3.14	363	616	33	61	8	13.115	29	53	9	16	0	0.0	9	16
+GCF_024138165	p__Halobacteriota	c__Halobacteria	s__Halorussus vallis	Complete Genome	TRUE	5048	60	4988	852	1419	25	1.762	837	1393	266	497	14	2.817	259	483	199	379	12	3.166	193	367
+GCF_024170505	p__Halobacteriota	c__Methanomicrobia	s__Methanocalculus alkaliphilus	Contig	FALSE	2169	36	2133	129	233	14	6.009	121	219	31	58	10	17.241	25	48	8	15	7	46.667	4	8
+GCF_024178165	p__Halobacteriota	c__Halobacteria	s__Halohasta salina	Contig	FALSE	3092	62	3030	254	440	19	4.318	244	421	44	83	11	13.253	38	72	11	21	9	42.857	6	12
+GCF_024204665	p__Halobacteriota	c__Halobacteria	s__Natronosalvus rutilus	Complete Genome	TRUE	4235	95	4140	526	858	51	5.944	487	804	91	160	30	18.75	73	130	34	62	16	25.806	25	46
+GCF_024218775	p__Halobacteriota	c__Halobacteria	s__Haloarcula marina	Complete Genome	TRUE	3846	45	3801	461	789	14	1.774	450	773	98	166	12	7.229	91	154	63	99	8	8.081	58	91
+GCF_024218795	p__Halobacteriota	c__Halobacteria	s__Halorussus aquaticus	Complete Genome	TRUE	4796	53	4743	767	1287	19	1.476	756	1266	259	475	12	2.526	253	463	157	308	8	2.597	153	300
+GCF_024227435	p__Halobacteriota	c__Halobacteria	s__Natrinema caseinilyticum	Complete Genome	TRUE	4674	80	4594	649	1071	29	2.708	629	1041	96	175	17	9.714	85	158	13	24	11	45.833	7	13
+GCF_024227715	p__Halobacteriota	c__Halobacteria	s__Halomarina litorea	Complete Genome	TRUE	4128	45	4083	549	914	13	1.422	541	898	87	156	2	1.282	86	154	27	51	2	3.922	26	49
+GCF_024227995	p__Halobacteriota	c__Halobacteria	s__Halomicrococcus gelatinilyticus	Complete Genome	TRUE	3765	30	3735	471	781	7	0.896	466	772	44	78	2	2.564	43	76	3	5	0	0.0	3	5
+GCF_024228315	p__Halobacteriota	c__Halobacteria	s__Halomarina pelagica	Complete Genome	TRUE	4679	105	4574	759	1213	56	4.617	718	1153	147	254	32	12.598	126	222	22	38	11	28.947	14	27
+GCF_024228675	p__Halobacteriota	c__Halobacteria	s__Salinigranum marinum	Complete Genome	TRUE	4858	204	4654	650	1055	120	11.374	556	934	160	259	96	37.066	87	162	75	116	76	65.517	20	40
+GCF_024266705	p__Halobacteriota	c__Halobacteria	s__Natrinema gelatinilyticum	Complete Genome	TRUE	5461	342	5119	998	1544	244	15.803	793	1299	290	443	212	47.856	127	230	160	218	189	86.697	17	29
+GCF_024296665	p__Halobacteriota	c__Halobacteria	s__Salinilacihabitans rarus	Complete Genome	TRUE	3746	52	3694	491	851	15	1.763	481	834	126	243	8	3.292	122	235	88	176	8	4.545	84	168
+GCF_024296685	p__Halobacteriota	c__Halobacteria	s__Natrinema marinum	Complete Genome	TRUE	3722	34	3688	397	686	3	0.437	395	683	48	90	2	2.222	47	88	6	12	0	0.0	6	12
+GCF_024298825	p__Halobacteriota	c__Halobacteria	s__Haloglomus salinum	Complete Genome	TRUE	4096	48	4048	471	785	22	2.803	457	763	43	80	7	8.75	39	73	4	8	2	25.0	3	6
+GCF_024298845	p__Halobacteriota	c__Halobacteria	s__Natronosalvus amylolyticus	Complete Genome	TRUE	3975	73	3902	401	675	27	4.0	382	647	69	121	23	19.008	55	98	32	59	17	28.814	22	42
+GCF_024298865	p__Halobacteriota	c__Halobacteria	s__Halorarius halobius	Complete Genome	TRUE	4508	65	4443	645	1071	23	2.148	629	1048	67	120	10	8.333	62	110	18	34	8	23.529	14	26
+GCF_024298885	p__Halobacteriota	c__Halobacteria	s__Haloglomus halophilum	Complete Genome	TRUE	4303	54	4249	502	846	10	1.182	496	836	44	82	2	2.439	43	80	8	15	0	0.0	8	15
+GCF_024298905	p__Halobacteriota	c__Halobacteria	s__Natronomonas marina	Complete Genome	TRUE	4102	123	3979	495	814	70	8.6	439	742	76	131	40	30.534	49	91	30	49	35	71.429	7	14
+GCF_024300625	p__Halobacteriota	c__Halobacteria	s__Halovivax gelatinilyticus	Complete Genome	TRUE	3527	30	3497	387	648	7	1.08	382	640	57	104	0	0.0	57	104	31	59	0	0.0	31	59
+GCF_024300825	p__Halobacteriota	c__Halobacteria	s__Natronomonas gomsonensis	Complete Genome	TRUE	3860	70	3790	467	778	29	3.728	444	749	79	141	19	13.475	67	122	21	39	8	20.513	16	31
+GCF_024362405	p__Halobacteriota	c__Halobacteria	s__Halorarius litoreus	Complete Genome	TRUE	4350	42	4308	618	1029	12	1.166	610	1017	68	129	4	3.101	66	125	16	32	2	6.25	15	30
+GCF_024362485	p__Halobacteriota	c__Halobacteria	s__Natronobeatus ordinarius	Complete Genome	TRUE	4154	89	4065	602	1000	45	4.5	566	953	107	188	31	16.489	83	157	52	88	30	34.091	30	58
+GCF_024362525	p__Halobacteriota	c__Halobacteria	s__Natrononativus amylolyticus	Complete Genome	TRUE	3953	48	3905	510	845	12	1.42	503	833	55	105	8	7.619	51	97	13	26	4	15.385	11	22
+GCF_024372725	p__Halobacteriota	c__Methanosarcinia	s__Methanosarcina sp024372725	Contig	FALSE	3506	77	3429	440	736	28	3.804	422	708	129	231	24	10.39	114	207	40	71	21	29.577	27	50
+GCF_024372745	p__Halobacteriota	c__Methanomicrobia	s__Methanocalculus taiwanensis	Contig	FALSE	2332	73	2259	138	245	35	14.286	118	210	47	80	26	32.5	32	54	31	52	23	44.231	18	29
+GCF_024449025	p__Halobacteriota	c__Halobacteria	s__Natronomonas aquatica	Scaffold	FALSE	3347	125	3222	286	498	56	11.245	247	440	45	78	33	42.308	25	45	13	23	13	56.522	5	10
+GCF_024464185	p__Halobacteriota	c__Halobacteria	s__Haloarchaeobius salinus	Contig	FALSE	3840	55	3785	387	664	11	1.657	381	652	42	77	6	7.792	39	71	10	19	4	21.053	8	15
+GCF_024464595	p__Halobacteriota	c__Halobacteria	s__Haloquadratum litoreum	Contig	FALSE	3749	76	3673	429	714	35	4.902	404	677	74	131	16	12.214	65	115	12	24	2	8.333	11	22
+GCF_024490875	p__AGJL01	c__Methanococci	s__Methanocaldococcus sp024490875	Contig	FALSE	1553	30	1523	61	107	14	13.084	49	93	22	33	12	36.364	11	21	17	24	12	50.0	6	12
+GCF_024494575	p__Halobacteriota	c__Halobacteria	s__Halorubrum salinum	Contig	FALSE	2749	40	2709	224	407	16	3.931	213	390	87	171	8	4.678	83	163	76	152	8	5.263	72	144
+GCF_024494595	p__Halobacteriota	c__Halobacteria	s__Haloquadratum rarum	Contig	FALSE	3566	74	3492	391	669	32	4.783	371	637	73	134	18	13.433	62	116	23	45	9	20.0	18	36
+GCF_024494645	p__Halobacteriota	c__Halobacteria	s__Halohasta litorea	Contig	FALSE	3947	108	3839	435	741	47	6.343	403	694	128	228	36	15.789	105	192	38	64	24	37.5	22	40
+GCF_024494685	p__Halobacteriota	c__Halobacteria	s__Halorubrum rubrum	Contig	FALSE	3193	55	3138	266	468	18	3.846	254	450	50	93	9	9.677	44	84	32	61	9	14.754	26	52
+GCF_024494725	p__Halobacteriota	c__Halobacteria	s__Haloplanus ruber	Contig	FALSE	3364	67	3297	321	553	19	3.436	310	533	45	82	12	14.634	39	70	16	29	4	13.793	14	25
+GCF_024495425	p__Halobacteriota	c__Halobacteria	s__Haloarchaeobius litoreus	Contig	FALSE	4062	47	4015	419	707	16	2.263	410	690	48	87	4	4.598	46	83	7	13	2	15.385	6	11
+GCF_024498175	p__Halobacteriota	c__Halobacteria	s__Haloplanus salinarum	Complete Genome	TRUE	3566	97	3469	388	657	51	7.763	351	605	81	143	33	23.077	58	109	28	49	25	51.02	12	24
+GCF_024498195	p__Halobacteriota	c__Halobacteria	s__Halovivax cerinus	Complete Genome	TRUE	3704	48	3656	394	649	20	3.082	380	627	52	89	5	5.618	48	84	16	27	5	18.519	12	22
+GCF_024498335	p__Halobacteriota	c__Halobacteria	s__Haloquadratum inordinatus	Complete Genome	TRUE	2868	95	2773	225	378	46	12.169	195	332	46	84	32	38.095	28	52	19	36	26	72.222	5	10
+GCF_024500045	p__Halobacteriota	c__Methanosarcinia	s__Methanolobus chelungpuianus	Scaffold	FALSE	2589	25	2564	222	381	4	1.05	220	377	26	50	0	0.0	26	50	6	12	0	0.0	6	12
+GCF_024508235	p__Halobacteriota	c__Halobacteria	s__Halococcus qingdaonensis	Complete Genome	TRUE	2792	94	2698	259	449	49	10.913	225	399	45	79	35	44.304	23	44	24	42	26	61.905	8	16
+GCF_024518575	p__Halobacteriota	c__Methanosarcinia	s__Methanothrix_B sp024518575	Contig	FALSE	1658	28	1630	61	107	8	7.477	56	99	11	20	7	35.0	7	13	4	7	5	71.429	1	2
+GCF_024609245	p__Halobacteriota	c__Halobacteria	s__Haloarchaeobius sp024609245	Contig	FALSE	3918	63	3855	443	764	22	2.88	431	742	98	177	13	7.345	91	164	27	51	2	3.922	26	49
+GCF_024662215	p__Halobacteriota	c__Methanomicrobia	s__Methanoplanus endosymbiosus	Complete Genome	TRUE	2866	125	2741	285	456	69	15.132	233	387	121	186	65	34.946	73	121	78	113	56	49.558	36	57
+GCF_024707025	p__Thermoproteota	c__Methanomethylicia	s__Culexarchaeum sp020833005	Contig	FALSE	2579	10	2569	267	463	2	0.432	266	461	112	212	0	0.0	112	212	68	132	0	0.0	68	132
+GCF_024707485	p__Methanobacteriota_B	c__Thermococci	s__Thermococcus thermotolerans	Complete Genome	TRUE	2280	14	2266	133	235	0	0.0	133	235	8	16	0	0.0	8	16	2	4	0	0.0	2	4
+GCF_024730625	p__Halobacteriota	c__Halobacteria	s__Haloferax larsenii	Complete Genome	TRUE	3769	57	3712	382	649	22	3.39	368	626	45	83	4	4.819	43	79	8	15	4	26.667	6	11
+GCF_024807035	p__AGJL01	c__Methanococci	s__Methanococcus voltae	Contig	FALSE	1619	18	1601	79	141	6	4.255	75	135	14	26	2	7.692	13	24	2	3	0	0.0	2	3
+GCF_024807655	p__AGJL01	c__Methanococci	s__Methanococcus voltae_D	Contig	FALSE	1673	20	1653	68	122	10	8.197	61	112	14	26	8	30.769	9	18	5	9	7	77.778	1	2
+GCF_024808815	p__Halobacteriota	c__Methanosarcinia	s__Methanosalsum natronophilum	Contig	FALSE	1996	40	1956	133	244	19	7.787	122	224	37	72	16	22.222	28	56	20	38	12	31.579	13	26
+GCF_024972735	p__Halobacteriota	c__Halobacteria	s__Halalkaliarchaeum sp024972735	Complete Genome	TRUE	3130	69	3061	297	512	28	5.469	278	482	31	54	13	24.074	23	41	16	27	13	48.148	8	14
+GCF_024972755	p__Halobacteriota	c__Halobacteria	s__Halanaeroarchaeum sp024972755	Complete Genome	TRUE	2881	47	2834	210	370	9	2.432	203	360	25	47	6	12.766	22	41	6	12	4	33.333	4	8
+GCF_025231485	p__Halobacteriota	c__Halobacteria	s__Salinirubellus salinus	Complete Genome	TRUE	4454	46	4408	607	1025	18	1.756	594	1005	119	228	7	3.07	114	220	84	167	5	2.994	81	162
+GCF_025384765	p__Halobacteriota	c__Methanomicrobia	s__Methanoculleus formosensis	Contig	FALSE	2606	46	2560	236	415	16	3.855	225	399	59	104	10	9.615	52	94	13	24	8	33.333	8	16
+GCF_025397995	p__Methanobacteriota	c__Methanobacteria	s__Methanothermobacter wolfei	Complete Genome	TRUE	1847	15	1832	72	134	0	0.0	72	134	14	27	0	0.0	14	27	2	4	0	0.0	2	4
+GCF_025399835	p__Halobacteriota	c__Halobacteria	s__Haloarchaeobius sp025399835	Contig	FALSE	4151	28	4123	461	762	1	0.131	460	760	48	86	0	0.0	48	86	8	16	0	0.0	8	16
+GCF_025517495	p__Halobacteriota	c__Halobacteria	s__Halomontanus mannanivorans	Scaffold	FALSE	5264	108	5156	897	1422	59	4.149	853	1363	204	354	36	10.169	182	318	91	160	26	16.25	75	134
+GCF_025517525	p__Halobacteriota	c__Halobacteria	s__Natronosalvus hydrolyticus	Scaffold	FALSE	4362	122	4240	480	789	49	6.21	446	737	58	107	19	17.757	48	88	12	22	8	36.364	8	14
+GCF_025517565	p__Halobacteriota	c__Halobacteria	s__Halapricum hydrolyticum	Scaffold	FALSE	3397	106	3291	343	582	53	9.107	306	529	73	136	30	22.059	56	106	11	21	13	61.905	4	8
+GCF_025629245	p__Halobacteriota	c__Halobacteria	s__Natronobiforma cellulositropha	Contig	FALSE	3616	59	3557	419	677	23	3.397	405	654	94	149	15	10.067	85	134	46	78	11	14.103	39	67
+GCF_025641885	p__Thermoproteota	c__Thermoprotei	s__Pyrobaculum sp025641885	Scaffold	FALSE	2681	29	2652	269	428	11	2.57	262	417	114	171	6	3.509	110	165	56	87	0	0.0	56	87
+GCF_025698945	p__Thermoproteota	c__Nitrososphaeria	s__Nitrosopumilus sp025698945	Contig	FALSE	2133	9	2124	106	181	0	0.0	106	181	20	34	0	0.0	20	34	3	6	0	0.0	3	6
+GCF_025699065	p__Thermoproteota	c__Nitrososphaeria	s__Nitrosarchaeum sp025699065	Contig	FALSE	1918	13	1905	101	177	2	1.13	100	175	18	30	0	0.0	18	30	2	4	0	0.0	2	4
+GCF_025699125	p__Thermoproteota	c__Nitrososphaeria	s__Nitrosopumilus sp025699125	Contig	FALSE	2224	17	2207	155	266	2	0.752	154	264	27	49	0	0.0	27	49	6	12	0	0.0	6	12
+GCF_025699255	p__Thermoproteota	c__Nitrososphaeria	s__Nitrosopumilus sp025699255	Contig	FALSE	2000	13	1987	117	206	0	0.0	117	206	24	44	0	0.0	24	44	8	16	0	0.0	8	16
+GCF_025947005	p__Halobacteriota	c__Halobacteria	s__Halocatena marina	Complete Genome	TRUE	5162	74	5088	824	1337	23	1.72	809	1313	189	352	9	2.557	184	342	102	204	8	3.922	98	196
+GCF_025998175	p__Thermoproteota	c__Nitrososphaeria	s__Nitrosopumilus zosterae	Complete Genome	TRUE	2109	18	2091	128	220	4	1.818	126	216	21	36	0	0.0	21	36	3	6	0	0.0	3	6
+GCF_026000775	p__Thermoproteota	c__Thermoprotei	s__Vulcanisaeta souniana	Complete Genome	TRUE	2671	42	2629	155	258	14	5.426	148	244	30	55	8	14.545	26	47	12	24	6	25.0	9	18
+GCF_026008575	p__Halobacteriota	c__Halobacteria	s__Haladaptatus paucihalophilus	Scaffold	FALSE	4386	32	4354	622	1000	13	1.3	613	985	61	113	2	1.77	60	111	7	14	0	0.0	7	14
+GCF_026242195	p__Halobacteriota	c__Halobacteria	s__Halorutilus salinus	Scaffold	FALSE	2333	36	2297	156	274	11	4.015	149	262	14	28	6	21.429	11	22	2	4	0	0.0	2	4
+GCF_026248685	p__Halobacteriota	c__Halobacteria	s__Haladaptatus caseinilyticus	Complete Genome	TRUE	5062	40	5022	854	1359	9	0.662	847	1349	169	292	0	0.0	169	292	35	65	0	0.0	35	65
+GCF_026410925	p__Halobacteriota	c__Halobacteria	s__Halovenus salina	Complete Genome	TRUE	3814	168	3646	541	903	99	10.963	469	803	246	433	84	19.4	186	349	194	347	70	20.173	144	277
+GCF_026586625	p__Halobacteriota	c__Halobacteria	s__Halobium salinum	Scaffold	FALSE	4373	42	4331	514	853	3	0.352	512	849	38	70	0	0.0	38	70	4	6	0	0.0	4	6
+GCF_026586665	p__Halobacteriota	c__Halobacteria	s__Halovenus rubra	Contig	FALSE	3515	87	3428	294	514	37	7.198	271	476	59	104	21	20.192	45	83	20	34	14	41.176	10	20
+GCF_026586675	p__Halobacteriota	c__Halobacteria	s__Halorubrum yunnanense	Scaffold	FALSE	3143	120	3023	261	448	44	9.821	233	404	69	124	26	20.968	54	98	32	59	19	32.203	21	40
+GCF_026616195	p__Halobacteriota	c__Halobacteria	s__Haloarchaeobius amylolyticus	Contig	FALSE	4537	43	4494	590	973	11	1.131	583	961	80	137	6	4.38	77	131	18	32	2	6.25	17	30
+GCF_026616205	p__Halobacteriota	c__Halobacteria	s__Halolamina litorea	Contig	FALSE	3079	25	3054	286	484	5	1.033	283	479	34	65	0	0.0	34	65	20	38	0	0.0	20	38
+GCF_026684035	p__Halobacteriota	c__Methanomicrobia	s__Methanogenium organophilum	Complete Genome	TRUE	2572	33	2539	159	301	6	1.993	156	295	37	72	2	2.778	36	70	10	19	0	0.0	10	19
+GCF_026768455	p__Thermoproteota	c__Nitrososphaeria	s__Nitrosotenuis cloacae_A	Contig	FALSE	1985	18	1967	96	159	0	0.0	96	159	13	22	0	0.0	13	22	1	2	0	0.0	1	2
+GCF_026891935	p__Halobacteriota	c__Methanomicrobia	s__Methanocorpusculum vombati	Contig	FALSE	1958	17	1941	173	303	2	0.66	172	301	33	55	0	0.0	33	55	13	21	0	0.0	13	21
+GCF_026891975	p__Halobacteriota	c__Methanomicrobia	s__Methanocorpusculum petauri	Contig	FALSE	2087	14	2073	175	305	0	0.0	175	305	33	60	0	0.0	33	60	8	14	0	0.0	8	14
+GCF_026988555	p__Methanobacteriota_B	c__Thermococci	s__Thermococcus sp026988555	Contig	FALSE	2227	17	2210	133	238	4	1.681	131	234	25	50	4	8.0	23	46	15	30	2	6.667	14	28
+GCF_026991495	p__Methanobacteriota_B	c__Thermococci	s__Thermococcus sp026991495	Scaffold	FALSE	2194	21	2173	121	208	6	2.885	116	202	15	26	6	23.077	10	20	8	13	5	38.462	4	8
+GCF_027008145	p__Methanobacteriota_B	c__Thermococci	s__Thermococcus sp027008145	Scaffold	FALSE	2167	22	2145	98	181	0	0.0	98	181	22	43	0	0.0	22	43	8	16	0	0.0	8	16
+GCF_027012695	p__Methanobacteriota_B	c__Thermococci	s__Thermococcus sp027012695	Contig	FALSE	1993	17	1976	84	157	0	0.0	84	157	21	41	0	0.0	21	41	11	21	0	0.0	11	21
+GCF_027023865	p__Methanobacteriota_B	c__Thermococci	s__Thermococcus sp027023865	Scaffold	FALSE	2132	29	2103	89	161	9	5.59	82	152	18	29	8	27.586	11	21	4	8	2	25.0	3	6
+GCF_027046765	p__Methanobacteriota_B	c__Thermococci	s__Thermococcus sp015521605	Scaffold	FALSE	2349	15	2334	128	231	0	0.0	128	231	11	22	0	0.0	11	22	3	6	0	0.0	3	6
+GCF_027052235	p__Methanobacteriota_B	c__Thermococci	s__Thermococcus sp027052235	Scaffold	FALSE	2137	15	2122	157	288	4	1.389	155	284	62	121	2	1.653	61	119	20	39	0	0.0	20	39
+GCF_027059365	p__Methanobacteriota_B	c__Thermococci	s__Thermococcus sp015523185	Scaffold	FALSE	2080	12	2068	74	134	0	0.0	74	134	9	18	0	0.0	9	18	1	2	0	0.0	1	2
+GCF_027063845	p__Methanobacteriota_B	c__Thermococci	s__Thermococcus sp027063845	Contig	FALSE	2233	10	2223	145	265	0	0.0	145	265	28	56	0	0.0	28	56	22	44	0	0.0	22	44
+GCF_027066465	p__Methanobacteriota_B	c__Thermococci	s__Thermococcus sp027066465	Contig	FALSE	2095	18	2077	119	216	2	0.926	118	214	29	58	0	0.0	29	58	28	56	0	0.0	28	56
+GCF_027081315	p__Methanobacteriota_B	c__Thermococci	s__Thermococcus sp015522395	Scaffold	FALSE	1888	12	1876	86	157	0	0.0	86	157	6	12	0	0.0	6	12	4	8	0	0.0	4	8
+GCF_027100975	p__Methanobacteriota_B	c__Thermococci	s__Thermococcus sp027011145	Scaffold	FALSE	2019	13	2006	91	167	0	0.0	91	167	21	42	0	0.0	21	42	10	20	0	0.0	10	20
+GCF_027257195	p__Halobacteriota	c__Halobacteria	s__Halorubrum sp027257195	Scaffold	FALSE	3308	55	3253	294	508	14	2.756	285	494	45	85	10	11.765	40	75	10	20	4	20.0	8	16
+GCF_027381685	p__Thermoplasmatota	c__Thermoplasmata	s__Ferroplasma sp002505185	Scaffold	FALSE	1897	55	1842	55	98	4	4.082	53	94	12	24	0	0.0	12	24	4	8	0	0.0	4	8
+GCF_027563145	p__Halobacteriota	c__Halobacteria	s__Halocatena halophila	Complete Genome	TRUE	3937	48	3889	414	690	10	1.449	408	680	67	111	9	8.108	62	102	26	40	6	15.0	23	34
+GCF_028274965	p__Halobacteriota	c__Halobacteria	s__Natronomonas sp028274965	Contig	FALSE	2385	18	2367	164	294	2	0.68	163	292	16	29	2	6.897	15	27	4	8	0	0.0	4	8
+GCF_028275115	p__Halobacteriota	c__Halobacteria	s__Halorientalis sp028275115	Contig	FALSE	3664	86	3578	334	564	31	5.496	312	532	45	82	11	13.415	39	71	8	15	4	26.667	6	11
+GCF_028278985	p__Thermoproteota	c__Nitrososphaeria	s__Nitrosopumilus sp028278985	Contig	FALSE	2052	14	2038	116	206	3	1.456	114	203	19	37	0	0.0	19	37	4	8	0	0.0	4	8
+GCF_028617175	p__Halobacteriota	c__Halobacteria	s__Halococcus salifodinae	Scaffold	FALSE	4214	188	4026	607	981	106	10.805	537	875	216	372	78	20.968	170	294	79	139	35	25.18	60	104
+GCF_028679125	p__Halobacteriota	c__Methanomicrobia	s__Methanoregula sp028679125	Contig	FALSE	2653	19	2634	225	393	2	0.509	224	391	45	87	0	0.0	45	87	4	8	0	0.0	4	8
+GCF_028693135	p__Halobacteriota	c__Methanosarcinia	s__Methanosarcina sp028693135	Scaffold	FALSE	3537	100	3437	477	779	44	5.648	447	735	164	282	37	13.121	139	245	79	135	30	22.222	61	105
+GCF_028702905	p__Halobacteriota	c__Methanomicrobia	s__Methanofollis sp028702905	Scaffold	FALSE	2507	47	2460	178	325	12	3.692	171	312	50	98	12	12.245	44	86	23	45	6	13.333	20	39
+GCF_028712425	p__Halobacteriota	c__Methanomicrobia	s__Methanoregula sp028712425	Scaffold	FALSE	2767	27	2740	244	429	7	1.632	240	422	59	110	2	1.818	58	108	14	28	2	7.143	13	26
+GCF_028747785	p__Halobacteriota	c__Halobacteria	s__Halosimplex aquaticum	Complete Genome	TRUE	5045	130	4915	846	1369	87	6.355	774	1282	246	415	73	17.59	184	342	175	296	68	22.973	119	228
+GCF_028890305	p__Methanobacteriota	c__Methanobacteria	s__Methanosphaera massiliense	Contig	FALSE	1675	57	1618	125	200	37	18.5	95	162	36	48	24	50.0	15	24	26	34	24	70.588	5	10
+GCF_029167045	p__Halobacteriota	c__Methanosarcinia	s__Methanocrinis natronophilus	Contig	FALSE	2387	113	2274	209	342	64	18.713	163	278	89	150	60	40.0	48	90	46	76	50	65.789	13	26
+GCF_029167205	p__Halobacteriota	c__Methanosarcinia	s__Methanocrinis alkalitolerans	Contig	FALSE	2429	89	2340	206	354	48	13.559	175	306	71	126	43	34.127	44	83	34	60	36	60.0	12	24
+GCF_029207735	p__Nanohalarchaeota	c__Nanosalinia	s__Nanohalococcus occultus	Complete Genome	TRUE	1062	6	1056	14	28	0	0.0	14	28	0	0	0	0.0	0	0	0	0	0	0.0	0	0
+GCF_029229925	p__Halobacteriota	c__Halobacteria	s__Halorhabdus sp029229925	Complete Genome	TRUE	2818	23	2795	214	375	2	0.533	213	373	25	42	0	0.0	25	42	1	2	0	0.0	1	2
+GCF_029232205	p__Nanohalarchaeota	c__Nanosalinia	s__Nanohalovita haloferacivicina	Complete Genome	TRUE	1180	7	1173	28	53	0	0.0	28	53	1	2	0	0.0	1	2	0	0	0	0.0	0	0
+GCF_029250625	p__Thermoplasmatota	c__Poseidoniia	s__Poseidonia sp029250625	Contig	FALSE	1653	12	1641	47	92	2	2.174	46	90	13	26	2	7.692	12	24	3	6	0	0.0	3	6
+GCF_029278565	p__Halobacteriota	c__Halobacteria	s__Haloarcula halophila	Complete Genome	TRUE	4167	67	4100	601	1030	26	2.524	587	1004	248	460	13	2.826	241	447	184	351	10	2.849	179	341
+GCF_029338195	p__Halobacteriota	c__Halobacteria	s__Haloarcula litorea	Complete Genome	TRUE	3967	42	3925	511	878	16	1.822	500	862	144	279	14	5.018	136	265	101	200	14	7.0	93	186
+GCF_029338235	p__Halobacteriota	c__Halobacteria	s__Haloarcula rara	Complete Genome	TRUE	3520	31	3489	367	666	5	0.751	363	661	122	235	3	1.277	120	232	90	176	2	1.136	89	174
+GCF_029338255	p__Halobacteriota	c__Halobacteria	s__Haloarcula halobia	Complete Genome	TRUE	3624	70	3554	380	671	25	3.726	364	644	112	216	19	8.796	101	197	84	166	17	10.241	75	149
+GCF_029338275	p__Halobacteriota	c__Halobacteria	s__Haloarcula ordinaria	Complete Genome	TRUE	3681	67	3614	390	696	22	3.161	375	673	123	231	16	6.926	113	215	96	182	15	8.242	87	167
+GCF_029338295	p__Halobacteriota	c__Halobacteria	s__QDMS2 sp029338295	Complete Genome	TRUE	4025	59	3966	580	967	28	2.896	559	938	140	259	21	8.108	128	238	80	157	13	8.28	73	144
+GCF_029338315	p__Halobacteriota	c__Halobacteria	s__Haloarcula regularis	Complete Genome	TRUE	3919	65	3854	302	516	9	1.744	296	506	31	56	5	8.929	28	51	10	17	5	29.412	7	12
+GCF_029338335	p__Halobacteriota	c__Halobacteria	s__Halomontanus rarus	Complete Genome	TRUE	5569	90	5479	1038	1624	48	2.956	1005	1575	199	349	19	5.444	188	330	89	154	11	7.143	83	143
+GCF_029338355	p__Halobacteriota	c__Halobacteria	s__Halosegnis marinus	Complete Genome	TRUE	3021	15	3006	311	539	0	0.0	311	539	80	158	0	0.0	80	158	68	136	0	0.0	68	136
+GCF_029338375	p__Halobacteriota	c__Halobacteria	s__Halorussus lipolyticus	Complete Genome	TRUE	3995	41	3954	440	741	15	2.024	430	725	64	116	7	6.034	60	109	19	37	5	13.514	16	32
+GCF_029338395	p__Halobacteriota	c__Halobacteria	s__Halorussus caseinilyticus	Complete Genome	TRUE	4276	52	4224	606	1008	15	1.488	596	992	205	364	6	1.648	202	358	146	285	4	1.404	144	281
+GCF_029338515	p__Halobacteriota	c__Halobacteria	s__Haloglomus litoreum	Complete Genome	TRUE	4644	71	4573	789	1284	33	2.57	767	1251	223	384	25	6.51	207	359	167	310	21	6.774	155	289
+GCF_029338555	p__Halobacteriota	c__Halobacteria	s__Halobaculum marinum	Complete Genome	TRUE	3551	21	3530	387	681	2	0.294	386	679	122	234	2	0.855	121	232	98	195	0	0.0	98	195
+GCF_029338575	p__Halobacteriota	c__Halobacteria	s__Halomarina halobia	Complete Genome	TRUE	4295	43	4252	749	1208	15	1.242	738	1191	213	374	2	0.535	212	372	154	277	0	0.0	154	277
+GCF_029490015	p__Halobacteriota	c__Halobacteria	s__Halobaculum limi	Complete Genome	TRUE	3508	41	3467	310	533	15	2.814	300	518	31	52	8	15.385	26	44	4	7	2	28.571	3	5
+GCF_029502005	p__Halobacteriota	c__Halobacteria	s__Natrinema salsiterrestre	Contig	FALSE	4740	68	4672	757	1233	27	2.19	740	1204	191	329	14	4.255	184	315	37	69	12	17.391	31	57
+GCF_029530365	p__Halobacteriota	c__Halobacteria	s__Haloarcula laminariae	Scaffold	FALSE	3836	98	3738	452	776	52	6.701	419	724	109	203	35	17.241	89	168	36	69	18	26.087	26	51
+GCF_029633915	p__Halobacteriota	c__Methanomicrobia	s__Methanomicrobium antiquum	Complete Genome	TRUE	2327	51	2276	156	280	22	7.857	140	258	42	74	18	24.324	29	56	21	35	15	42.857	10	20
+GCF_029633965	p__Halobacteriota	c__Methanomicrobia	s__Methanogenium sp029633965	Complete Genome	TRUE	2387	31	2356	126	237	7	2.954	122	230	19	37	5	13.514	16	32	6	11	5	45.455	3	6
+GCF_029688845	p__Halobacteriota	c__Halobacteria	s__Natronococcus sp029688845	Contig	FALSE	4547	74	4473	692	1135	24	2.115	676	1110	107	194	13	6.701	100	181	21	41	7	17.073	17	34
+GCF_029688865	p__Halobacteriota	c__Halobacteria	s__Natronococcus sp029688865	Contig	FALSE	4935	88	4847	843	1377	37	2.687	818	1339	159	287	14	4.878	151	273	36	68	6	8.824	33	62
+GCF_029814175	p__Halobacteriota	c__Halobacteria	s__Halospeciosus flavus	Chromosome	TRUE	3763	147	3616	558	910	93	10.22	491	815	230	391	74	18.926	181	317	158	276	59	21.377	121	217
+GCF_029854155	p__Halobacteriota	c__Methanonatronarchaeia	s__Methanonatronarchaeum sp029854155	Complete Genome	TRUE	1543	26	1517	103	185	15	8.108	95	170	54	100	14	14.0	47	86	37	67	12	17.91	31	55
+GCF_029872365	p__Halobacteriota	c__Halobacteria	s__Halobacterium rubrum	Scaffold	FALSE	3242	39	3203	268	471	2	0.425	267	469	58	108	2	1.852	57	106	32	64	0	0.0	32	64
+GCF_029882185	p__Thermoproteota	c__Nitrososphaeria	s__Nitrosopumilus sp029882185	Contig	FALSE	2139	15	2124	171	308	0	0.0	171	308	72	140	0	0.0	72	140	22	44	0	0.0	22	44
+GCF_029889805	p__Halobacteriota	c__Halobacteria	s__Halorubrum sp029889805	Contig	FALSE	2870	31	2839	200	351	5	1.425	196	345	24	43	3	6.977	22	40	10	20	0	0.0	10	20
+GCF_029981945	p__Methanobacteriota	c__Methanobacteria	s__Methanobacterium sp000499765	Contig	FALSE	1958	31	1927	123	227	7	3.084	118	219	17	32	5	15.625	14	27	4	7	5	71.429	1	2
+GCF_030019085	p__Halobacteriota	c__Methanomicrobia	s__Methanoculleus sp030019085	Scaffold	FALSE	1969	40	1929	89	168	2	1.19	88	166	16	31	2	6.452	15	29	3	6	2	33.333	2	4
+GCF_030055425	p__Methanobacteriota	c__Methanobacteria	s__Methanothermobacter sp030055425	Scaffold	FALSE	1753	18	1735	81	152	0	0.0	81	152	16	31	0	0.0	16	31	4	8	0	0.0	4	8
+GCF_030055435	p__Methanobacteriota	c__Methanobacteria	s__Methanothermobacter sp030055435	Scaffold	FALSE	1749	17	1732	76	140	0	0.0	76	140	15	29	0	0.0	15	29	1	2	0	0.0	1	2
+GCF_030055635	p__Halobacteriota	c__Methanosarcinia	s__Methanothrix_B sp030055635	Scaffold	FALSE	1719	42	1677	60	103	10	9.709	53	93	12	19	9	47.368	6	10	7	11	8	72.727	2	3
+GCF_030068615	p__Halobacteriota	c__Halobacteria	s__Halostagnicola sp030068615	Contig	FALSE	4640	102	4538	668	1101	27	2.452	650	1073	121	226	11	4.867	115	215	17	33	0	0.0	17	33
+GCF_030127105	p__Halobacteriota	c__Halobacteria	s__Haloarcula pelagica	Complete Genome	TRUE	4640	124	4516	722	1228	63	5.13	683	1165	276	532	57	10.714	244	475	199	393	41	10.433	177	352
+GCF_030127125	p__Halobacteriota	c__Halobacteria	s__Halobaculum litoreum	Complete Genome	TRUE	3203	32	3171	277	497	9	1.811	271	488	96	179	5	2.793	93	174	77	149	4	2.685	75	145
+GCF_030127145	p__Halobacteriota	c__Halobacteria	s__Halobaculum halobium	Complete Genome	TRUE	3548	34	3514	482	816	10	1.225	475	805	269	466	6	1.288	265	460	245	432	6	1.389	241	426
+GCF_030127165	p__Halobacteriota	c__Halobacteria	s__Halobaculum lipolyticum	Complete Genome	TRUE	3488	29	3459	385	672	8	1.19	379	664	115	204	3	1.471	113	201	94	172	3	1.744	92	169
+GCF_030156785	p__Halobacteriota	c__Methanosarcinia	s__Methanohalophilus sp030156785	Contig	FALSE	1600	10	1590	52	95	0	0.0	52	95	7	14	0	0.0	7	14	3	6	0	0.0	3	6
+GCF_030186535	p__Thermoproteota	c__Thermoprotei_A	s__Ignisphaera cupida	Contig	FALSE	1832	21	1811	74	121	2	1.653	73	119	1	2	0	0.0	1	2	0	0	0	0.0	0	0
+GCF_030273315	p__Halobacteriota	c__Halobacteria	s__Tc-Br11-E2g1 sp030273315	Complete Genome	TRUE	3395	86	3309	398	663	42	6.335	368	620	80	132	25	18.939	64	107	39	61	23	37.705	24	38
+GCF_030287405	p__Halobacteriota	c__Halobacteria	s__Halalkalicoccus sp030287405	Scaffold	FALSE	3677	35	3642	434	742	5	0.674	430	736	31	57	0	0.0	31	57	6	12	0	0.0	6	12
+GCF_030296715	p__Methanobacteriota	c__Methanobacteria	s__Methanobacterium ferruginis	Complete Genome	TRUE	2932	45	2887	245	437	28	6.407	226	409	65	120	24	20.0	49	96	41	76	16	21.053	30	60
+GCF_030296735	p__Methanobacteriota	c__Methanobacteria	s__Methanobacterium petrolearium	Complete Genome	TRUE	2763	54	2709	214	381	25	6.562	197	356	67	126	21	16.667	53	105	43	79	19	24.051	30	60
+GCF_030323845	p__Methanobacteriota	c__Methanobacteria	s__Methanobacterium aridiramus	Complete Genome	TRUE	2121	26	2095	117	214	9	4.206	110	203	16	31	2	6.452	15	29	2	4	0	0.0	2	4
+GCF_030464345	p__Halobacteriota	c__Methanomicrobia	s__Methanoculleus_A frigidifontis	Contig	FALSE	3119	96	3023	328	576	44	7.639	303	532	84	152	36	23.684	64	116	32	59	21	35.593	20	38
+GCF_030464365	p__Halobacteriota	c__Methanomicrobia	s__Methanoculleus methanifontis	Contig	FALSE	2646	74	2572	268	461	44	9.544	237	417	72	122	36	29.508	47	86	31	51	29	56.863	11	22
+GCF_030505615	p__Halobacteriota	c__Halobacteria	s__Salinibaculum rarum	Complete Genome	TRUE	3656	108	3548	349	607	49	8.072	314	556	76	131	30	22.901	54	101	27	41	29	70.732	6	12
+GCF_030518575	p__Thermoproteota	c__Nitrososphaeria	s__Nitrosotenuis chungbukensis	Complete Genome	TRUE	2765	30	2735	107	182	2	1.099	106	180	24	42	0	0.0	24	42	6	12	0	0.0	6	12
+GCF_030539555	p__Methanobacteriota	c__Methanobacteria	s__Methanocatella sp030539555	Scaffold	FALSE	2096	42	2054	140	254	14	5.512	132	239	24	47	4	8.511	22	43	6	12	0	0.0	6	12
+GCF_030539665	p__Methanobacteriota	c__Methanobacteria	s__Methanocatella sp030539665	Scaffold	FALSE	1664	24	1640	80	148	6	4.054	77	142	15	29	2	6.897	14	27	4	8	0	0.0	4	8
+GCF_030539705	p__Methanobacteriota	c__Methanobacteria	s__Methanobrevibacter ruminantium_A	Scaffold	FALSE	1868	32	1836	99	174	4	2.299	97	170	12	22	2	9.091	11	20	4	8	0	0.0	4	8
+GCF_030539875	p__Methanobacteriota	c__Methanobacteria	s__Methanocatella sp030539875	Scaffold	FALSE	1813	40	1773	106	195	11	5.641	98	182	10	20	0	0.0	10	20	2	4	0	0.0	2	4
+GCF_030553305	p__Halobacteriota	c__Halobacteria	s__Halomarina ordinaria	Contig	FALSE	3678	43	3635	434	736	15	2.038	423	719	43	80	1	1.25	42	78	4	7	0	0.0	4	7
+GCF_030651615	p__Halobacteriota	c__Methanomicrobia	s__Methanocalculus sp030651615	Contig	FALSE	2072	35	2037	78	142	2	1.408	77	140	12	22	2	9.091	11	20	2	4	2	50.0	1	2
+GCF_030655665	p__Halobacteriota	c__Methanomicrobia	s__Methanocorpusculum sp030655665	Contig	FALSE	1851	19	1832	124	226	0	0.0	124	226	28	52	0	0.0	28	52	7	13	0	0.0	7	13
+GCF_030682845	p__Halobacteriota	c__Methanosarcinia	s__Methanolobus sp030682845	Contig	FALSE	2990	82	2908	290	507	32	6.312	269	475	78	149	23	15.436	65	126	18	35	11	31.429	12	24
+GCF_030734185	p__Halobacteriota	c__Halobacteria	s__Salinirarus marinus	Complete Genome	TRUE	3427	47	3380	475	801	21	2.622	462	779	148	278	10	3.597	143	268	89	176	4	2.273	87	172
+GCF_030734285	p__Halobacteriota	c__Halobacteria	s__Natronococcus wangiae	Complete Genome	TRUE	5141	103	5038	881	1441	47	3.262	851	1393	171	310	19	6.129	161	290	30	58	1	1.724	29	56
+GCF_030848565	p__Halobacteriota	c__Halobacteria	s__Natronolimnohabitans sp030848565	Contig	FALSE	4249	92	4157	595	993	35	3.525	573	957	100	183	15	8.197	92	168	26	52	12	23.077	20	40
+GCF_030848575	p__Halobacteriota	c__Halobacteria	s__Haloarcula sp030848575	Contig	FALSE	4294	65	4229	512	864	18	2.083	501	845	130	219	12	5.479	122	206	44	80	5	6.25	41	75
+GCF_031165565	p__Halobacteriota	c__Halobacteria	s__Natrinema thermotolerans	Complete Genome	TRUE	4536	66	4470	958	1707	32	1.875	941	1675	588	1156	15	1.298	580	1141	532	1060	13	1.226	525	1047
+GCF_031200575	p__Thermoplasmatota	c__Thermoplasmata	s__Ferroplasma sp031200575	Complete Genome	TRUE	1973	108	1865	112	206	46	22.33	84	160	63	116	41	35.345	38	75	47	89	27	30.337	31	62
+GCF_031201125	p__Thermoplasmatota	c__Thermoplasmata	s__Acidiplasma aeolicum	Complete Genome	TRUE	1773	84	1689	69	129	27	20.93	53	102	20	33	19	57.576	8	14	14	22	14	63.636	5	8
+GCF_031312535	p__Halobacteriota	c__Methanosarcinia	s__Methanolobus mangrovi	Complete Genome	TRUE	2508	21	2487	208	356	2	0.562	206	352	29	51	1	1.961	28	49	8	12	0	0.0	8	12
+GCF_031312595	p__Halobacteriota	c__Methanosarcinia	s__Methanolobus sediminis	Complete Genome	TRUE	2690	32	2658	216	368	9	2.446	210	358	37	70	5	7.143	34	65	12	22	0	0.0	12	22
+GCF_031432215	p__Halobacteriota	c__Halobacteria	s__Halodesulfurarchaeum sp031432215	Contig	FALSE	2338	34	2304	138	247	10	4.049	131	236	16	31	0	0.0	16	31	3	6	0	0.0	3	6
+GCF_031454185	p__Halobacteriota	c__Methanosarcinia	s__Methanococcoides alaskense	Contig	FALSE	2389	55	2334	182	307	25	8.143	165	282	50	91	23	25.275	35	68	19	36	12	33.333	12	24
+GCF_031461075	p__Halobacteriota	c__Methanosarcinia	s__Methanosarcina baikalica	Contig	FALSE	3256	86	3170	371	623	31	4.976	351	590	116	201	28	13.93	98	172	24	43	12	27.907	17	31
+GCF_031580675	p__Halobacteriota	c__Halobacteria	s__Natronomonas salsuginis	Scaffold	FALSE	3249	46	3203	315	544	5	0.919	312	538	27	53	0	0.0	27	53	3	6	0	0.0	3	6
+GCF_031624315	p__Halobacteriota	c__Halobacteria	s__Haloarcula terrestris	Contig	FALSE	4261	78	4183	503	854	26	3.044	485	826	88	165	20	12.121	76	145	26	50	16	32.0	17	34
+GCF_031624395	p__Halobacteriota	c__Halobacteria	s__Haloarcula saliterrae	Scaffold	FALSE	4288	53	4235	490	844	9	1.066	484	835	71	134	6	4.478	67	128	11	20	4	20.0	8	16
+GCF_031624495	p__Halobacteriota	c__Halobacteria	s__Halogeometricum salsisoli	Contig	FALSE	4445	62	4383	653	1062	20	1.883	639	1042	136	233	7	3.004	132	226	31	57	4	7.018	29	53
+GCF_031624635	p__Halobacteriota	c__Halobacteria	s__Halogeometricum luteum	Scaffold	FALSE	4659	81	4578	701	1159	40	3.451	674	1119	124	229	22	9.607	110	207	27	49	17	34.694	16	32
+GCF_031823395	p__Halobacteriota	c__Halobacteria	s__Haloquadratum ordinarius	Contig	FALSE	4115	85	4030	495	836	32	3.828	475	802	96	176	10	5.682	91	166	14	28	0	0.0	14	28
+GCF_031852275	p__Halobacteriota	c__Halobacteria	s__Halovalidus salilacus	Complete Genome	TRUE	4194	106	4088	574	963	52	5.4	535	910	131	239	39	16.318	105	200	88	167	34	20.359	67	133
+GCF_032113415	p__Halobacteriota	c__Halobacteria	s__Haloquadratum marinus	Complete Genome	TRUE	4137	147	3990	605	1039	82	7.892	544	956	251	463	68	14.687	204	395	195	367	59	16.076	154	308
+GCF_032116555	p__Halobacteriota	c__Halobacteria	s__Halorarum halobium	Complete Genome	TRUE	3669	42	3627	363	598	9	1.505	357	589	36	63	0	0.0	36	63	5	9	0	0.0	5	9
+GCF_032304395	p__Methanobacteriota_B	c__Thermococci	s__Thermococcus zilligii	Scaffold	FALSE	1964	11	1953	79	144	2	1.389	78	142	8	16	2	12.5	7	14	2	4	0	0.0	2	4
+GCF_032594095	p__Halobacteriota	c__Methanosarcinia	s__Methanimicrococcus hongohii	Complete Genome	TRUE	1779	15	1764	121	197	4	2.03	119	193	17	32	4	12.5	15	28	7	14	4	28.571	5	10
+GCF_032594115	p__Halobacteriota	c__Methanosarcinia	s__Methanolapillus millepedarum	Complete Genome	TRUE	1766	17	1749	79	137	4	2.92	76	133	7	12	4	33.333	4	8	4	6	4	66.667	1	2
+GCF_032594355	p__Halobacteriota	c__Methanosarcinia	s__Methanolapillus ohkumae	Complete Genome	TRUE	1591	12	1579	92	139	5	3.597	88	134	44	57	5	8.772	40	52	39	47	5	10.638	35	42
+GCF_032594435	p__Halobacteriota	c__Methanosarcinia	s__Methanimicrococcus stummii	Complete Genome	TRUE	1603	18	1585	79	137	6	4.38	74	130	15	29	3	10.345	13	26	6	11	3	27.273	4	8
+GCF_032714495	p__Halobacteriota	c__Methanomicrobia	s__Methanocorpusculum rubei	Contig	FALSE	1858	19	1839	129	231	5	2.165	126	226	30	53	0	0.0	30	53	10	18	0	0.0	10	18
+GCF_032714615	p__Halobacteriota	c__Methanomicrobia	s__Methanocorpusculum furvi	Contig	FALSE	1887	18	1869	136	252	5	1.984	133	247	36	69	2	2.899	35	67	11	22	2	9.091	10	20
+GCF_032842345	p__Halobacteriota	c__Methanomicrobia	s__Methanoculleus caldifontis	Contig	FALSE	2562	21	2541	232	412	0	0.0	232	412	33	62	0	0.0	33	62	4	8	0	0.0	4	8
+GCF_032878975	p__Halobacteriota	c__Methanomicrobia	s__Methanochimaera problematica	Complete Genome	TRUE	2248	25	2223	128	226	8	3.54	122	218	18	31	6	19.355	13	25	6	8	6	75.0	1	2
+GCF_032944295	p__Halobacteriota	c__Methanomicrobia	s__Methanoculleus nereidis	Contig	FALSE	2627	46	2581	243	442	16	3.62	234	426	58	109	14	12.844	50	95	14	27	9	33.333	9	18
+GCF_033097485	p__Thermoproteota	c__Thermoprotei_A	s__Pyrofollis japonicus	Complete Genome	TRUE	2063	11	2052	75	125	1	0.8	74	123	1	2	0	0.0	1	2	1	2	0	0.0	1	2
+GCF_033100775	p__Halobacteriota	c__Halobacteria	s__Halorubrum distributum	Scaffold	FALSE	3278	81	3197	312	514	43	8.366	279	469	65	99	20	20.202	52	79	38	54	13	24.074	30	41
+GCF_033472595	p__Halobacteriota	c__Methanomicrobia	s__Methanoculleus receptaculi	Complete Genome	TRUE	2044	98	1946	131	225	51	22.667	91	173	57	85	50	58.824	19	35	43	59	44	74.576	9	15
+GCF_034091585	p__Methanobacteriota	c__Methanobacteria	s__Methanocatella sp900769095	Contig	FALSE	1723	24	1699	73	136	2	1.471	72	134	7	14	0	0.0	7	14	1	2	0	0.0	1	2
+GCF_034331145	p__Methanobacteriota	c__Methanobacteria	s__Methanobacterium sp016217785	Scaffold	FALSE	2455	26	2429	231	406	10	2.463	225	396	32	60	6	10.0	29	54	4	8	0	0.0	4	8
+GCF_034480035	p__Methanobacteriota	c__Methanobacteria	s__Methanosphaera sp017431845	Complete Genome	TRUE	2311	161	2150	260	403	93	23.077	191	308	94	143	82	57.343	36	60	65	95	79	83.158	9	15
+GCF_034808065	p__Halobacteriota	c__Halobacteria	s__Natrialba aegyptia	Scaffold	FALSE	4944	126	4818	689	1137	55	4.837	653	1080	94	167	22	13.174	82	145	17	32	10	31.25	12	22
+GCF_034808085	p__Halobacteriota	c__Halobacteria	s__Halostella pelagica	Scaffold	FALSE	4298	45	4253	444	744	6	0.806	440	737	71	128	2	1.562	70	126	11	22	2	9.091	10	20
+GCF_034808145	p__Halobacteriota	c__Halobacteria	s__Halorubellus sp034808145	Scaffold	FALSE	4021	73	3948	385	655	32	4.885	367	623	86	152	13	8.553	79	139	28	55	6	10.909	25	49
+GCF_034928265	p__Methanobacteriota	c__Methanobacteria	s__Methanobinarius sp937881195	Contig	FALSE	1983	47	1936	122	220	12	5.455	116	208	26	46	4	8.696	24	42	12	21	2	9.524	11	19
+GCF_035390745	p__Halobacteriota	c__Methanosarcinia	s__Methanosarcina sp035390745	Scaffold	FALSE	2948	41	2907	323	546	6	1.099	319	540	76	133	4	3.008	73	129	13	22	4	18.182	11	18
+GCF_035417485	p__Halobacteriota	c__Methanomicrobia	s__Methanoculleus sp001896715	Scaffold	FALSE	2379	24	2355	178	337	4	1.187	176	333	44	88	2	2.273	43	86	3	6	0	0.0	3	6
+GCF_035448965	p__Halobacteriota	c__Methanosarcinia	s__Methanothrix sp016706325	Scaffold	FALSE	2242	20	2222	122	219	2	0.913	121	217	19	36	0	0.0	19	36	1	2	0	0.0	1	2
+GCF_035506375	p__Halobacteriota	c__Methanocellia	s__Methanocella sp035506375	Contig	FALSE	2724	17	2707	224	386	4	1.036	221	381	30	53	0	0.0	30	53	8	16	0	0.0	8	16
+GCF_035543475	p__Halobacteriota	c__Methanomicrobia	s__Methanoregula sp035543475	Contig	FALSE	2153	12	2141	148	276	0	0.0	148	276	42	82	0	0.0	42	82	15	30	0	0.0	15	30
+GCF_035560735	p__Halobacteriota	c__Methanomicrobia	s__Methanospirillum sp035560735	Contig	FALSE	2510	26	2484	238	386	2	0.518	237	384	43	78	0	0.0	43	78	7	13	0	0.0	7	13
+GCF_035621495	p__Methanobacteriota_B	c__Thermococci	s__Thermococcus_B sp035621495	Complete Genome	TRUE	2255	15	2240	139	242	2	0.826	138	240	6	12	2	16.667	5	10	1	2	0	0.0	1	2
+GCF_035656455	p__Halobacteriota	c__Halobacteria	s__Haloarcula sediminis	Contig	FALSE	3663	63	3600	350	609	17	2.791	340	592	59	108	11	10.185	53	97	20	37	8	21.622	16	29
+GCF_035666295	p__Halobacteriota	c__Halobacteria	s__Haloarcula montana	Complete Genome	TRUE	3888	78	3810	421	716	25	3.492	406	690	66	121	14	11.57	58	107	19	36	11	30.556	13	25
+GCF_035968265	p__Thermoproteota	c__Nitrososphaeria	s__Nitrosarchaeum sp035968265	Contig	FALSE	1831	14	1817	85	151	2	1.325	84	149	15	25	0	0.0	15	25	1	2	0	0.0	1	2
+GCF_036299025	p__Methanobacteriota	c__Methanobacteria	s__Methanocatella sp900319535	Contig	FALSE	1981	71	1910	189	316	20	6.329	177	295	36	69	9	13.043	31	60	9	17	3	17.647	7	14
+GCF_036307625	p__Methanobacteriota	c__Methanobacteria	s__Methanocatella sp036307625	Contig	FALSE	2119	59	2060	161	272	11	4.044	153	261	26	50	8	16.0	21	42	5	10	0	0.0	5	10
+GCF_036307705	p__Methanobacteriota	c__Methanobacteria	s__Methanocatella sp946404245	Contig	FALSE	2377	68	2309	258	457	27	5.908	244	429	81	156	6	3.846	78	150	16	32	4	12.5	14	28
+GCF_036323395	p__Thermoproteota	c__Thermoprotei_A	s__Pyrodictium abyssi	Complete Genome	TRUE	2437	17	2420	125	208	1	0.481	124	206	12	20	0	0.0	12	20	1	2	0	0.0	1	2
+GCF_036397675	p__Thermoproteota	c__Nitrososphaeria	s__Nitrososphaera sp036397675	Contig	FALSE	1933	31	1902	68	124	8	6.452	63	116	16	30	5	16.667	13	25	4	8	2	25.0	3	6
+GCF_036418315	p__Halobacteriota	c__Halobacteria	s__Salarchaeum sp036418315	Contig	FALSE	2966	35	2931	259	460	7	1.522	255	453	49	96	3	3.125	47	92	17	34	2	5.882	16	32
+GCF_036429475	p__Halobacteriota	c__Halobacteria	s__Natronorarus salvus	Complete Genome	TRUE	4167	85	4082	573	937	32	3.415	551	905	57	102	15	14.706	47	87	16	27	9	33.333	10	18
+GCF_036584055	p__Halobacteriota	c__Halobacteria	s__Halalkalicoccus salilacus	Complete Genome	TRUE	4463	49	4414	735	1212	16	1.32	724	1195	271	470	8	1.702	266	461	131	244	0	0.0	131	244
+GCF_036626455	p__Halobacteriota	c__Halobacteria	s__Halodesulfurarchaeum sp018334775	Contig	FALSE	2284	32	2252	119	218	6	2.752	115	210	10	19	2	10.526	9	17	2	4	0	0.0	2	4
+GCF_036967215	p__Thermoproteota	c__Thermoprotei_A	s__Saccharolobus tengchongensis_A	Complete Genome	TRUE	2822	95	2727	265	448	64	14.286	219	383	83	144	54	37.5	46	89	45	80	44	55.0	18	36
+GCF_037031205	p__Halobacteriota	c__Halobacteria	s__Natronomonas amylolytica	Contig	FALSE	3326	50	3276	328	574	21	3.659	312	551	66	115	17	14.783	53	97	26	46	10	21.739	19	36
+GCF_037031225	p__Halobacteriota	c__Halobacteria	s__Halorientalis halophila	Contig	FALSE	3647	30	3617	383	655	2	0.305	382	653	34	62	0	0.0	34	62	5	7	0	0.0	5	7
+GCF_037031285	p__Halobacteriota	c__Halobacteria	s__Haloquadratum salinisoli	Contig	FALSE	3129	47	3082	310	509	13	2.554	300	496	32	56	2	3.571	31	54	3	6	0	0.0	3	6
+GCF_037078405	p__Halobacteriota	c__Halobacteria	s__Haloarcula brevis	Contig	FALSE	3808	61	3747	369	646	19	2.941	356	626	40	74	10	13.514	34	64	12	21	6	28.571	8	15
+GCF_037081675	p__Halobacteriota	c__Halobacteria	s__Halorubellus litoreus	Scaffold	FALSE	4383	57	4326	428	719	13	1.808	420	705	37	67	2	2.985	36	65	6	12	2	16.667	5	10
+GCF_037081715	p__Halobacteriota	c__Halobacteria	s__Halalkalicoccus ordinarius	Contig	FALSE	3767	39	3728	459	776	12	1.546	450	762	64	115	4	3.478	62	111	16	30	0	0.0	16	30
+GCF_037201915	p__Halobacteriota	c__Halobacteria	s__Haloplanus salilacus	Complete Genome	TRUE	3433	182	3251	376	606	132	21.782	263	472	155	218	118	54.128	54	98	103	125	108	86.4	10	17
+GCF_037335815	p__Halobacteriota	c__Halobacteria	s__Salinirubellus litoreus	Complete Genome	TRUE	5259	87	5172	976	1594	38	2.384	952	1555	250	473	14	2.96	243	459	160	319	4	1.254	158	315
+GCF_037338445	p__Halobacteriota	c__Halobacteria	s__Salinibaculum marinum	Complete Genome	TRUE	4313	80	4233	673	1146	36	3.141	650	1109	268	484	26	5.372	253	458	214	385	14	3.636	206	371
+GCF_037645885	p__Halobacteriota	c__Halobacteria	s__Salinibaculum salinum	Contig	FALSE	3779	122	3657	379	659	56	8.498	343	602	70	122	35	28.689	50	87	31	50	23	46.0	17	27
+GCF_037914945	p__Halobacteriota	c__Halobacteria	s__Haloterrigena salinisoli	Complete Genome	TRUE	4439	51	4388	680	1124	11	0.979	672	1111	121	220	4	1.818	119	216	30	59	4	6.78	28	55
+GCF_037996645	p__Halobacteriota	c__Halobacteria	s__Halalkalicoccus tibetensis	Contig	FALSE	3745	44	3701	492	824	16	1.942	479	805	142	250	11	4.4	134	239	62	120	4	3.333	60	116
+GCF_038024865	p__Thermoplasmatota	c__Thermoplasmata	s__Oxyplasma meridianum	Complete Genome	TRUE	1683	69	1614	52	94	34	36.17	32	60	28	52	29	55.769	12	23	23	43	24	55.814	10	19
+GCF_038432375	p__Halobacteriota	c__Methanosarcinia	s__Methanococcoides cohabitans	Contig	FALSE	2268	18	2250	178	309	3	0.971	176	306	30	57	3	5.263	28	54	16	29	3	10.345	14	26
+GCF_038751955	p__Halobacteriota	c__Methanomicrobia	s__Methanocalculus natronophilus	Scaffold	FALSE	2149	43	2106	97	179	8	4.469	93	171	23	46	6	13.043	20	40	7	14	4	28.571	5	10
+GCF_039520965	p__Halobacteriota	c__Halobacteria	s__Halarchaeum salinum	Contig	FALSE	2953	133	2820	339	551	60	10.889	299	491	154	251	45	17.928	127	206	82	135	30	22.222	63	105
+GCF_039522565	p__Halobacteriota	c__Halobacteria	s__Halorubrum ejinorense	Scaffold	FALSE	3337	57	3280	297	512	18	3.516	285	492	34	62	6	9.677	31	56	8	14	2	14.286	7	12
+GCF_039522665	p__Halobacteriota	c__Halobacteria	s__Natronoarchaeum mannanilyticum	Scaffold	FALSE	3561	45	3516	382	635	12	1.89	375	622	50	89	4	4.494	48	85	9	18	2	11.111	8	16
+GCF_039641995	p__Halobacteriota	c__Archaeoglobi	s__Geoglobus acetivorans	Complete Genome	TRUE	2180	26	2154	121	211	6	2.844	118	205	23	45	6	13.333	20	39	8	16	2	12.5	7	14
+GCF_040025155	p__Halobacteriota	c__Halobacteria	s__Halobaculum rarum	Complete Genome	TRUE	2948	29	2919	231	398	0	0.0	231	398	39	68	0	0.0	39	68	10	20	0	0.0	10	20
+GCF_041154675	p__Thermoproteota	c__Thermoprotei_A	s__Sulfurisphaera javensis	Complete Genome	TRUE	2790	32	2758	177	322	4	1.242	175	318	22	41	2	4.878	21	39	4	8	0	0.0	4	8
+GCF_041205745	p__Halobacteriota	c__Halobacteria	s__Natrarchaeobius versutus	Contig	FALSE	4838	63	4775	737	1198	23	1.92	722	1174	123	221	8	3.62	119	213	22	44	2	4.545	21	42
+GCF_041379815	p__Halobacteriota	c__Halobacteria	s__Halorubrum miltondacostae	Contig	FALSE	3495	103	3392	329	551	50	9.074	292	500	79	145	32	22.069	61	113	32	61	19	31.148	22	42
+GCF_041477585	p__Halobacteriota	c__Halobacteria	s__Haloquadratum rubicundus	Contig	FALSE	3261	44	3217	316	525	13	2.476	308	512	45	84	8	9.524	40	76	11	20	4	20.0	8	16
+GCF_042657325	p__Halobacteriota	c__Halobacteria	s__Halorubrum glutamatedens	Scaffold	FALSE	3524	97	3427	349	584	39	6.678	324	545	65	117	21	17.949	54	96	19	37	6	16.216	16	31
+GCF_042662125	p__Halobacteriota	c__Halobacteria	s__Halopenitus salinus	Scaffold	FALSE	3008	79	2929	307	532	38	7.143	282	492	78	141	15	10.638	69	125	27	53	5	9.434	24	48
+GCF_042662525	p__Halobacteriota	c__Halobacteria	s__Halorubrum trueperi	Scaffold	FALSE	3731	143	3588	470	772	61	7.902	430	709	159	279	30	10.753	143	249	34	66	13	19.697	27	53
+GCF_042662625	p__Halobacteriota	c__Halobacteria	s__Halopelagius fulvigenes	Scaffold	FALSE	3905	47	3858	454	755	9	1.192	447	746	57	106	0	0.0	57	106	6	12	0	0.0	6	12
+GCF_042663225	p__Halobacteriota	c__Halobacteria	s__Haloferax namakaokahaiae	Contig	FALSE	3602	36	3566	330	570	15	2.632	321	555	32	59	2	3.39	31	57	4	8	0	0.0	4	8
+GCF_042663345	p__Halobacteriota	c__Halobacteria	s__Haloferax chudinovii	Scaffold	FALSE	3792	68	3724	462	770	26	3.377	445	744	89	170	17	10.0	80	153	20	39	10	25.641	15	29
+GCF_042663605	p__Halobacteriota	c__Halobacteria	s__Haloplanus litoreus	Contig	FALSE	3936	64	3872	658	1131	35	3.095	630	1095	383	682	30	4.399	359	652	337	608	27	4.441	315	581
+GCF_043677095	p__Halobacteriota	c__Halobacteria	s__Natronococcus roseus	Contig	FALSE	4364	74	4290	627	1061	37	3.487	604	1023	92	169	16	9.467	84	153	18	36	10	27.778	13	26
+GCF_046195335	p__Halobacteriota	c__Methanomicrobia	s__Methanospirillum lacunae	Complete Genome	TRUE	3418	49	3369	409	649	11	1.695	403	638	76	125	5	4.0	73	120	28	47	5	10.638	25	42
+GCF_046197875	p__Methanobacteriota	c__Methanobacteria	s__Methanobrevibacter_A acididurans	Complete Genome	TRUE	1600	45	1555	93	165	27	16.364	75	138	26	43	25	58.14	9	18	16	25	21	84.0	2	4
+GCF_046244385	p__Halobacteriota	c__Methanomicrobia	s__Methanospirillum stamsii	Complete Genome	TRUE	3679	170	3509	490	773	109	14.101	411	664	174	291	103	35.395	103	188	124	204	99	48.529	56	105
+GCF_046529725	p__Halobacteriota	c__Methanosarcinia	s__Methanosarcina hadiensis	Complete Genome	TRUE	3651	89	3562	498	817	64	7.834	447	751	186	314	60	19.108	138	252	82	123	51	41.463	41	72
+GCF_047715405	p__Halobacteriota	c__Halobacteria	s__Halosimplex rarum	Complete Genome	TRUE	4561	36	4525	618	1017	5	0.492	615	1012	55	100	0	0.0	55	100	15	26	0	0.0	15	26
+GCF_049554935	p__AGJL01	c__Methanococci	s__Methanocaldococcus indicus	Complete Genome	TRUE	1571	32	1539	75	120	16	13.333	60	104	32	49	16	32.653	17	33	20	26	16	61.538	5	10
+GCF_050122995	p__Halobacteriota	c__Halobacteria	s__Haloparvum alkalitolerans	Contig	FALSE	3025	44	2981	304	523	20	3.824	292	503	41	77	9	11.688	36	68	5	10	0	0.0	5	10
+GCF_050433505	p__Methanobacteriota	c__Methanobacteria	s__Methanobacterium_D oryzae	Contig	FALSE	2556	33	2523	270	465	9	1.935	264	456	58	107	3	2.804	56	104	4	7	0	0.0	4	7
+GCF_051414055	p__Halobacteriota	c__Halobacteria	s__Halosimplex halobium	Contig	FALSE	4758	99	4659	594	970	49	5.052	559	920	77	136	29	21.324	58	107	22	37	21	56.757	9	16
+GCF_051414075	p__Halobacteriota	c__Halobacteria	s__Halosimplex marinum	Contig	FALSE	4142	45	4097	513	861	17	1.974	499	842	41	71	8	11.268	36	63	9	15	8	53.333	4	7
+GCF_051414115	p__Halobacteriota	c__Halobacteria	s__Halovenus marina	Contig	FALSE	3158	36	3122	239	420	6	1.429	235	413	18	33	2	6.061	17	31	0	0	0	0.0	0	0
+GCF_051414135	p__Halobacteriota	c__Halobacteria	s__Halovenus halobia	Contig	FALSE	3340	48	3292	272	468	15	3.205	263	453	27	50	4	8.0	25	46	12	24	2	8.333	11	22
+GCF_052055875	p__Halobacteriota	c__Methanomicrobia	s__Methanosphaerula subterraneus	Complete Genome	TRUE	2506	20	2486	222	399	0	0.0	222	399	64	118	0	0.0	64	118	19	33	0	0.0	19	33
+GCF_052060055	p__Halobacteriota	c__Halobacteria	s__Haloarchaeobius baliensis	Contig	FALSE	4342	49	4293	504	841	15	1.784	494	824	58	101	5	4.95	55	96	8	15	2	13.333	7	13
+GCF_900083515	p__Thermoplasmatota	c__Thermoplasmata	s__Cuniculiplasma divulgatum	Complete Genome	TRUE	1960	67	1893	85	153	17	11.111	72	134	18	34	13	38.235	11	21	2	4	4	100.0	0	0
+GCF_900095295	p__Methanobacteriota	c__Methanobacteria	s__Methanobacterium_C congolense	Complete Genome	TRUE	2345	33	2312	234	399	14	3.509	226	385	51	96	7	7.292	47	89	13	25	5	20.0	10	20
+GCF_900100335	p__Halobacteriota	c__Halobacteria	s__Natronorubrum texcoconense	Contig	FALSE	4499	50	4449	639	1041	24	2.305	623	1017	81	151	11	7.285	75	139	22	42	8	19.048	18	34
+GCF_900100385	p__Halobacteriota	c__Halobacteria	s__Halovenus aranensis	Scaffold	FALSE	3368	124	3244	330	547	66	12.066	283	480	59	99	49	49.495	27	50	28	45	37	82.222	4	8
+GCF_900100715	p__Halobacteriota	c__Methanosarcinia	s__Methanolobus vulcani	Scaffold	FALSE	2827	40	2787	236	405	17	4.198	224	388	50	86	17	19.767	38	69	19	31	13	41.935	10	18
+GCF_900102375	p__Halobacteriota	c__Halobacteria	s__Halorubrum xinjiangense	Scaffold	FALSE	3138	60	3078	257	432	31	7.176	235	400	39	72	24	33.333	26	48	16	29	16	55.172	7	13
+GCF_900103415	p__Methanobacteriota	c__Methanobacteria	s__Methanocatella millerae	Scaffold	FALSE	2396	77	2319	224	381	26	6.824	207	355	52	93	16	17.204	41	77	19	31	14	45.161	9	17
+GCF_900103715	p__Halobacteriota	c__Halobacteria	s__Halogranum gelatinilyticum	Contig	FALSE	3781	43	3738	418	713	13	1.823	411	699	67	120	4	3.333	65	116	19	38	4	10.526	17	34
+GCF_900104065	p__Halobacteriota	c__Halobacteria	s__Natronobacterium texcoconense	Scaffold	FALSE	4080	48	4032	495	821	22	2.68	477	798	56	98	15	15.306	46	83	17	28	11	39.286	10	17
+GCF_900106715	p__Halobacteriota	c__Halobacteria	s__Haloarcula vallismortis	Scaffold	FALSE	4014	70	3944	384	658	28	4.255	365	629	59	105	25	23.81	42	79	21	35	19	54.286	9	16
+GCF_900107195	p__Halobacteriota	c__Halobacteria	s__Haloquadratum clavatum	Contig	FALSE	3717	109	3608	421	705	60	8.511	375	644	104	185	42	22.703	75	143	35	53	27	50.943	14	26
+GCF_900107665	p__Halobacteriota	c__Halobacteria	s__Haloplanus vescus	Scaffold	FALSE	2901	33	2868	327	556	7	1.259	323	549	136	240	6	2.5	133	234	98	188	6	3.191	95	182
+GCF_900108095	p__Halobacteriota	c__Halobacteria	s__Natronorubrum sediminis	Scaffold	FALSE	3683	27	3656	465	755	2	0.265	464	753	46	83	0	0.0	46	83	10	16	0	0.0	10	16
+GCF_900108505	p__Halobacteriota	c__Halobacteria	s__Halopenitus malekzadehii	Scaffold	FALSE	3133	91	3042	309	514	50	9.728	274	463	67	123	33	26.829	47	90	23	38	27	71.053	6	11
+GCF_900110215	p__Halobacteriota	c__Halobacteria	s__Halorientalis persica	Scaffold	FALSE	5164	211	4953	724	1191	132	11.083	625	1058	226	376	107	28.457	150	269	116	192	80	41.667	59	112
+GCF_900110455	p__Halobacteriota	c__Halobacteria	s__Natrinema salifodinae	Scaffold	FALSE	4122	52	4070	531	885	13	1.469	520	870	52	100	0	0.0	52	100	2	4	0	0.0	2	4
+GCF_900110535	p__Halobacteriota	c__Halobacteria	s__Halobacterium jilantaiense	Contig	FALSE	3087	29	3058	227	392	2	0.51	226	390	20	33	0	0.0	20	33	3	6	0	0.0	3	6
+GCF_900110865	p__Halobacteriota	c__Halobacteria	s__Natrinema salaciae	Scaffold	FALSE	4752	56	4696	644	1058	13	1.229	636	1044	108	187	4	2.139	106	183	37	62	2	3.226	36	60
+GCF_900111645	p__Halobacteriota	c__Methanosarcinia	s__Methanococcoides vulcani	Scaffold	FALSE	2278	33	2245	168	299	8	2.676	163	291	52	99	8	8.081	47	91	25	49	3	6.122	23	46
+GCF_900111935	p__Halobacteriota	c__Halobacteria	s__Halorubrum sodomense	Scaffold	FALSE	3024	47	2977	209	361	16	4.432	199	344	20	37	6	16.216	17	31	4	8	2	25.0	3	6
+GCF_900112175	p__Halobacteriota	c__Halobacteria	s__Halogeometricum rufum	Contig	FALSE	4203	41	4162	470	797	12	1.506	463	785	44	81	2	2.469	43	79	4	8	0	0.0	4	8
+GCF_900112205	p__Halobacteriota	c__Halobacteria	s__Natronobacterium haloterrestre	Scaffold	FALSE	4342	77	4265	550	923	36	3.9	524	886	64	113	15	13.274	54	98	11	19	9	47.368	5	10
+GCF_900113245	p__Halobacteriota	c__Halobacteria	s__Halopelagius inordinatus	Contig	FALSE	3605	33	3572	381	640	10	1.562	373	630	48	88	0	0.0	48	88	8	15	0	0.0	8	15
+GCF_900113615	p__Halobacteriota	c__Halobacteria	s__Halorubrum aquaticum	Contig	FALSE	3142	58	3084	268	457	16	3.501	257	440	38	69	6	8.696	35	63	12	23	6	26.087	9	17
+GCF_900114435	p__Halobacteriota	c__Halobacteria	s__Halomicrobium zhouii	Scaffold	FALSE	4124	33	4091	456	762	9	1.181	451	753	40	74	2	2.703	39	72	4	8	2	25.0	3	6
+GCF_900114455	p__Halobacteriota	c__Halobacteria	s__Halogranum rubrum	Scaffold	FALSE	4582	62	4520	658	1064	25	2.35	641	1039	110	188	11	5.851	103	177	37	67	9	13.433	31	58
+GCF_900114835	p__Halobacteriota	c__Methanosarcinia	s__Methanolobus profundi	Scaffold	FALSE	2921	32	2889	288	497	14	2.817	279	481	68	128	11	8.594	61	116	34	65	4	6.154	32	61
+GCF_900115785	p__Halobacteriota	c__Halobacteria	s__Halogeometricum limi	Scaffold	FALSE	3631	41	3590	353	605	7	1.157	349	598	25	47	0	0.0	25	47	2	4	0	0.0	2	4
+GCF_900116205	p__Halobacteriota	c__Halobacteria	s__Halostagnicola kamekurae	Contig	FALSE	4148	100	4048	469	802	30	3.741	447	770	101	182	17	9.341	90	165	25	47	5	10.638	22	42
+GCF_900129775	p__Halobacteriota	c__Halobacteria	s__Halobaculum gomorrense	Scaffold	FALSE	3204	58	3146	237	412	14	3.398	228	397	35	62	5	8.065	32	56	6	12	4	33.333	4	8
+GCF_900143675	p__Thermoproteota	c__Nitrososphaeria	s__Nitrosotalea sinensis	Contig	FALSE	1880	9	1871	91	154	2	1.299	90	152	14	28	2	7.143	13	26	0	0	0	0.0	0	0
+GCF_900156475	p__Halobacteriota	c__Halobacteria	s__Natronorubrum thiooxidans	Scaffold	FALSE	4245	151	4094	581	961	83	8.637	523	875	127	228	59	25.877	92	169	52	94	42	44.681	28	52
+GCF_900167955	p__Thermoproteota	c__Nitrososphaeria	s__Nitrosotalea bavarica	Scaffold	FALSE	1833	11	1822	103	175	0	0.0	103	175	16	32	0	0.0	16	32	2	4	0	0.0	2	4
+GCF_900177045	p__Thermoproteota	c__Nitrososphaeria	s__Nitrosotalea okcheonensis	Chromosome	TRUE	2312	43	2269	206	352	15	4.261	196	337	65	122	10	8.197	58	112	23	44	5	11.364	20	39
+GCF_900182635	p__Halobacteriota	c__Halobacteria	s__Halorubrum cibi	Contig	FALSE	3119	56	3063	267	460	20	4.348	254	440	56	104	9	8.654	50	95	32	61	7	11.475	27	54
+GCF_900188065	p__Halobacteriota	c__Halobacteria	s__Halorubrum vacuolatum	Contig	FALSE	3377	126	3251	321	545	54	9.908	282	490	56	102	24	23.529	42	78	19	38	14	36.842	12	24
+GCF_900198835	p__Methanobacteriota_B	c__Thermococci	s__Thermococcus henrietii	Complete Genome	TRUE	2335	22	2313	145	250	5	2.0	142	245	9	17	5	29.412	6	12	2	4	2	50.0	1	2
+GCF_900215575	p__Halobacteriota	c__Halobacteria	s__Natronoarchaeum philippinense	Contig	FALSE	3288	38	3250	300	514	9	1.751	294	505	36	67	0	0.0	36	67	7	14	0	0.0	7	14
+GCF_900248165	p__Thermoproteota	c__Nitrososphaeria	s__Nitrosocaldus cavascurensis	Complete Genome	TRUE	1718	14	1704	42	79	0	0.0	42	79	4	8	0	0.0	4	8	1	2	0	0.0	1	2
+GCF_900880625	p__Halobacteriota	c__Halobacteria	s__Halorhabdus rudnickae	Contig	FALSE	3486	74	3412	288	504	30	5.952	268	473	54	98	11	11.224	47	87	16	27	10	37.037	10	17
+GCF_902827225	p__AGJL01	c__Methanococci	s__Methanocaldococcus lauensis	Complete Genome	TRUE	1577	16	1561	60	106	2	1.887	59	104	13	24	2	8.333	12	22	6	12	2	16.667	5	10
+GCF_904067545	p__Methanobacteriota_B	c__Thermococci	s__Thermococcus camini	Complete Genome	TRUE	2174	14	2160	118	209	0	0.0	118	209	6	11	0	0.0	6	11	0	0	0	0.0	0	0
+GCF_946463545	p__AGJL01	c__Methanococci	s__Methanothermococcus thermolithotrophicus	Complete Genome	TRUE	1686	14	1672	89	169	4	2.367	87	165	17	33	0	0.0	17	33	3	6	0	0.0	3	6
+GCF_964305265	p__Thermoplasmatota	c__Thermoplasmata	s__Methanarcanum hacksteinii	Contig	FALSE	1430	17	1413	72	130	4	3.077	70	126	5	10	2	20.0	4	8	1	2	2	100.0	0	0

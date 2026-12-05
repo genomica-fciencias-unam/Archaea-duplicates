@@ -1,0 +1,40 @@
+name: archaea-duplicates
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  # Core Python & bioinformatics
+  - python>=3.11
+  - biopython
+  - pandas
+  - numpy
+  - scipy
+  - statsmodels
+  - treeswift
+  - treecluster>=1.0.5
+  # Sequence clustering, alignment, phylogenetics & annotation
+  - prodigal>=2.6.3
+  - mmseqs2
+  - diamond>=2.0.15
+  - mafft>=7.505
+  - trimal
+  - iqtree>=3.0
+  - hmmer>=3.4
+  - skani>=0.4
+  - perl
+  # R statistical & phylogenetic comparative modeling
+  - r-base>=4.3
+  - r-tidyverse
+  - r-patchwork
+  - r-scales
+  - r-mass
+  - r-ape
+  - r-phylolm
+  - r-caper
+  - r-glmmtmb
+  - r-diptest
+  - r-mclust
+  - r-vegan
+# Note: eggNOG-mapper (emapper-2.1.3+ with eggNOG v5.0 database) can be installed
+# in a dedicated environment (`conda create -n eggnog_env -c bioconda eggnog-mapper`)
+# to avoid dependency conflicts with newer Python/DIAMOND versions.

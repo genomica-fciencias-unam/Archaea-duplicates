@@ -1,0 +1,4 @@
+metric	n_genomes_with_plasmids	chr_median	pls_median	paired_wilcox_p
+Multicopy 40% (%)	182	17.35	32.01	7.927618005563398e-24
+Multicopy 90% (%)	182	0.98	3.58	3.1107169650049775e-18
+Transposases (%)	182	0.32	0.99	1.1745824114139565e-17

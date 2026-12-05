@@ -1,0 +1,4 @@
+threshold	n_outliers_all	med_tnp_pct_outliers	med_tnp_pct_non_outliers	wilcox_p	outliers_lost_after_tnp_removal	pct_outliers_driven_by_tnp	outliers_retained_non_tnp	new_outliers_after_tnp_removal
+40%	5	8.36	0.93	0.015538307730782769	1	20	4	0
+70%	2	13.82	2.48	0.33665231628419123	0	0	2	9
+90%	5	0.28	0	0.9376377259931725	0	0	5	1
