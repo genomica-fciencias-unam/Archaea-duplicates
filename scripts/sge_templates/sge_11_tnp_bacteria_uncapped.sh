@@ -10,7 +10,7 @@
 # sge_11_tnp_bacteria_uncapped.sh — Búsqueda SIN TOPE de 2,086 Tnp vs. eggNOG v5
 # ==============================================================================
 # Clase / Cómputo HPC (Ruta C — Eliminación del sesgo `--max-target-seqs`):
-#   Ojo con esta bandera, porque es el corazón metodológico de la Ruta C:
+#   Ojo con esta opción, porque es el corazón metodológico de la Ruta C:
 #   por defecto DIAMOND/BLAST solo reportan los primeros 25 o 500 hits por
 #   consulta. Si una familia de transposasa existe en 2,000 especies bacterianas,
 #   el tope por defecto la trunca artificialmente y arruina cualquier cálculo de

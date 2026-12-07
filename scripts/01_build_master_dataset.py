@@ -70,8 +70,8 @@ Archivos de salida (Outputs en `<WORK_DIR>`):
       Árboles filogenéticos podados a las hojas de cada subconjunto y renombrados
       con el `GCF_ID` para entrar directo a PGLS en R (`02_phylo_stats_and_outliers.R`).
   - `master_archaea_metrics.tsv`
-      Tabla maestra con 1,829 filas (una por genoma) y 68 columnas: banderas de
-      pertenencia a cada subconjunto, taxonomía GTDB, CheckM2, conteos/porcentajes
+      Tabla maestra con 1,829 filas (una por genoma) y 68 columnas: indicadores
+      lógicos de pertenencia a cada subconjunto, taxonomía GTDB, CheckM2, conteos/porcentajes
       de duplicados (`N` y `N-1`) a 40%/70%/90% con y sin transposasas, PI, y
       desglose cromosoma vs. plásmido.
 

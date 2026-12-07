@@ -51,8 +51,8 @@ W, H = 1440, 926
 
 
 # ------------------------------------------------------------------------------
-# Primitivas gráficas SVG: tarjetas con sombra suave (`box`), flechas rectas
-# (`arrow`) y conectores poligonales (`poly_arrow`) para enlazar las 3 rutas.
+# Primeras funciones gráficas SVG: tarjetas con sombra suave (`box`), flechas
+# rectas (`arrow`) y conectores poligonales (`poly_arrow`) para las 3 rutas.
 # ------------------------------------------------------------------------------
 def box(x, y, w, h, fill, stroke, header=None, header_fill=None, lines=None, rx=10,
         stroke_w=2.0, header_h=30, font_size=12.5, line_h=17.5):

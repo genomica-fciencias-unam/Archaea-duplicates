@@ -111,11 +111,25 @@ Rscript scripts/20_generate_revised_figures.R "$WORK_DIR" figures
 
 ---
 
+## HPC Parallelization & Performance Optimizations (SGE)
+
+To process `2.94M` archaeal proteins across `978` species against the `21.8M`-protein eggNOG v5 database and reconstruct hundreds of ML phylogenies within practical cluster wall-times, the heavy steps in [`scripts/sge_templates/`](scripts/sge_templates/) implement six complementary optimizations (detailed in Spanish in [`docs/SGE_Parallelization_and_Optimizations.md`](docs/SGE_Parallelization_and_Optimizations.md)):
+
+1. **Cluster-representative pre-reduction (~20× speedup):** Annotating `eggNOG-mapper` on global 40% cluster representatives (`≥ 2` proteins + `20,000` sampled orphans ≈ `140k` sequences) instead of all `2.94M` proteins preserves `94.2%` proteome coverage while cutting compute by ~20-fold.
+2. **SGE task arrays (`-t 1-N`) with load balancing:** Round-robin chunking (`written % 16`) in `04_prep_eggnog_and_layer2.py` (`sge_05`, `sge_06`), modulo genome sharding in `16_run_threshold_sensitivity_and_ds.py` (`sge_16`, `16` tasks across `241 × 8 = 1,928` MMseqs2 runs), batched 10-family phylogenetic tasks (`sge_07`, `30` tasks × `10` IQ-TREE 3 trees), and 1-task-per-family arrays (`sge_15`, `12` tasks) eliminate straggler tasks and maximize cluster backfilling (`2` cores, `8–14 GB` RAM per task).
+3. **DIAMOND memory tuning:** Explicit `--block-size` and `--index-chunks` settings (`1.0`/`4` in `sge_06`; `2.0`/`2` in `sge_11`) keep peak RAM strictly within node `h_vmem` limits even under uncapped `--max-target-seqs 0` searches.
+4. **Local `/tmp` I/O isolation & aggressive cleanup:** Per-task local scratch directories (`/tmp/${USER}.${JOB_ID}.${SGE_TASK_ID}`) in `sge_05` prevent NFS contention, while `sge_07`/`sge_15` remove bulky intermediate alignment/checkpoint files immediately after each `.treefile` finishes.
+5. **Idempotent restartability & streaming:** Output existence checks (`[[ -s ... ]]`) in `sge_05`, `sge_06`, and `sge_07` skip completed chunks/trees on resubmit; single-pass Prodigal scanning with binary search (`bisect`), query-by-query DIAMOND streaming (`09`), and single-pass `diamond getseq` piping (`15`) keep Python memory flat.
+6. **Dependency-chained post-processing:** [`sge_99_postprocess.sh`](scripts/sge_templates/sge_99_postprocess.sh) runs `08 → 09 → 10 → 12 → 13` automatically via `qsub -hold_jid eggnog_opt3,hgt_l1_dmd,hgt_l3_tree,tnp_bac_uncap`.
+
+---
+
 ## Repository Contents & Table Mapping
 
 | Path | Description | Study Link |
 |---|---|---|
 | `docs/Workflow_Methodological.*` | Complete methodological workflow diagram (PNG, PDF, SVG) | Methods overview |
+| `docs/SGE_Parallelization_and_Optimizations.md` | Detailed Spanish guide to SGE parallelization, chunking, RAM tuning & I/O optimizations | HPC / Reproducibility |
 | `scripts/utils/header_fasta.pl` | Perl FASTA header standardization utility | Methods (ORF standardization) |
 | `supplementary_tables/Supplementary_Tables_S1-S17.xlsx` | Consolidated 42-sheet workbook (`Index` + all 41 data tables) | Supplementary Tables S1–S17 |
 | `results/master_archaea_metrics.tsv` | Per-genome GTDB v232, assembly, duplication & replicon master table | Table 1, Table S1 |
