@@ -1,10 +1,51 @@
 #!/usr/bin/env python3
 """
-15b_analyze_shared_tnp_trees.py
-Evaluates the 12 Archaea+Bacteria ML trees (IQ-TREE 3, 1,000 UFBoot) of the
-top shared transposase families to test for supported inter-domain
-phylogenetic nesting (Archaeal clade nested within Bacteria or vice versa
-with UFBoot >= 80%) vs. deep domain-segregated homology.
+================================================================================
+15b_analyze_shared_tnp_trees.py — Veredictos filogenéticos de HGT en 12 Tnp
+================================================================================
+Clase / Ruta C (Evaluación de biparticiones sin depender de la raíz):
+  Aquí cerramos la Ruta C evaluando los 12 árboles ML (Archaea + Bacteria,
+  IQ-TREE 3 `LG+G`, 1,000 réplicas de UFBoot) producidos por
+  `sge_15_shared_tnp_iqtree.sh`.
+
+  Fíjense en un detalle filogenético muy fino que enseñamos en clase: los
+  árboles de familias de transposasas compartidas entre dominios no tienen un
+  grupo externo obvio. Por eso NO dependemos de una raíz arbitraria: evaluamos
+  **biparticiones** (ambos lados de cada rama interna con soporte UFBoot >= 80%).
+  Si existe una sola bipartición soportada que separa limpiamente el 100% de
+  las hojas `ARC_` del 100% de las hojas `BAC_`, los dominios son monofiléticos
+  (homología ancestral segregada). Si por el contrario existen múltiples clados
+  mixtos fuertemente soportados (`na > 0`, `nb > 0`, `ra > 0`, `rb > 0`) o
+  identidades directas inter-dominio `>= 70%`, hay evidencia sólida de HGT
+  inter-dominio.
+
+Criterios de selección y reglas de veredicto:
+  - Soporte mínimo de rama interna: `UFBoot >= 80.0%`.
+  - `domain_monophyletic`: TRUE si alguna rama soportada divide exactamente
+    todas las `ARC_` de todas las `BAC_`.
+  - `mixed_clades_80`: conteo de ramas internas con `UFBoot >= 80%` donde ambos
+    lados de la bipartición contienen mezcla de Archaea y Bacteria (evidencia
+    de anidamiento / entrelazamiento inter-dominio).
+  - Regla de decisión final (`verdict`):
+      1. `Domain_Segregated_Ancient_Homology`: `domain_monophyletic == True` y
+         `max_cross_domain_pident < 65%`.
+      2. `Interdomain_HGT_Supported`: `max_cross_domain_pident >= 70%` O
+         (`not domain_monophyletic` y `mixed_clades_80 >= 2`).
+      3. `Mixed_or_Moderate_Divergence`: casos intermedios.
+
+Archivos de entrada (Inputs en `<work_dir>/tnp_shared_hgt_trees/`):
+  - `top12_shared_tnp_crossdomain_identity.tsv` (generado por el script 15).
+  - `trees/*.treefile` (los 12 árboles ML generados por `sge_15_shared_tnp_iqtree.sh`).
+
+Archivos de salida (Outputs en `<work_dir>/tnp_shared_hgt_trees/`):
+  - `top12_shared_tnp_hgt_phylogeny_verdicts.tsv`
+      Tabla final con `tnp_id`, número de hojas `tree_arc`/`tree_bac`,
+      identidad máxima/mediana Arc-vs-Bac, conteo >=70%, monofilia de dominios,
+      número de clados mixtos con UFBoot >= 80% y el `verdict` (usado en Fig. 5b).
+
+Uso:
+  python3 scripts/15b_analyze_shared_tnp_trees.py <work_dir>
+================================================================================
 """
 
 import csv
@@ -18,7 +59,9 @@ WORK_DIR = sys.argv[1] if len(sys.argv) >= 2 else os.environ.get("WORK_DIR", "re
 BASE_DIR = os.path.join(WORK_DIR, "tnp_shared_hgt_trees")
 TREE_DIR = os.path.join(BASE_DIR, "trees")
 
-# Load cross-domain identity summary
+# ------------------------------------------------------------------------------
+# PASO 1: Cargar las identidades directas Arc-vs-Bac calculadas en el script 15
+# ------------------------------------------------------------------------------
 id_map = {}
 with open(os.path.join(BASE_DIR, "top12_shared_tnp_crossdomain_identity.tsv")) as f:
     for r in csv.DictReader(f, delimiter="\t"):
@@ -29,17 +72,20 @@ def parse_sup(lbl):
     try: return float(lbl.split("/")[0])
     except: return None
 
+# ------------------------------------------------------------------------------
+# PASO 2: Recorrer cada árbol ML, evaluar biparticiones soportadas (UFBoot >= 80%)
+# sin asumir enraizamiento y asignar el veredicto filogenético de HGT
+# ------------------------------------------------------------------------------
 rows = []
 for tf in sorted(glob.glob(os.path.join(TREE_DIR, "*.treefile"))):
     tnp_id = os.path.basename(tf).replace(".treefile", "")
     t = treeswift.read_tree_newick(tf)
-    # Inspect bipartitions (unrooted-safe: evaluate both sides of every supported internal edge!)
+    # Evaluamos ambos lados de cada bipartición interna (robusto a árboles sin raíz)
     all_leaves = [lf.label for lf in t.traverse_leaves() if lf.label]
     tot_arc = sum(l.startswith("ARC_") for l in all_leaves)
     tot_bac = sum(l.startswith("BAC_") for l in all_leaves)
 
-    # Check if Archaea & Bacteria are cleanly separated by a single supported split,
-    # OR if mixed clades with UFBoot >= 80% exist (inter-domain mixing / nesting!)
+    # Verificamos si existe una separación limpia entre dominios o clados mixtos soportados
     mixed_clades_80 = 0
     arc_in_bac_events = 0
     bac_in_arc_events = 0
@@ -56,11 +102,10 @@ for tf in sorted(glob.glob(os.path.join(TREE_DIR, "*.treefile"))):
         nb = sum(l.startswith("BAC_") for l in sub_leaves)
         ra = tot_arc - na
         rb = tot_bac - nb
-        # Clean domain split?
+        # ¿Esta rama separa limpiamente el 100% de Archaea del 100% de Bacteria?
         if (na == tot_arc and nb == 0) or (nb == tot_bac and na == 0):
             domain_monophyletic = True
-        # Mixed supported clade (both sides of the split have Archaea and/or Bacteria,
-        # and this clade is small/nested with minority domain inside majority domain)
+        # Clado mixto soportado: ambos lados de la bipartición mezclan Archaea y Bacteria
         if na > 0 and nb > 0 and ra > 0 and rb > 0:
             mixed_clades_80 += 1
             if na <= nb and ra > 0 and nb >= 2:

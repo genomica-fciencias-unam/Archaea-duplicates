@@ -1,25 +1,76 @@
 #!/usr/bin/env python3
 """
-04_prep_eggnog_and_layer2.py
-For the 978 Option 3 GTDB archaeal species:
-  1) Maps every protein to its intra-genomic duplication tier (single-copy,
-     dup40, dup70, dup90) using individual self-clustering TSVs.
-  2) Computes Phase 4 Layer 2 compositional & genomic-context metrics for ALL
-     proteins across the 978 species:
-       - |Delta GC| relative to host genome median coding GC
-       - Genomic distance (in ORFs and bp on same contig) to nearest transposase
-       - Plasmid vs. chromosome status (for the 460 closed species)
-  3) Maps all 978-species proteins onto global 40% clusters
-     (Archaea_global_id04_cluster.tsv), extracts representative FASTAs, and
-     splits them into 16 chunks for parallel SGE eggNOG-mapper annotation
-     (full background + duplicated families -> Fisher exact + BH-FDR).
-  4) Extracts all multicopy proteins (40/70/90%) + matched single-copy control
-     proteins into chunks for Phase 4 Layer 1 (DIAMOND clade-exclusion AI/h_U).
-  5) Selects 300 stratified multicopy global families (100 40%-only, 100 70%,
-     100 90%) and writes member FASTAs for Phase 4 Layer 3 (MAFFT+trimAl+IQ-TREE).
+================================================================================
+04_prep_eggnog_and_layer2.py — Preparación de eggNOG-mapper y las 3 capas de HGT
+================================================================================
+Clase / Ruta B (Arquitectura funcional y parálogos vs. xenólogos):
+  Cuando detectamos dos copias parecidas de un gen en el mismo genoma de una
+  arquea, hay dos explicaciones evolutivas muy distintas:
+    - Parálogos verdaderos: nacieron por duplicación endógena dentro del linaje.
+    - Xenólogos: al menos una copia llegó por transferencia horizontal (HGT) o
+      viajando de "aventón" (hitchhiking) junto a transposasas / elementos
+      móviles (MGE).
 
-Usage:
-  python3 04_prep_eggnog_and_layer2.py <isra_base> <work_dir>
+  Este script hace todo el trabajo pesado de preparación sobre las 978 especies
+  Option 3 en una sola pasada eficiente por los proteomas de Prodigal:
+    1. Asigna a cada una de las 2,939,253 proteínas su estrato más alto de
+       duplicación intragenómica (`0` = copia única, `40`, `70`, `90`).
+    2. Ejecuta directamente la **Capa 2 de HGT (señal composicional y contexto
+       genómico)** sobre TODAS las proteínas no-transposasa: desviación de GC
+       (`|Delta GC|` respecto a la mediana de genes copia única del hospedero) y
+       distancia mínima en ORFs hasta la transposasa más cercana en el mismo
+       cóntigo (`<= 5 ORFs`, `<= 10 ORFs`).
+    3. Selecciona un panel balanceado de especies para la **Capa 1 de HGT**
+       (DIAMOND con exclusión de clado contra eggNOG v5) y divide los FASTAs en
+       16 bloques para paralelizar en SGE (`sge_06_hgt_layer1_diamond.sh`).
+    4. Mapea las proteínas de Option 3 sobre los clústeres globales al 40%,
+       selecciona los representantes a anotar con eggNOG-mapper (16 bloques para
+       `sge_05_eggnog_opt3.sh`) para poder hacer pruebas formales de Fisher con
+       fondo completo del proteoma.
+    5. Selecciona 300 familias multicopia no-transposasa estratificadas (100 por
+       estrato) y genera sus FASTAs para la **Capa 3 de HGT** (árboles ML en
+       IQ-TREE 3 vía `sge_07_hgt_layer3_iqtree.sh`).
+
+Criterios de selección y decisiones metodológicas:
+  - Capa 2 (evitando circularidad): se excluyen las propias transposasas al
+    calcular `|Delta GC|` y la fracción de genes a `<= 5 ORFs` de una transposasa
+    (obviamente una transposasa estaría a distancia 0 de sí misma).
+  - Capa 1 (panel taxonómicamente balanceado): incluye el 100% de las especies
+    outlier del NB-GLMM (BH-FDR < 0.05) más hasta 15 especies por cada una de
+    las 23 clases GTDB (priorizando genomas cerrados) para evitar que
+    Halobacteria opaque al resto; por cada especie se extraen TODAS sus proteínas
+    multicopia (>= 40%) más 50 proteínas de copia única al azar como control.
+  - Universo eggNOG-mapper: se seleccionan TODOS los clústeres globales al 40%
+    con >= 2 proteínas en Option 3 (cubren ~94% de todo el proteoma, incluyendo
+    el 100% de las familias duplicadas y el fondo conservado de copia única) más
+    una muestra aleatoria de 20,000 huérfanos (singletons) para no sesgar el fondo.
+  - Capa 3 (300 árboles filogenéticos ML): familias estrictamente no-transposasa
+    (`g_tnp == 0`), presentes en `10 <= opt3_n_species <= 120` y con
+    `12 <= opt3_total_prots <= 180` (tamaño ideal para alineamientos limpios y
+    filogenia informativa), estratificadas en 100 familias `40_only`
+    (`dup40 >= 4`), 100 `70_tier` (`dup70 >= 2`) y 100 `90_tier` (`dup90 >= 2`).
+
+Archivos de entrada (Inputs):
+  - `<work_dir>/master_archaea_metrics.tsv`
+  - `<work_dir>/stats_results/opt3_nb_outliers_all_vs_notnp.tsv` (lista de outliers)
+  - `<isra_base>/MMseqs_Analysis/resultados/Tnps/TodoArchaea_vs_Tnps_BestHit.tsv`
+  - `<isra_base>/MMseqs_Analysis/individual/id{40,70,90}/<GCF>_proteins_named_mmid{40,70,90}_cluster.tsv`
+  - `<isra_base>/MMseqs_Analysis/global/Archaea_global_id04_{cluster.tsv,rep_seq.fasta}`
+  - `<isra_base>/Genomas_ref_Archaea/GenomasCompletos/prodigal_results/<GCF>_proteins_named.faa.gz`
+
+Archivos de salida (Outputs en `<work_dir>`):
+  - `hgt_layer2/layer2_compositional_context_by_genome.tsv`: resumen por genoma
+    de `med_host_gc`, `|Delta GC|` y % a `<= 5 ORFs` de transposasa por estrato.
+  - `hgt_layer1/layer1_query_metadata.tsv` + `l1_chunk_01..16.faa`: metadatos y
+    FASTA en 16 partes para DIAMOND Capa 1.
+  - `eggnog_opt3/opt3_global40_cluster_summary.tsv` + `egg_chunk_01..16.faa`:
+    conteos por clúster global al 40% y representantes en 16 partes para eggNOG.
+  - `hgt_layer3_trees/selected_300_families.tsv` + `fam_001..300_*.faa`:
+    manifiesto y secuencias miembro de las 300 familias para IQ-TREE 3.
+
+Uso:
+  python3 scripts/04_prep_eggnog_and_layer2.py <isra_base> <work_dir>
+================================================================================
 """
 
 import csv
@@ -51,7 +102,9 @@ HGT_L3_DIR = os.path.join(WORK_DIR, "hgt_layer3_trees")
 for d in (EGGNOG_DIR, HGT_L1_DIR, HGT_L2_DIR, HGT_L3_DIR):
     os.makedirs(d, exist_ok=True)
 
-# 1. Load 978 Option 3 species
+# ------------------------------------------------------------------------------
+# PASO 1: Cargar las 978 especies principales (Option 3)
+# ------------------------------------------------------------------------------
 opt3_meta = {}
 with open(MASTER_TSV) as f:
     for r in csv.DictReader(f, delimiter="\t"):
@@ -61,7 +114,9 @@ opt3_gcfs = sorted(opt3_meta.keys())
 opt3_set = set(opt3_gcfs)
 print(f"[1] Loaded {len(opt3_gcfs)} Option 3 species")
 
-# 2. Load transposase best-hit proteins
+# ------------------------------------------------------------------------------
+# PASO 2: Cargar las proteínas con mejor hit a transposasas dentro de Option 3
+# ------------------------------------------------------------------------------
 tnp_prots = set()
 with open(TNP_BEST) as f:
     for line in f:
@@ -70,12 +125,15 @@ with open(TNP_BEST) as f:
             tnp_prots.add(pid)
 print(f"[2] Loaded {len(tnp_prots)} transposase proteins in Option 3 species")
 
-# 3. Parse individual self-clustering (id40, id70, id90) for all 978 Option 3 species
-# Record per-protein highest intragenomic duplication tier (0=singleton, 40, 70, 90)
-# and per-protein intragenomic cluster ID at 40%
+# ------------------------------------------------------------------------------
+# PASO 3: Mapear cada proteína de las 978 especies a su nivel máximo de
+# duplicación intragenómica (`0` = copia única, `40`, `70`, `90`).
+# Como recorremos en orden 40 -> 70 -> 90, cualquier proteína que sea multicopia
+# en un umbral superior sobrescribe su etiqueta con el umbral más estricto.
+# ------------------------------------------------------------------------------
 prot_tier = {}       # pid -> 0, 40, 70, 90
-prot_ind40_rep = {}  # pid -> intra-genome 40% rep (only for multicopy)
-prot_ind90_rep = {}  # pid -> intra-genome 90% rep (only for multicopy)
+prot_ind40_rep = {}  # pid -> representante intragenómico al 40% (solo multicopia)
+prot_ind90_rep = {}  # pid -> representante intragenómico al 90% (solo multicopia)
 
 for gcf in opt3_gcfs:
     for th_val, th_str in ((40, "40"), (70, "70"), (90, "90")):
@@ -100,31 +158,33 @@ for gcf in opt3_gcfs:
 tier_counts = Counter(prot_tier.values())
 print(f"[3] Option 3 proteins by highest intragenomic duplication tier: {dict(sorted(tier_counts.items()))}")
 
-# 4. Phase 4 Layer 2: Compositional |Delta GC| + Distance to nearest Transposase + Replicon
+# ------------------------------------------------------------------------------
+# PASO 4: Capa 2 de HGT (|Delta GC| y distancia en ORFs a transposasa) +
+# selección del conjunto balanceado de secuencias para la Capa 1 (DIAMOND).
+# Ojo: en la Capa 2 acumulamos estadísticas solo sobre proteínas NO-transposasa
+# para eliminar cualquier circularidad, y usamos búsqueda binaria (`bisect`)
+# sobre las posiciones de transposasas de cada cóntigo para hacerlo muy rápido.
+# ------------------------------------------------------------------------------
 print("[4] Computing Phase 4 Layer 2 (Delta GC, distance to Tnp, replicon) across 978 species...")
-# Summary accumulators per genome (avoiding huge per-protein memory blowup while saving summary table)
+# Acumuladores por genoma y globales por estrato (evitamos guardar 2.9M filas en RAM)
 l2_genome_rows = []
-# Also collect pooled summary stats per tier (non-Tnp proteins only, to avoid circularity!)
+# Estadísticas globales por estrato (estrictamente proteínas NO-transposasa)
 pooled_dgc = defaultdict(list)
 pooled_dist_orf = defaultdict(list)
-pooled_near_tnp5 = Counter()   # within <=5 ORFs of a transposase
-pooled_near_tnp10 = Counter()  # within <=10 ORFs of a transposase
+pooled_near_tnp5 = Counter()   # a <= 5 ORFs de la transposasa más cercana
+pooled_near_tnp10 = Counter()  # a <= 10 ORFs de la transposasa más cercana
 pooled_total_nontnp = Counter()
 
-# Also select a clean set of proteins for Phase 4 Layer 1 (DIAMOND clade-exclusion):
-# ALL intra-genomic duplicated proteins at 40% (and 70/90) for a balanced sample OR ALL?
-# Count how many multicopy40 proteins exist across 978 species:
+# Conteo total de proteínas multicopia al 40% en las 978 especies
 n_mc40_total = sum(v for k, v in tier_counts.items() if k >= 40)
 print(f"    Total multicopy40 proteins in 978 species: {n_mc40_total}")
 
-# We will extract ALL non-Tnp multicopy40 proteins? Wait: let's check size (~450k).
-# To keep DIAMOND vs 21.8M eggNOG fast (<15 min on 16 SGE jobs), we can sample up to 120,000 proteins:
-# Specifically: ALL multicopy90 proteins (~30k) + ALL multicopy40 proteins in the 10 NB-FDR outliers +
-# stratified sample of 60k multicopy40/70 pairs (ALWAYS keeping COMPLETE intragenomic pairs together!)
-# + 25k single-copy control proteins!
-# Even better: store protein sequences for selected Layer 1 & Layer 3 proteins in a single pass!
+# Diseño del muestreo para la Capa 1 (DIAMOND vs. eggNOG v5 de 21.8M proteínas):
+# incluimos TODAS las proteínas multicopia de los outliers NB-GLMM + todas las
+# multicopia de hasta 15 especies por cada una de las 23 clases GTDB + 50
+# controles de copia única al azar por especie (así mantenemos pares completos).
 
-# First load NB-GLMM FDR outliers so we include ALL their multicopy proteins in Layer 1
+# Cargamos los outliers NB-GLMM (BH-FDR < 0.05) para cubrirlos al 100% en Capa 1
 outlier_gcfs = set()
 nb_out_file = os.path.join(WORK_DIR, "stats_results/opt3_nb_outliers_all_vs_notnp.tsv")
 if os.path.exists(nb_out_file):
@@ -134,13 +194,13 @@ if os.path.exists(nb_out_file):
                 outlier_gcfs.add(r["GCF_ID"])
 print(f"    Loaded {len(outlier_gcfs)} NB-GLMM FDR outlier species for exhaustive Layer 1 coverage")
 
-# Pick ~200 stratified species (including all outliers + balanced across all 23 classes) for full Layer 1
+# Seleccionamos ~200 especies taxonómicamente balanceadas (23 clases + todos los outliers)
 by_class = defaultdict(list)
 for g in opt3_gcfs:
     by_class[opt3_meta[g]["class"]].append(g)
 l1_species = set(outlier_gcfs)
 for cls, glist in sorted(by_class.items()):
-    # take up to 15 per class (all closed first) so Halobacteria doesn't swamp the sample
+    # Hasta 15 especies por clase (priorizando genomas cerrados) para no sobrerrepresentar Halobacteria
     glist_sorted = sorted(glist, key=lambda x: (opt3_meta[x]["in_closed_only"] != "TRUE", x))
     for g in glist_sorted[:15]:
         l1_species.add(g)
@@ -152,7 +212,7 @@ for p, t in prot_tier.items():
     if g in l1_species:
         if t >= 40:
             l1_selected_prots.add(p)
-# Also add 50 random single-copy control proteins per Layer 1 species
+# Agregamos 50 proteínas de copia única al azar por cada especie de Capa 1 como control negativo
 sc_by_sp = defaultdict(list)
 for p, t in prot_tier.items():
     if t == 0:
@@ -164,13 +224,13 @@ for g, plist in sc_by_sp.items():
         l1_selected_prots.add(p)
 print(f"    Total proteins for Layer 1 DIAMOND clade-exclusion (multicopy + single-copy controls): {len(l1_selected_prots)}")
 
-# Write Layer 1 protein metadata + FASTA while scanning Prodigal files for Layer 2
+# Escribimos metadatos y 16 bloques FASTA de Capa 1 mientras escaneamos Prodigal para Capa 2
 l1_meta_out = open(os.path.join(HGT_L1_DIR, "layer1_query_metadata.tsv"), "w", newline="")
 l1_meta_w = csv.writer(l1_meta_out, delimiter="\t")
 l1_meta_w.writerow(["protein_id", "GCF_ID", "phylum", "class", "order", "family", "genus", "species",
                     "dup_tier", "ind40_rep", "ind90_rep", "is_tnp", "gc_cont", "delta_gc", "min_orf_dist_to_tnp"])
 
-# Split Layer 1 queries into 16 FAA chunks
+# Dividimos los queries de Capa 1 en 16 bloques round-robin para balancear carga en SGE
 N_L1_CHUNKS = 16
 l1_chunk_files = [open(os.path.join(HGT_L1_DIR, f"l1_chunk_{i+1:02d}.faa"), "w") for i in range(N_L1_CHUNKS)]
 l1_written = 0
@@ -314,9 +374,17 @@ for t_lbl, t_keys in [("Single-copy", [0]), ("Dup 40-only", [40]), ("Dup 70-only
     n10 = sum(pooled_near_tnp10[k] for k in t_keys)
     print(f"  {t_lbl:14s}: n={n_tot:7d} | med |dGC|={statistics.median(dgcs):.4f} (mean {statistics.mean(dgcs):.4f}) | <=5 ORFs of Tnp: {100*n5/n_tot:.2f}% | <=10 ORFs of Tnp: {100*n10/n_tot:.2f}%")
 
-# 5. Map Option 3 proteins onto Global 40% clusters for Phase 5A (eggNOG background) & Phase 4 Layer 3 (300 trees)
+# ------------------------------------------------------------------------------
+# PASO 5: Mapear todas las proteínas de Option 3 sobre los clústeres globales al
+# 40% para preparar la anotación funcional con eggNOG-mapper (16 bloques SGE).
+# ¿Por qué anotamos representantes de clústeres globales y no 2.9 millones de
+# proteínas una por una? Porque dentro de un clúster al 40% (70% cov) comparten
+# arquitectura de dominios/COG; así cubrimos 94.2% del proteoma anotando solo
+# ~120 mil representantes (+ 20 mil huérfanos muestreados para el fondo).
+# ------------------------------------------------------------------------------
 print("\n[5] Mapping 978 Option 3 species onto Global 40% clusters...")
-# Track for each global rep: total opt3 proteins, unique opt3 genomes, single-copy count, dup40/70/90 counts, outlier dup count
+# Por cada representante global registramos: total de proteínas Option 3, número
+# de especies, copia única, dup40/70/90, duplicados en outliers y hits a Tnp.
 g_total = Counter()
 g_genomes = defaultdict(set)
 g_sc = Counter()
@@ -325,7 +393,7 @@ g_dup70 = Counter()
 g_dup90 = Counter()
 g_out_dup = Counter()
 g_tnp = Counter()
-g_members_sample = defaultdict(list)  # track members for candidate Layer 3 families
+g_members_sample = defaultdict(list)  # reserva auxiliar para familias de Capa 3
 
 with open(GLOBAL_TSV) as f:
     for line in f:
@@ -350,14 +418,13 @@ with open(GLOBAL_TSV) as f:
             g_tnp[rep] += 1
 
 print(f"    Unique global 40% clusters present in 978 Option 3 species: {len(g_total)}")
-# Filter clusters present in >=2 genomes OR duplicated in >=1 genome (removes pure 1-protein species-specific orphans?
-# Wait: for unbiased Fisher's exact test, let's check how many clusters have total==1 vs >=2!)
+# Distinguimos clústeres multi-proteína (>=2 proteínas) vs. huérfanos de 1 sola proteína
 n_single_prot_clusters = sum(1 for v in g_total.values() if v == 1)
 n_multi_prot_clusters = sum(1 for v in g_total.values() if v >= 2)
 print(f"    Global 40% clusters with >=2 Option 3 proteins (shared or duplicated): {n_multi_prot_clusters}")
 print(f"    Global 40% clusters with exactly 1 Option 3 protein (orphan singletons): {n_single_prot_clusters}")
 
-# Save cluster summary table for all Option 3 global 40% clusters
+# Guardamos la tabla resumen de todos los clústeres globales al 40% en Option 3
 g_summary_path = os.path.join(EGGNOG_DIR, "opt3_global40_cluster_summary.tsv")
 with open(g_summary_path, "w", newline="") as f:
     w = csv.writer(f, delimiter="\t")
@@ -368,15 +435,12 @@ with open(g_summary_path, "w", newline="") as f:
         w.writerow([rep, tot, len(g_genomes[rep]), g_sc[rep], g_dup40[rep], g_dup70[rep], g_dup90[rep], g_out_dup[rep], g_tnp[rep]])
 print(f"    Saved global cluster summary -> {g_summary_path}")
 
-# Extract FASTA of ALL global 40% clusters with >=2 Option 3 proteins (covers ALL duplicated families AND ALL conserved single-copy background!)
-# Wait: what fraction of ALL Option 3 proteins is covered by clusters with >=2 Option 3 proteins?
+# Seleccionamos TODOS los clústeres con >=2 proteínas + 20,000 huérfanos al azar
 cov_prots = sum(v for v in g_total.values() if v >= 2)
 all_prots = sum(g_total.values())
 print(f"    Clusters with >=2 Option 3 proteins cover {cov_prots}/{all_prots} ({100*cov_prots/all_prots:.1f}%) of all Option 3 proteins!")
-# Also sample 20,000 orphan singletons (or annotate ALL if total is manageable!)
-# Let's check: n_multi_prot_clusters will likely be ~150k-200k -> super fast on 16 SGE jobs!
 target_reps = {rep for rep, tot in g_total.items() if tot >= 2}
-# Also add 20,000 random orphan singleton clusters so even species-specific orphans are sampled in background
+# Muestra aleatoria de 20,000 huérfanos para incluir singletons específicos de especie en el fondo
 orphans = [rep for rep, tot in g_total.items() if tot == 1]
 orphan_sample = set(random.sample(orphans, min(20000, len(orphans))))
 annotate_reps = target_reps | orphan_sample
@@ -410,9 +474,12 @@ for cf in egg_chunks:
     cf.close()
 print(f"    Wrote {written_egg} representatives across {N_EGG_CHUNKS} chunks in {EGGNOG_DIR}")
 
-# 6. Select 300 stratified non-Tnp multicopy families for Phase 4 Layer 3 (IQ-TREE phylogenetic paralog vs. xenolog validation)
-# Criteria: 10 <= opt3_n_species <= 120, 12 <= opt3_total_prots <= 180 (manageable for fast IQ-TREE + informative phylogeny),
-# non-Tnp (g_tnp == 0), and has intragenomic duplicates in >=2 species!
+# ------------------------------------------------------------------------------
+# PASO 6: Selección estratificada de 300 familias no-transposasa para la Capa 3
+# (árboles ML en IQ-TREE 3: prueba filogenética de parálogos vs. xenólogos).
+# Criterios: sin transposasas (`g_tnp == 0`), 10-120 especies, 12-180 proteínas
+# y duplicados intragenómicos reales: 100 de 40%-only, 100 de 70% y 100 de 90%.
+# ------------------------------------------------------------------------------
 cand_40only, cand_70, cand_90 = [], [], []
 for rep, tot in g_total.items():
     nsp = len(g_genomes[rep])

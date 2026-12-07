@@ -1,23 +1,61 @@
 #!/usr/bin/env python3
 """
-12_analyze_tnp_crossdomain.py
-Analyzes the uncapped (--max-target-seqs 0, --id 40, --query-cover 70,
---subject-cover 70) DIAMOND search of the 2,086 Tnp family representatives
-against eggNOG v5 species-representative proteomes (~4,445 Bacteria species)
-compared against our 978 Option 3 dereplicated Archaeal species.
+================================================================================
+12_analyze_tnp_crossdomain.py — Prevalencia normalizada de transposasas (Arc vs. Bac)
+================================================================================
+Clase / Ruta C (Comparación inter-dominio de transposasas sin sesgo de muestreo):
+  Si buscamos nuestras 2,086 familias de referencia de transposasas contra
+  RefSeq completo dejando el tope por defecto de DIAMOND (`--max-target-seqs 25`
+  o `500`), pasan dos problemas graves: (1) las bacterias sobremuestreadas como
+  *E. coli* saturan el límite de hits y ocultan la verdadera prevalencia
+  taxonómica, y (2) los accesos `WP_` no redundantes colapsan cientos de
+  genomas en un solo hit.
 
-Produces:
-  1) Clean domain classification of the 2,086 Tnp families (Archaea-only,
-     Shared, Bacteria-only, Unmapped) without the 25-hit RefSeq truncation.
-  2) Normalized Table 4: % of 978 Archaeal species vs % of Bacterial species,
-     normalized prevalence ratio, log2(OR), Fisher's exact test + BH-FDR, AND
-     maximum cross-domain sequence identity (Archaea vs Bacteria) per shared
-     family (& ).
-  3) Relative abundance matrix (Option 3 Archaea + Bacterial species with >=1 Tnp)
-     for Bray-Curtis PCoA + PERMANOVA + betadisper (PERMDISP) in R.
+  Aquí resolvemos ambos problemas usando la búsqueda **sin tope**
+  (`--max-target-seqs 0`, generada por `sge_11_tnp_bacteria_uncapped.sh`) contra
+  los proteomas dereplicados por especie de eggNOG v5 (`4,445` especies de
+  Bacteria), en igualdad de condiciones frente a nuestras `978` especies
+  dereplicadas de Archaea (Option 3).
 
-Usage:
-  python3 12_analyze_tnp_crossdomain.py <isra_base> <work_dir> <eggnog_taxa_db>
+Criterios de selección y decisiones metodológicas:
+  1. Filtros estrictos de homología aplicados previamente en `sge_11`:
+     `--id 40 --evalue 1e-10 --query-cover 70 --subject-cover 70 --max-target-seqs 0`
+     (cobertura bidireccional >= 70% para evitar coincidencias solo por un
+     dominio HTH corto).
+  2. Asignación única 1-a-1 (`best_per_bac_prot`):
+     Igual que en Archaea (`BestHit`), cada proteína bacteriana se asigna a una
+     sola familia de transposasa (mayor `bitscore`, desempate por `pident`),
+     evitando conteos inflados cuando dos familias cercanas alinean al mismo gen.
+  3. Denominadores normalizados por dominio:
+     - Archaea: `n_arc_total = 978` especies Option 3.
+     - Bacteria: `N_BAC_EGGNOG5 = 4,445` especies representativas en eggNOG v5.0
+       (Huerta-Cepas et al. 2019).
+     Así comparamos `% de especies` y razón de prevalencia normalizada
+     (`prev_A / prev_B`), junto con `log2(OR)` (corrección Haldane-Anscombe +0.5)
+     y prueba exacta de Fisher de dos colas con BH-FDR.
+  4. Clasificación exhaustiva de las 2,086 familias semilla:
+     `Shared_Arc_Bac` (presente en ambos dominios), `Archaea_only`,
+     `Bacteria_only` o `No_Hit_in_Set` (no supera el corte estricto bidireccional).
+
+Archivos de entrada (Inputs):
+  - `<work_dir>/master_archaea_metrics.tsv` (las 978 especies Option 3).
+  - `<isra_base>/MMseqs_Analysis/resultados/Tnps/base_datos_tnp.faa` (2,086 semillas).
+  - `<isra_base>/MMseqs_Analysis/resultados/Tnps/TodoArchaea_vs_Tnps_BestHit.tsv`
+  - `<work_dir>/tnp_crossdomain/tnp2086_vs_eggnog5090_uncapped.tsv` (de `sge_11`).
+  - `<eggnog_taxa_db>`: base SQLite `eggnog.taxa.db` (filtra `superkingdom == Bacteria`).
+
+Archivos de salida (Outputs en `<work_dir>/tnp_crossdomain/`):
+  - `tnp2086_crossdomain_normalized_summary.tsv`: tabla normalizada de las 2,086
+    familias con conteos y porcentajes en Archaea/Bacteria, razón normalizada,
+    `log2_or_A_vs_B`, `fisher_p`, `fisher_fdr` e identidades máximas a semilla.
+  - `domain_tnp_counts_opt3Arc_vs_eggnog5Bac.tsv`: matriz compacta de conteos
+    (genomas con >= 1 transposasa x familias activas) con columnas `Genome_ID`,
+    `Domain` y `Phylum`, lista para entrar directo a PCoA/PERMANOVA/betadisper
+    en R (`13_permanova_betadisper.R`).
+
+Uso:
+  python3 scripts/12_analyze_tnp_crossdomain.py <isra_base> <work_dir> <eggnog_taxa_db>
+================================================================================
 """
 
 import csv
@@ -41,7 +79,9 @@ ARC_TNP    = os.path.join(ISRA_BASE, "MMseqs_Analysis/resultados/Tnps/TodoArchae
 BAC_UNCAP  = os.path.join(OUT_DIR, "tnp2086_vs_eggnog5090_uncapped.tsv")
 TNP_FAA    = os.path.join(ISRA_BASE, "MMseqs_Analysis/resultados/Tnps/base_datos_tnp.faa")
 
-# 1. Load 2,086 Tnp family IDs
+# ------------------------------------------------------------------------------
+# PASO 1: Cargar los 2,086 identificadores de familias semilla de transposasas
+# ------------------------------------------------------------------------------
 all_tnps = []
 with open(TNP_FAA) as f:
     for line in f:
@@ -49,7 +89,10 @@ with open(TNP_FAA) as f:
             all_tnps.append(line[1:].strip().split()[0])
 print(f"[1] Total Tnp seed families: {len(all_tnps)}")
 
-# 2. Load 978 Option 3 Archaeal species
+# ------------------------------------------------------------------------------
+# PASO 2: Cargar las 978 especies Option 3 de Archaea y contabilizar sus
+# familias de transposasas a partir de `TodoArchaea_vs_Tnps_BestHit.tsv`
+# ------------------------------------------------------------------------------
 opt3_meta = {}
 with open(MASTER_TSV) as f:
     for r in csv.DictReader(f, delimiter="\t"):
@@ -58,7 +101,7 @@ with open(MASTER_TSV) as f:
 opt3_set = set(opt3_meta.keys())
 n_arc_total = len(opt3_set)
 
-# Parse Archaea BestHit per protein for Option 3 species
+# Conteo único por proteína arqueal dentro de las 978 especies Option 3
 arc_fam_genomes = defaultdict(set)
 arc_genome_fam_counts = defaultdict(Counter)
 arc_fam_max_pident = defaultdict(float)
@@ -75,7 +118,9 @@ with open(ARC_TNP) as f:
 
 print(f"[2] Option 3 Archaea ({n_arc_total} species): {len(arc_fam_genomes)} Tnp families detected across {len(arc_genome_fam_counts)} genomes")
 
-# 3. Load NCBI domain/phylum from eggnog.taxa.db
+# ------------------------------------------------------------------------------
+# PASO 3: Cargar dominio y filo NCBI desde `eggnog.taxa.db` (resolviendo `merged`)
+# ------------------------------------------------------------------------------
 conn = sqlite3.connect(TAXA_DB)
 cur = conn.cursor()
 tax_info = {}
@@ -102,11 +147,13 @@ def get_dom_phy(tid):
     rank_cache[tid] = (dom, phy)
     return (dom, phy)
 
-# Count total distinct bacterial species in eggNOG v5 (official eggNOG v5.0 has 4,445 Bacteria species;
-# we also verify exact bacterial taxids hitting Tnp and report 4,445 from eggNOG v5.0 Huerta-Cepas et al. 2019!)
+# Total oficial de especies representativas de Bacteria en eggNOG v5.0 (Huerta-Cepas et al. 2019)
 N_BAC_EGGNOG5 = 4445
 
-# 4. Parse uncapped DIAMOND hits against eggNOG v5, keeping BEST Tnp family per bacterial protein (sseqid)
+# ------------------------------------------------------------------------------
+# PASO 4: Parsear la búsqueda DIAMOND sin tope (`sge_11`) reteniendo estrictamente
+# 1 mejor familia de transposasa por proteína bacteriana (`sseqid`)
+# ------------------------------------------------------------------------------
 best_per_bac_prot = {}  # sseqid -> (fam, bitscore, pident, taxid)
 with open(BAC_UNCAP) as f:
     for line in f:
@@ -133,7 +180,10 @@ for sseqid, (fam, bits, pident, tid) in best_per_bac_prot.items():
 
 print(f"[3] eggNOG v5 Bacteria ({N_BAC_EGGNOG5} species reps): {len(best_per_bac_prot)} unique Tnp proteins across {len(bac_genome_fam_counts)} genomes and {len(bac_fam_genomes)} Tnp families")
 
-# 5. Classify all 2,086 Tnp families & compute normalized Table 4 with Fisher + BH-FDR
+# ------------------------------------------------------------------------------
+# PASO 5: Clasificar las 2,086 familias, calcular prevalencias normalizadas y
+# correr Fisher exacto de dos colas + BH-FDR (Archaea vs. Bacteria)
+# ------------------------------------------------------------------------------
 cls_counts = Counter()
 rows = []
 for fam in all_tnps:
@@ -189,7 +239,10 @@ print("\n=== REVISED NORMALIZED TABLE 4: TOP 20 SHARED TNP FAMILIES ===")
 for r in shared_top:
     print(f"  {r['tnp_id']:10s} | Arc={r['archaea_n']:3d} ({r['archaea_pct']:5.2f}%) | Bac={r['bacteria_n']:4d} ({r['bacteria_pct']:5.2f}%) | NormRatio={str(r['normalized_ratio_A_over_B']):>6s} | log2OR={r['log2_or_A_vs_B']:+6.2f} | FDR={r['fisher_fdr']:.2e}")
 
-# 6. Export compact count matrix (genomes with >=1 Tnp x active Tnp families) for PCoA + PERMANOVA + betadisper in R
+# ------------------------------------------------------------------------------
+# PASO 6: Exportar la matriz de conteos (solo genomas con >= 1 transposasa y
+# familias activas) para la ordenación PCoA + PERMANOVA + betadisper en R
+# ------------------------------------------------------------------------------
 active_fams = sorted(f for f in all_tnps if len(arc_fam_genomes.get(f, ())) + len(bac_fam_genomes.get(f, ())) > 0)
 mat_path = os.path.join(OUT_DIR, "domain_tnp_counts_opt3Arc_vs_eggnog5Bac.tsv")
 with open(mat_path, "w", newline="") as f:

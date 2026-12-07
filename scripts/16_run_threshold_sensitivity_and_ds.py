@@ -1,18 +1,71 @@
 #!/usr/bin/env python3
 """
-16_run_threshold_sensitivity_and_ds.py
-Point 3A (& R2-1):
-  Part 1: Runs MMseqs2 intragenomic self-clustering across 8 sequence-identity
-          thresholds (30%, 40%, 50%, 60%, 70%, 80%, 90%, 95%) on a
-          taxonomically balanced 200-species subset of Option 3 (all 23 GTDB
-          classes) to test sensitivity of duplication metrics and scaling.
-  Part 2: Computes Nei-Gojobori (1986) synonymous (dS) and nonsynonymous (dN)
-          divergence with Jukes-Cantor correction on codon-aligned intragenomic
-          paralog pairs at 90%-100% aa identity vs 70%-89% aa identity across
-          60 closed representative species (using Prodigal nucleotide CDS).
+================================================================================
+16_run_threshold_sensitivity_and_ds.py — Barrido de umbrales (30%-95%) y dS/dN
+================================================================================
+Clase / Ruta A (Validación de umbrales de identidad y divergencia de codones):
+  Una duda legítima en cualquier análisis de duplicación por identidad de
+  aminoácidos es: ¿por qué usar 40%, 70% y 90%? ¿Cambia nuestra ley de escala
+  si movemos los cortes a 30%, 50%, 60%, 80% o 95%? Y todavía más importante:
+  ¿los duplicados al >=90% de identidad de aminoácidos realmente son recientes
+  en términos de divergencia sinónima (dS), o están saturados y solo se parecen
+  por selección purificadora fuerte?
 
-Can run as an SGE task array (--mode sensitivity --task-id K --n-tasks 16)
-or (--mode ds) or (--mode summarize).
+  Este script ataca ambas preguntas en dos modos de ejecución (`--mode`):
+    - `--mode sensitivity`: corre MMseqs2 intragenómico sobre 8 umbrales
+      continuos (30%, 40%, 50%, 60%, 70%, 80%, 90%, 95%) en un panel
+      taxonómicamente balanceado de especies de Option 3 (cubriendo las 23
+      clases GTDB) y puede dividirse en 16 tareas paralelas SGE.
+    - `--mode ds`: alinea por codones pares de parálogos intragenómicos (90%
+      vs. 70-89% de identidad) en 60 genomas cerrados y estima dS, dN y
+      omega = dN/dS con el método de Nei-Gojobori (1986) + corrección de
+      Jukes-Cantor bajo el código genético bacteriano/arqueal (Tabla 11).
+
+Criterios de selección y decisiones metodológicas:
+  1. Panel taxonómicamente balanceado (`select_200_balanced`):
+     De las 978 especies Option 3 se seleccionan hasta 18 especies por clase
+     GTDB (priorizando genomas cerrados) y se topa Halobacteria a 40 especies
+     para que no domine la muestra (resultado: 241 especies cubriendo las 23
+     clases GTDB).
+  2. Parámetros de MMseqs2 en modo `sensitivity`:
+     `mmseqs easy-cluster --min-seq-id {0.30..0.95} -c 0.7 --cov-mode 0`
+     (70% de cobertura bidireccional para evitar agrupar proteínas que solo
+     comparten un dominio corto).
+  3. Selección de pares y filtros de calidad en modo `ds`:
+     - Se eligen 60 especies cerradas repartidas entre las clases (hasta 6 por
+       clase) que tengan tanto proteínas (`.faa.gz`) como CDS nucleotídicos
+       (`*_genes.fna` de Prodigal).
+     - Por genoma se toman hasta 30 pares del estrato `90_pct` (mismo clúster
+       id90) y hasta 30 pares del estrato `70_89_pct` (mismo clúster id70 pero
+       DISTINTO clúster id90, garantizando contraste limpio sin traslape).
+     - Alineamiento pareado global de proteínas con BLOSUM62 (gap open -10,
+       gap extend -0.5) proyectado de vuelta a codones nucleotídicos.
+     - Filtros de confiabilidad: mínimo 50 codones alineados sin gaps, >= 10
+       sitios sinónimos (S) y >= 20 sitios no sinónimos (N).
+     - Saturación: si pS >= 0.74 (donde el logaritmo de Jukes-Cantor diverge),
+       dS se reporta como `SATURATED`. La razón `dN_dS` (omega) solo se calcula
+       cuando dS y dN son finitos y `dS > 0.005` para evitar cocientes inestables.
+
+Archivos de entrada (Inputs):
+  - `<work_dir>/master_archaea_metrics.tsv` (tabla maestra del script 01).
+  - `<isra_base>/Genomas_ref_Archaea/GenomasCompletos/prodigal_results/<GCF>_proteins_named.faa.gz`
+  - `<isra_base>/Genomas_ref_Archaea/GenomasCompletos/prodigal_results/<GCF>*_genes.fna` (solo modo `ds`).
+  - `<isra_base>/MMseqs_Analysis/individual/id{70,90}/<GCF>_proteins_named_mmid{70,90}_cluster.tsv` (solo modo `ds`).
+  - `<isra_base>/MMseqs_Analysis/resultados/Tnps/TodoArchaea_vs_Tnps_BestHit.tsv` (para etiquetar `is_tnp`).
+
+Archivos de salida (Outputs en `<work_dir>/threshold_sensitivity/`):
+  - `sens_chunk_<task_id>.tsv` (en modo `sensitivity`): `GCF_ID`, `class`,
+    `threshold`, `total_proteome`, `mc_N`, `ex_Nm1`, `pct_N`, `pct_Nm1`.
+  - `paralog_pairs_dS_dN_60species.tsv` (en modo `ds`): tabla par por par con
+    estrato (`90_pct` / `70_89_pct`), `is_tnp`, `aa_identity`, `n_codons`,
+    `pS`, `pN`, `dS`, `dN` y `dN_dS`.
+
+Uso:
+  # En arreglo SGE (16 tareas) para sensibilidad 30-95%:
+  python3 scripts/16_run_threshold_sensitivity_and_ds.py --mode sensitivity --task-id 1 --n-tasks 16
+  # Para cálculo de dS/dN por codones:
+  python3 scripts/16_run_threshold_sensitivity_and_ds.py --mode ds
+================================================================================
 """
 
 import argparse
@@ -32,12 +85,18 @@ from Bio.Data import CodonTable
 
 random.seed(42)
 
-# Standard bacterial/archaeal genetic code (table 11)
+# Código genético estándar de Bacterias y Arqueas (Tabla 11 de NCBI)
 CODON_TABLE = CodonTable.unambiguous_dna_by_id[11].forward_table
 STOP_CODONS = set(CodonTable.unambiguous_dna_by_id[11].stop_codons)
 BASES = ("A", "C", "G", "T")
 
-# Precompute Nei-Gojobori (1986) synonymous sites & pairwise syn/nonsyn differences
+# ------------------------------------------------------------------------------
+# Implementación exacta de Nei & Gojobori (1986):
+# Precalculamos (1) la fracción de sitios sinónimos de cada codón (evaluando
+# las 9 sustituciones puntuales posibles) y (2) las diferencias sinónimas (sd)
+# y no sinónimas (nd) entre cualquier par de codones promediando todas las
+# rutas mutacionales más cortas que no pasan por codones de paro.
+# ------------------------------------------------------------------------------
 def precompute_ng86():
     syn_sites = {}
     for c, aa in CODON_TABLE.items():
@@ -91,10 +150,15 @@ def precompute_ng86():
 
     return syn_sites, codon_diff
 
+# ------------------------------------------------------------------------------
+# Alineamiento guiado por proteínas -> proyección a codones -> dS, dN y omega
+# Truco clásico en evolución molecular: siempre alineamos primero las proteínas
+# (para no romper el marco de lectura con indels) y luego mapeamos los codones.
+# ------------------------------------------------------------------------------
 def calc_ng86(cds1, cds2, prot1, prot2, aligner, syn_sites, codon_diff):
     aln = aligner.align(prot1, prot2)[0]
     a1, a2 = aln[0], aln[1]
-    # Walk aligned proteins and map to codons
+    # Recorremos el alineamiento de aminoácidos avanzando el índice de codón solo donde no hay gap
     i1 = i2 = 0
     S = N = Sd = Nd = 0.0
     n_codons = 0
@@ -119,11 +183,15 @@ def calc_ng86(cds1, cds2, prot1, prot2, aligner, syn_sites, codon_diff):
     aa_id = 100.0 * n_aa_match / n_codons
     pS = Sd / S
     pN = Nd / N
+    # Corrección de Jukes-Cantor para sustituciones múltiples; pS >= 0.74 indica saturación
     dS = -0.75 * math.log(1.0 - (4.0 / 3.0) * pS) if pS < 0.74 else float("inf")
     dN = -0.75 * math.log(1.0 - (4.0 / 3.0) * pN) if pN < 0.74 else float("inf")
     omega = (dN / dS) if (math.isfinite(dS) and math.isfinite(dN) and dS > 0.005) else None
     return (aa_id, n_codons, pS, pN, dS, dN, omega)
 
+# ------------------------------------------------------------------------------
+# Selección del panel taxonómicamente balanceado (todas las 23 clases GTDB)
+# ------------------------------------------------------------------------------
 def select_200_balanced(master_tsv):
     by_class = defaultdict(list)
     meta = {}
@@ -133,13 +201,18 @@ def select_200_balanced(master_tsv):
                 meta[r["GCF_ID"]] = r
                 by_class[r["class"]].append(r["GCF_ID"])
     sel = []
-    # Up to 16 per class (closed first), capping Halobacteria at 40 -> ~200 balanced species
+    # Hasta 18 especies por clase (cerrados primero) y tope de 40 en Halobacteria
     for cls, glist in sorted(by_class.items()):
         glist.sort(key=lambda g: (meta[g]["in_closed_only"] != "TRUE", g))
         cap = 40 if cls == "c__Halobacteria" else 18
         sel.extend(glist[:cap])
     return sorted(sel), meta
 
+# ------------------------------------------------------------------------------
+# MODO 1 (`--mode sensitivity`): barrido MMseqs2 del 30% al 95% de identidad
+# Cada tarea SGE (`task_id` de `n_tasks`) procesa su fracción de genomas por
+# reparto módulo (`i % n_tasks`) y guarda su propio archivo `sens_chunk_XX.tsv`.
+# ------------------------------------------------------------------------------
 def run_sensitivity_task(args):
     sel, meta = select_200_balanced(os.path.join(args.work_dir, "master_archaea_metrics.tsv"))
     out_dir = os.path.join(args.work_dir, "threshold_sensitivity")
@@ -191,9 +264,14 @@ def run_sensitivity_task(args):
         w.writerows(rows)
     print(f"Task {args.task_id}: finished {len(my_gcfs)} genomes x 8 thresholds -> {out_tsv}")
 
+# ------------------------------------------------------------------------------
+# MODO 2 (`--mode ds`): estimación de dS, dN y omega en 60 especies cerradas
+# Comparamos pares del estrato >=90% contra pares estrictamente en 70-89%
+# (mismo clúster id70 pero distinto clúster id90), distinguiendo Tnp vs. no-Tnp.
+# ------------------------------------------------------------------------------
 def run_ds_analysis(args):
     sel, meta = select_200_balanced(os.path.join(args.work_dir, "master_archaea_metrics.tsv"))
-    # Pick 60 closed species spanning all major classes
+    # Tomamos hasta 6 especies cerradas por clase GTDB (tope global: 60 especies)
     closed_by_cls = defaultdict(list)
     for g in sel:
         if meta[g]["in_closed_only"] == "TRUE":

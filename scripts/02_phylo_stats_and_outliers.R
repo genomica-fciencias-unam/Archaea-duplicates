@@ -1,12 +1,72 @@
 #!/usr/bin/env Rscript
 # ==============================================================================
-# 02_phylo_stats_and_outliers.R
-# Phylogenetically informed scaling models (PGLS, NB-GLMM), BH-FDR outlier
-# detection, TreeCluster sensitivity, multimodality tests, Persistence Index
-# bootstrap CIs, replicon stratification, and transposase ablation test.
+# 02_phylo_stats_and_outliers.R — Modelos filogenéticos, outliers y diagnósticos
+# ==============================================================================
+# Clase / Ruta A (Inferencia filogenética y estadística comparativa):
+#   Una vez construida la tabla maestra (`01_build_master_dataset.py`), toca
+#   responder las preguntas centrales con estadística formal que respete dos
+#   realidades de los genomas: (1) las especies comparten historia evolutiva (no
+#   son muestras independientes), y (2) los conteos de genes duplicados son
+#   enteros altamente sobredispersos (y con muchos ceros al 90% de identidad).
 #
-# Usage:
-#   Rscript 02_phylo_stats_and_outliers.R <work_dir> <treecluster_dir> <out_dir>
+#   En esta clase hacemos siete análisis en secuencia:
+#     1. Tablas resumen por subconjunto (1,829 crudos; 1,048 GTDB; 978 Option 3;
+#        460 cerrados) reportando tanto N (proteoma multicopia) como N-1 (exceso).
+#     2. Pruebas de multimodalidad sobre tamaño de proteoma (test de Hartigans'
+#        dip + mezclas gaussianas Mclust) para evaluar si la aparente bimodalidad
+#        se sostiene tras dereplicar o es efecto del peso de Halobacteria.
+#     3. Escalamiento filogenético PGLS (`phylolm` con Pagel's lambda) en escala
+#        log10-log10, incluyendo sensibilidad sobre 5 niveles de dereplicación
+#        filogenética con TreeCluster (t = 0.05 a 0.30).
+#     4. Modelos binomiales negativos mixtos (NB-GLMM y ZINB-GLMM en `glmmTMB`)
+#        con efecto aleatorio de clase GTDB, validación por 500 simulaciones
+#        bootstrap paramétricas y detección de outliers con BH-FDR < 0.05.
+#     5. Prueba directa de ablación de transposasas: ¿cuántos outliers pierden su
+#        estatus al remover las transposasas anotadas?
+#     6. Índice de Persistencia (PI = 100 * dup90 / dup40) por clase GTDB con
+#        intervalos de confianza al 95% por bootstrap (1,000 réplicas).
+#     7. Comparación pareada cromosoma vs. plásmido (Wilcoxon pareado) en los
+#        genomas cerrados portadores de plásmidos.
+#
+# Criterios de selección y decisiones metodológicas:
+#   - PGLS: `log10(y + 1) ~ log10(proteoma)` bajo modelo de Pagel's lambda (con
+#     respaldo a Brownian Motion si falla la optimización). Longitudes de rama
+#     <= 0 se ajustan a 1e-6 para asegurar matriz VCV invertible. Los residuales
+#     filogenéticos se blanquean por descomposición de Cholesky de V_lambda.
+#   - TreeCluster (`t = 0.05, 0.10, 0.15, 0.20, 0.30`): de cada clúster del árbol
+#     se elige 1 representante siguiendo el mismo criterio de calidad del paso 01
+#     (nivel de ensamblaje > representante GTDB > completeness - 5*contamination).
+#   - NB-GLMM vs. ZINB-GLMM: se ajusta `y ~ log(proteoma) + (1 | class)` con
+#     familia `nbinom2`. Al 90% se compara con inflación de ceros (`ziformula = ~1`)
+#     y solo se adopta ZINB si mejora el AIC en más de 2 puntos (Delta AIC > 2).
+#   - Detección de outliers: se calcula la probabilidad exacta de cola superior
+#     P(Y >= y | mu_hat, theta) y se corrige por pruebas múltiples con
+#     Benjamini-Hochberg (BH-FDR < 0.05). Además, se valida la tasa empírica de
+#     falsos positivos sobre 100 réplicas nulas simuladas bajo el modelo ajustado.
+#   - Confiabilidad de PI por clase: se marca `reliable_n5 = TRUE` solo en
+#     clases con n >= 5 especies (las clases con menos especies son descriptivas).
+#
+# Archivos de entrada (Inputs):
+#   - `<work_dir>/master_archaea_metrics.tsv` (generado por script 01).
+#   - `<work_dir>/ar53_pruned_{opt3,closed,1048}.nwk` (árboles podados de 01).
+#   - `<tc_dir>/treecluster_opt3_max_t{0.05,0.10,0.15,0.20,0.30}.tsv` (opcional,
+#     salida de TreeCluster sobre el árbol `ar53_pruned_opt3.nwk`).
+#
+# Archivos de salida (Outputs en `<out_dir>`):
+#   1. `table1_2_summary_by_dataset.tsv`: estadísticas descriptivas (N y N-1).
+#   2. `multimodality_tests.tsv`: Hartigans' dip y Mclust por subconjunto.
+#   3. `pgls_scaling_summary.tsv`: pendientes, R^2, lambda y p-valores PGLS/OLS.
+#   4. `nb_glmm_summary.tsv`: parámetros NB/ZINB-GLMM y diagnósticos bootstrap.
+#   5. `opt3_nb_outliers_all_vs_notnp.tsv`: tabla especie por especie con mu_hat,
+#      residuales de Pearson, p-valor, BH-FDR y estatus de outlier (con y sin Tnp).
+#   6. `opt3_pgls_residuals_all_vs_notnp.tsv`: residuales PGLS blanqueados.
+#   7. `mge_ablation_outliers_summary.tsv`: efecto de quitar transposasas sobre
+#      los outliers y prueba de Mann-Whitney de fracción de transposasas.
+#   8. `persistence_index_by_gtdb_class.tsv`: medianas de PI e IC 95% bootstrap.
+#   9. `chromosome_vs_plasmid_summary.tsv`: prueba pareada cromosoma vs. plásmido.
+#
+# Uso:
+#   Rscript scripts/02_phylo_stats_and_outliers.R <work_dir> <treecluster_dir> <out_dir>
 # ==============================================================================
 
 suppressPackageStartupMessages({
@@ -29,7 +89,10 @@ dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
 
 set.seed(42)
 
-# 1. Load master metrics table
+# ------------------------------------------------------------------------------
+# PASO 1: Cargar la tabla maestra y calcular los resúmenes descriptivos por
+# subconjunto (1,829 crudos, 1,048 GTDB, 978 Option 3 y 460 cerrados).
+# ------------------------------------------------------------------------------
 master <- read_tsv(file.path(work_dir, "master_archaea_metrics.tsv"), show_col_types = FALSE) %>%
   mutate(
     in_gtdb_1048   = as.logical(in_gtdb_1048),
@@ -40,7 +103,8 @@ master <- read_tsv(file.path(work_dir, "master_archaea_metrics.tsv"), show_col_t
 
 cat("Loaded master table:", nrow(master), "genomes\n")
 
-# Helper: summary table across datasets (Table 1 & 2 equivalent)
+# Función auxiliar: resume medianas, cuartiles, ceros, genomas con <=10 copias
+# y fracción de transposasas para cada umbral (40%, 70%, 90%) en N y en N-1.
 summarize_dataset <- function(df, label) {
   bind_rows(lapply(c("40", "70", "90"), function(th) {
     mc_col  <- paste0("mc", th)
@@ -81,7 +145,13 @@ write_tsv(summary_tables, file.path(out_dir, "table1_2_summary_by_dataset.tsv"))
 cat("\n=== SUMMARY TABLE (N in multicopy clusters & N-1 excess) ===\n")
 print(summary_tables %>% select(dataset, n_genomes, threshold, med_pct_N, max_pct_N, med_pct_Nm1, zeros, pct_le10_N, med_tnp_frac_of_dups), n = 20)
 
-# 2. Multimodality tests on proteome size (Fig. 1a - R2 Minor 4 & )
+# ------------------------------------------------------------------------------
+# PASO 2: Pruebas de multimodalidad en tamaño de proteoma (Fig. 1a)
+# Usamos dos métodos complementarios: el test no paramétrico de Hartigans' dip
+# (hipótesis nula: unimodalidad) y modelos de mezclas gaussianas (Mclust, G=1..5)
+# para comprobar si los "dos picos" crudos desaparecen al dereplicar o al
+# separar Halobacteria del resto de las arqueas.
+# ------------------------------------------------------------------------------
 run_multimodality <- function(vec, label) {
   dip <- dip.test(vec)
   mc  <- Mclust(vec, G = 1:5, verbose = FALSE)
@@ -115,12 +185,18 @@ write_tsv(multimod_res, file.path(out_dir, "multimodality_tests.tsv"))
 cat("\n=== MULTIMODALITY TESTS (Hartigans' dip + Mclust) ===\n")
 print(multimod_res, width = Inf)
 
-# 3. Phylogenetically informed PGLS (phylolm lambda) across datasets & TreeCluster thresholds
+# ------------------------------------------------------------------------------
+# PASO 3: Regresión filogenética PGLS (Pagel's lambda) y sensibilidad TreeCluster
+# ¿Por qué PGLS y no solo OLS? Porque especies hermanas tienden a parecerse por
+# ancestría común. Pagel's lambda estima empíricamente qué tanta señal filogenética
+# hay en los residuales (0 = estrella sin señal; 1 = evolución tipo movimiento
+# browniano). También calculamos OLS en el mismo bloque para comparar directo.
+# ------------------------------------------------------------------------------
 fit_pgls_block <- function(df, tree, dataset_label, y_prefix = "mc", x_col = "total_proteome", model_tag = "all_proteins") {
   common <- intersect(df$GCF_ID, tree$tip.label)
   tr <- keep.tip(tree, common)
   tr$root.edge <- NULL
-  # Ensure non-zero branch lengths if any exact zero terminal branches
+  # Evitamos ramas terminales exactamente iguales a cero (rompen la matriz VCV)
   if (any(tr$edge.length <= 0)) {
     tr$edge.length[tr$edge.length <= 0] <- 1e-6
   }
@@ -134,29 +210,31 @@ fit_pgls_block <- function(df, tree, dataset_label, y_prefix = "mc", x_col = "to
     y_col <- paste0(y_prefix, th)
     d$log_y <- log10(d[[y_col]] + 1)
     d$log_x <- log10(d[[x_col]])
-    # Fit Pagel's lambda PGLS
+    # Ajuste PGLS con Pagel's lambda (respaldo a BM si falla la convergencia)
     fit <- tryCatch(
       phylolm(log_y ~ log_x, data = d, phy = tr, model = "lambda"),
       error = function(e) phylolm(log_y ~ log_x, data = d, phy = tr, model = "BM")
     )
     sm <- summary(fit)
     coef_tbl <- sm$coefficients
-    # Also OLS on same log-log data for direct comparison
+    # Ajuste OLS log-log sobre exactamente los mismos datos para contraste directo
     fit_ols <- lm(log_y ~ log_x, data = d)
     ols_r2 <- summary(fit_ols)$r.squared
     ols_slope <- coef(fit_ols)[2]
 
-    # Phylogenetically whitened standardized residuals via Cholesky of lambda-scaled VCV
+    # Residuales filogenéticamente blanqueados (whitened) vía Cholesky de V_lambda:
+    # al multiplicar por L^-T removemos la covarianza esperada por filogenia antes
+    # de estandarizar y calcular p-valores de cola superior con BH-FDR.
     lam <- if (!is.null(fit$optpar)) fit$optpar else 1.0
     V <- vcv(tr)
-    # Apply Pagel's lambda scaling to off-diagonals
+    # Aplicamos Pagel's lambda solo a los elementos fuera de la diagonal de VCV
     V_lam <- V * lam
     diag(V_lam) <- diag(V)
-    L <- chol(V_lam) # upper triangular: t(L) %*% L = V_lam
+    L <- chol(V_lam) # matriz triangular superior tal que t(L) %*% L = V_lam
     raw_res <- residuals(fit)
-    # Whitened residuals: t(L)^-1 %*% raw_res
+    # Blanqueo filogenético: t(L)^-1 %*% raw_res
     w_res <- as.numeric(backsolve(L, raw_res, transpose = TRUE))
-    # Standardize whitened residuals using robust MAD or SD
+    # Estandarización a puntajes z y corrección BH-FDR de cola superior
     z_phylo <- as.numeric(scale(w_res))
     p_upper <- pnorm(z_phylo, lower.tail = FALSE)
     fdr_upper <- p.adjust(p_upper, method = "BH")
@@ -208,7 +286,9 @@ pgls_closed_ex   <- fit_pgls_block(closed, tree_closed, "closed_only", "ex", "to
 pgls_closed_nt   <- fit_pgls_block(closed, tree_closed, "closed_only", "non_tnp_ex", "non_tnp_proteome", "no_tnp")
 pgls_1048_ex     <- fit_pgls_block(gtdb1048, tree_1048, "gtdb_1048", "ex", "total_proteome", "all_proteins")
 
-# TreeCluster sensitivity on opt3 tree (pick 1 best representative per cluster)
+# Sensibilidad por dereplicación filogenética más profunda (TreeCluster t=0.05..0.30):
+# para cada clúster del árbol elegimos 1 solo representante con el mejor ensamblaje.
+# Así comprobamos si la ley de potencia superlineal se mantiene al colapsar clados densos.
 tc_results <- list()
 level_rank <- c("Complete Genome" = 3, "Chromosome" = 2, "Scaffold" = 1, "Contig" = 0)
 for (t_str in c("0.05", "0.10", "0.15", "0.20", "0.30")) {
@@ -216,7 +296,7 @@ for (t_str in c("0.05", "0.10", "0.15", "0.20", "0.30")) {
   if (file.exists(tc_file)) {
     tc_df <- read_tsv(tc_file, show_col_types = FALSE)
     colnames(tc_df) <- c("GCF_ID", "ClusterNumber")
-    # Singletons have ClusterNumber == -1 -> assign unique cluster IDs
+    # En TreeCluster los singletons tienen ClusterNumber == -1; les damos ID único
     tc_df <- tc_df %>%
       mutate(cl_id = ifelse(ClusterNumber == -1, paste0("S_", row_number()), paste0("C_", ClusterNumber))) %>%
       inner_join(opt3, by = "GCF_ID") %>%
@@ -245,7 +325,16 @@ write_tsv(pgls_all_summary, file.path(out_dir, "pgls_scaling_summary.tsv"))
 cat("\n=== PGLS SCALING SUMMARY (log10(dups+1) ~ log10(proteome)) ===\n")
 print(pgls_all_summary %>% select(dataset, protein_set, metric, threshold, n, pgls_slope, pgls_p, pgls_r2, pagel_lambda, n_pgls_fdr05_outliers), n = 40)
 
-# 4. Negative Binomial GLMM (glmmTMB) with taxonomic random effects + DHARMa diagnostics + BH-FDR outliers
+# ------------------------------------------------------------------------------
+# PASO 4: Modelos Binomial Negativo Mixtos (NB-GLMM / ZINB-GLMM en glmmTMB)
+# Ojo con la intuición estadística aquí: los conteos de genes duplicados tienen
+# varianza mucho mayor que la media (sobredispersión) y heterocedasticidad
+# fuerte con el tamaño del proteoma. Si usáramos z > 2 sobre una regresión
+# lineal ordinaria (OLS), inflaríamos los falsos positivos en genomas grandes.
+# El NB-GLMM modela directamente `y ~ log(proteoma) + (1 | clase)`, estima el
+# parámetro de dispersión `theta`, y nos da p-valores exactos de cola superior
+# corregidos por BH-FDR < 0.05.
+# ------------------------------------------------------------------------------
 fit_nb_block <- function(df, dataset_label, y_prefix = "mc", x_col = "total_proteome", model_tag = "all_proteins") {
   nb_summaries <- list()
   nb_outliers  <- list()
@@ -254,8 +343,8 @@ fit_nb_block <- function(df, dataset_label, y_prefix = "mc", x_col = "total_prot
     d <- df %>%
       mutate(y = .data[[y_col]], x = .data[[x_col]], log_x = log(x), class_f = factor(class))
 
-    # Fit NB-GLMM with log(proteome) covariate (allows superlinear/sublinear scaling) and class random intercept
-    # Also compare with ZINB at 90%
+    # Ajustamos NB-GLMM (`nbinom2`) con intercepto aleatorio por clase GTDB;
+    # al 90% además probamos un modelo inflado en ceros (ZINB-GLMM) vía AIC.
     m_nb <- glmmTMB(y ~ log_x + (1 | class_f), family = nbinom2, data = d)
     m_zi <- tryCatch(
       glmmTMB(y ~ log_x + (1 | class_f), ziformula = ~1, family = nbinom2, data = d),
@@ -266,10 +355,11 @@ fit_nb_block <- function(df, dataset_label, y_prefix = "mc", x_col = "total_prot
     use_zi <- (!is.null(m_zi) && !is.na(aic_zi) && (aic_zi < aic_nb - 2) && th == "90")
     m_best <- if (use_zi) m_zi else m_nb
 
-    # Extract conditional mu & dispersion theta for exact upper-tail NB p-values
+    # Extraemos media condicional esperada (mu_hat) y parámetro de dispersión theta
     mu_hat <- predict(m_best, type = "response")
-    theta  <- sigma(m_best) # for nbinom2 in glmmTMB, sigma() returns the dispersion parameter theta
-    # Parametric bootstrap diagnostics (500 simulations) for dispersion, zero-inflation & FPR validation
+    theta  <- sigma(m_best) # en glmmTMB con nbinom2, sigma() devuelve el parámetro theta
+    # Diagnósticos por bootstrap paramétrico (500 réplicas): verificamos ajuste de
+    # dispersión, proporción de ceros y calibración empírica de falsos positivos.
     n_obs <- nrow(d)
     p_zero_str <- if (use_zi) plogis(fixef(m_best)$zi[1]) else 0
     mu_cond <- if (use_zi) mu_hat / (1 - p_zero_str) else mu_hat
@@ -285,7 +375,7 @@ fit_nb_block <- function(df, dataset_label, y_prefix = "mc", x_col = "total_prot
     sim_disp <- apply(sim_mat, 2, function(ys) sum((ys - mu_hat)^2 / pmax(mu_hat + mu_hat^2 / theta, 1e-6)) / n_obs)
     disp_p <- mean(abs(sim_disp - mean(sim_disp)) >= abs(obs_disp - mean(sim_disp)))
 
-    # Upper-tail probability P(Y >= y | mu, theta)
+    # Probabilidad exacta de cola superior P(Y >= y | mu, theta) y corrección BH-FDR
     if (use_zi) {
       p_upper <- ifelse(d$y == 0, 1.0, (1 - p_zero_str) * pnbinom(d$y - 1, mu = mu_cond, size = theta, lower.tail = FALSE))
     } else {
@@ -294,7 +384,8 @@ fit_nb_block <- function(df, dataset_label, y_prefix = "mc", x_col = "total_prot
     fdr_upper <- p.adjust(p_upper, method = "BH")
     pearson_res <- residuals(m_best, type = "pearson")
 
-    # Validate empirical false-positive outlier rate under null simulation (BH-FDR < 0.05)
+    # Control de falsos positivos: sobre 100 simulaciones nulas del modelo,
+    # contamos cuántos "outliers" espurios pasarían BH-FDR < 0.05 (esperado ~0).
     sim_fpr_counts <- apply(sim_mat[, 1:100], 2, function(ys) {
       ps <- if (use_zi) {
         ifelse(ys == 0, 1.0, (1 - p_zero_str) * pnbinom(ys - 1, mu = mu_cond, size = theta, lower.tail = FALSE))
@@ -304,7 +395,7 @@ fit_nb_block <- function(df, dataset_label, y_prefix = "mc", x_col = "total_prot
       sum(p.adjust(ps, method = "BH") < 0.05)
     })
 
-    # Also compare to naive OLS rstandard() > 2 on raw counts for audit
+    # Referencia didáctica: comparamos contra el criterio ingenuo OLS rstandard() > 2
     m_ols <- lm(y ~ x, data = d)
     z_ols <- rstandard(m_ols)
 
@@ -354,7 +445,8 @@ fit_nb_block <- function(df, dataset_label, y_prefix = "mc", x_col = "total_prot
   list(summary = bind_rows(nb_summaries), details = bind_rows(nb_outliers))
 }
 
-# Run NB-GLMM on BOTH excess copies (N-1, matching original Table 1/2) AND total multicopy proteins (N)
+# Corremos NB-GLMM tanto sobre copias en exceso (N-1) como sobre proteoma
+# multicopia total (N), con y sin transposasas, en Option 3 y en genomas cerrados.
 nb_opt3_all   <- fit_nb_block(opt3, "opt3_main", "ex", "total_proteome", "all_proteins_Nm1")
 nb_opt3_notnp <- fit_nb_block(opt3, "opt3_main", "non_tnp_ex", "non_tnp_proteome", "no_tnp_Nm1")
 nb_opt3_mc    <- fit_nb_block(opt3, "opt3_main", "mc", "total_proteome", "all_proteins_N")
@@ -369,7 +461,11 @@ write_tsv(bind_rows(pgls_opt3_mc$residuals, pgls_opt3_nontnp$residuals), file.pa
 cat("\n=== NB-GLMM SUMMARY & DHARMa DIAGNOSTICS ===\n")
 print(nb_summary_all, width = Inf)
 
-# 5. Direct Test of MGE/Transposase Contribution to Outlier Status
+# ------------------------------------------------------------------------------
+# PASO 5: Prueba directa de ablación de transposasas sobre los outliers NB-GLMM
+# Comparamos la fracción de transposasas entre outliers vs. fondo (Wilcoxon /
+# Mann-Whitney) y cuantificamos cuántos outliers dejan de serlo tras remover Tnp.
+# ------------------------------------------------------------------------------
 cat("\n=== TRANSPOSASE CONTRIBUTION TO OUTLIER STATUS (opt3_main) ===\n")
 ablation_summary <- bind_rows(lapply(c("40%", "70%", "90%"), function(th_lbl) {
   d_all <- nb_opt3_all$details %>% filter(threshold == th_lbl)
@@ -398,7 +494,12 @@ ablation_summary <- bind_rows(lapply(c("40%", "70%", "90%"), function(th_lbl) {
 write_tsv(ablation_summary, file.path(out_dir, "mge_ablation_outliers_summary.tsv"))
 print(ablation_summary, width = Inf)
 
-# 6. Persistence Index (PI) per GTDB class with 1,000-bootstrap 95% CIs
+# ------------------------------------------------------------------------------
+# PASO 6: Índice de Persistencia (PI = 100 * N_90% / N_40%) por clase GTDB
+# Usamos bootstrap no paramétrico (1,000 remuestreos con reemplazo de las
+# especies de cada clase) para obtener intervalos de confianza al 95% de la
+# mediana. Clases con n < 5 se etiquetan como descriptivas (`reliable_n5=FALSE`).
+# ------------------------------------------------------------------------------
 boot_median_ci <- function(x, B = 1000) {
   x <- x[!is.na(x)]
   if (length(x) < 2) return(c(med = ifelse(length(x) == 1, x, NA), lo = NA, hi = NA))
@@ -431,7 +532,12 @@ write_tsv(pi_by_class, file.path(out_dir, "persistence_index_by_gtdb_class.tsv")
 cat("\n=== PERSISTENCE INDEX BY GTDB CLASS (top 15 by n_species) ===\n")
 print(head(pi_by_class, 15), width = Inf)
 
-# 7. Chromosome vs. Plasmid stratification (R1 Minor) on closed genomes with plasmids
+# ------------------------------------------------------------------------------
+# PASO 7: Compartimentalización cromosoma vs. plásmido en genomas cerrados
+# Como cromosoma y plásmidos coexisten dentro del mismo genoma, aplicamos una
+# prueba de Wilcoxon pareada (`paired = TRUE`) sobre el porcentaje de proteínas
+# multicopia (40% y 90%) y transposasas de cada replicón.
+# ------------------------------------------------------------------------------
 pls_df <- closed %>%
   filter(has_plasmid == TRUE, chr_proteome > 0, pls_proteome > 0) %>%
   mutate(

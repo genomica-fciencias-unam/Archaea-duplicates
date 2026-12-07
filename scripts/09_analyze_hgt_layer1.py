@@ -1,24 +1,64 @@
 #!/usr/bin/env python3
 """
-09_analyze_hgt_layer1.py
-Phase 4 Layer 1: Clade-exclusion Alien Index (AI) and HGT index (h_U)
-using DIAMOND blastp hits against eggNOG v5 (21.8M proteins across 5,090
-species-representative genomes) + eggnog.taxa.db taxonomy.
+================================================================================
+09_analyze_hgt_layer1.py — Capa 1 de HGT: Alien Index y h_U con exclusión de clado
+================================================================================
+Clase / Ruta B (¿Qué fracción de los duplicados arqueales tiene firma de HGT?):
+  En la Capa 1 usamos similitud de secuencia contra el universo taxonómico
+  completo de eggNOG v5 (21.8 millones de proteínas en 5,090 genomas
+  representativos de Archaea, Bacteria y Eukaryota).
+  Pero ojo con el error clásico de mirar solo el "mejor hit": el mejor hit de
+  una proteína de *Haloferax* casi siempre será otra especie de *Haloferax* o de
+  la misma familia, aunque el gen haya llegado ayer de una bacteria! Por eso
+  aplicamos **exclusión de clado cercano** (mismo género o misma familia):
+  comparamos el mejor hit arqueal *fuera de la propia familia* (ingroup) contra
+  el mejor hit en otro dominio (Bacteria/Eukaryota) o en otro filo arqueal
+  (outgroup).
 
-For every query protein across 197 taxonomically balanced Option 3 archaeal
-species (all 23 GTDB classes + all NB-GLMM FDR outliers; multicopy 40/70/90%
-and single-copy controls):
-  1) Excludes self/close hits (same NCBI genus or family as query genome's
-     best self-taxon, or >=95% identity within Archaea of same genus/family).
-  2) Computes best non-self ingroup Archaeal bitscore/evalue (same class/phylum
-     outside same genus) vs best outgroup bitscore/evalue (Bacteria, Eukaryota,
-     or a different Archaeal phylum).
-  3) Computes h_U = B_out - B_in and AI = ln(E_in + 1e-200) - ln(E_out + 1e-200).
-  4) Quantifies per-protein and per-intragenomic-cluster (paralog vs xenolog
-     asymmetry) HGT rates across single-copy, 40%-only, 70%-only, and 90% tiers.
+Criterios de selección y decisiones metodológicas:
+  1. Puente limpio GTDB -> NCBI (`gcf_ncbi`):
+     Como nuestra tabla maestra usa taxonomía GTDB y `eggnog.taxa.db` usa
+     taxonomía NCBI, en una primera pasada inferimos el filo, clase, familia y
+     género NCBI de cada genoma consultando los mejores hits de sus 50 genes
+     control de copia única. Así la exclusión de clado propio no falla por
+     cambios de nomenclatura entre GTDB y NCBI.
+  2. Filtro de alineamiento por hit:
+     Se exigen hits con cobertura sobre la consulta `qcovhsp >= 50.0%` para
+     evitar falsos positivos por dominios cortos promiscuos.
+  3. Índices cuantitativos estándar (Gladyshev / HGTector):
+     - Índice HGT basado en bitscore: `h_U = B_out - B_in`
+     - Alien Index basado en E-value: `AI = ln(E_in + 1e-200) - ln(E_out + 1e-200)`
+  4. Reglas de clasificación por proteína:
+     - `Putative_Interdomain_HGT`: mejor hit Bacteria/Eukaryota con
+       `bitscore >= 50`, `h_U >= 30` y `AI > 0`.
+     - `Putative_Interphylum_HGT`: no cumple inter-dominio, pero el mejor hit
+       en otro filo arqueal tiene `bitscore >= 50`, `h_U >= 30` y `AI > 0`.
+     - `Native_Archaeal_Ingroup`: mejor hit ingroup arqueal con `bitscore >= 50`.
+     - `No_NonSelf_Hit` / `Weak_or_Unclassified`: sin hits fuera del clado o
+       bitscore < 50 (se excluyen del denominador al calcular tasas de HGT).
+  5. Prueba de asimetría intragenómica (por clúster al 40%):
+     Para cada familia multicopia no-transposasa con >= 2 copias evaluables,
+     clasificamos si TODAS las copias son nativas (`All_Native_Putative_Paralog`),
+     TODAS son foráneas (`All_Foreign_HGT_Family`) o si coexisten copias nativas
+     y foráneas (`Mixed_Asymmetric_Xenolog_Paralog`).
 
-Usage:
-  python3 09_analyze_hgt_layer1.py <work_dir> <eggnog_taxa_db>
+Archivos de entrada (Inputs):
+  - `<eggnog_taxa_db>`: base SQLite `eggnog.taxa.db` (tablas `species` y `merged`).
+  - `<work_dir>/hgt_layer1/layer1_query_metadata.tsv` (del script 04).
+  - `<work_dir>/hgt_layer1/l1_chunk_01..16_hits.tsv` (salidas de DIAMOND de
+    `sge_06_hgt_layer1_diamond.sh`).
+
+Archivos de salida (Outputs en `<work_dir>/hgt_results/`):
+  - `layer1_protein_hgt_scores.tsv`: tabla proteína por proteína con sus
+    bitscores (`best_in_bits`, `best_bac_bits`, `best_out_arc_bits`), `h_U`,
+    `AI`, `delta_gc`, `min_orf_dist_to_tnp` y `hgt_class`.
+  - `layer1_summary_by_tier.tsv`: tasas porcentuales de HGT inter-dominio,
+    cualquier HGT y origen nativo arqueal para cada estrato (Single-copy,
+    Dup 40-only, Dup 70-only, Dup 90% y All Dup 40%+), usadas en la Fig. 4a.
+
+Uso:
+  python3 scripts/09_analyze_hgt_layer1.py <work_dir> <eggnog_taxa_db>
+================================================================================
 """
 
 import csv
@@ -37,7 +77,10 @@ HGT_L1_DIR = os.path.join(WORK_DIR, "hgt_layer1")
 OUT_DIR    = os.path.join(WORK_DIR, "hgt_results")
 os.makedirs(OUT_DIR, exist_ok=True)
 
-# 1. Load taxonomy from eggnog.taxa.db (taxid -> domain, phylum, class, order, family, genus)
+# ------------------------------------------------------------------------------
+# PASO 1: Cargar la jerarquía taxonómica NCBI desde `eggnog.taxa.db`
+# Incluye el mapa de `merged` para resolver taxids obsoletos sin perder hits.
+# ------------------------------------------------------------------------------
 print("[1] Loading NCBI taxonomy hierarchy from eggnog.taxa.db...")
 conn = sqlite3.connect(TAXA_DB)
 cur = conn.cursor()
@@ -64,11 +107,13 @@ def get_ranks(tid):
     rank_cache[tid] = res
     return res
 
-# 2. Load query metadata (including GTDB taxonomy + NCBI genus name extracted from GTDB genus)
+# ------------------------------------------------------------------------------
+# PASO 2: Cargar metadatos de las proteínas consulta y limpiar nombres GTDB
+# ------------------------------------------------------------------------------
 qmeta = {}
 with open(os.path.join(HGT_L1_DIR, "layer1_query_metadata.tsv")) as f:
     for r in csv.DictReader(f, delimiter="\t"):
-        # Clean genus name (strip g__ and GTDB suffixes like _A)
+        # Limpiamos prefijos GTDB (g__, f__, c__) y sufijos de partición (_A, _B)
         g_clean = r["genus"].replace("g__", "").split("_")[0]
         f_clean = r["family"].replace("f__", "").split("_")[0]
         c_clean = r["class"].replace("c__", "").split("_")[0]
@@ -78,14 +123,16 @@ with open(os.path.join(HGT_L1_DIR, "layer1_query_metadata.tsv")) as f:
         qmeta[r["protein_id"]] = r
 print(f"[2] Loaded metadata for {len(qmeta)} Layer 1 query proteins")
 
-# First pass: infer each GCF's primary NCBI genus/family/class/phylum from its single-copy control top hits
-# (bridges GTDB taxonomy -> NCBI taxonomy cleanly so self-clade exclusion is 100% accurate!)
+# ------------------------------------------------------------------------------
+# PASO 3 (Primera pasada): Inferir el clado NCBI nativo de cada genoma a partir
+# de los mejores hits arqueales de sus genes control de copia única (`dup_tier == "0"`).
+# Truco clave: esto crea un puente exacto entre GTDB y la taxonomía NCBI de eggNOG.
+# ------------------------------------------------------------------------------
 hit_files = sorted(glob.glob(os.path.join(HGT_L1_DIR, "l1_chunk_*_hits.tsv")))
 print(f"[3] Scanning {len(hit_files)} DIAMOND Layer 1 hit files...")
 
-# Store per-query hits grouped in memory? 75k queries * ~30 hits = ~2.2M hits -> lightweight if streamed per query!
-# Actually DIAMOND outputs all hits for a query contiguously! Let's stream query-by-query,
-# first inferring GCF->NCBI phylum/class/family/genus from top hits of single-copy queries.
+# DIAMOND escribe todos los hits de una misma consulta de forma contigua, así
+# que podemos procesarlos en flujo (streaming) sin saturar la memoria RAM.
 gcf_ncbi_votes = defaultdict(lambda: defaultdict(Counter))
 
 for hf in hit_files:
@@ -118,7 +165,10 @@ for gcf in {m["GCF_ID"] for m in qmeta.values()}:
             gcf_ncbi[gcf][k] = gcf_ncbi_votes[gcf][k].most_common(1)[0][0]
 print(f"    Mapped {len(gcf_ncbi)} query genomes to NCBI clades in eggNOG v5")
 
-# Second pass: compute clade-exclusion AI and h_U for every query protein
+# ------------------------------------------------------------------------------
+# PASO 4 (Segunda pasada): Calcular h_U y Alien Index (AI) excluyendo el propio
+# género y la propia familia arqueal, y resumir por estrato + asimetría por clúster.
+# ------------------------------------------------------------------------------
 def score_query(q, hits):
     m = qmeta.get(q)
     if not m:

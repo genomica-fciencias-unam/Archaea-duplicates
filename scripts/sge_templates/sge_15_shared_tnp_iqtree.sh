@@ -7,6 +7,30 @@
 #$ -S /bin/bash
 #$ -t 1-12
 
+# ==============================================================================
+# sge_15_shared_tnp_iqtree.sh — 12 árboles ML (Archaea+Bacteria) de Tnp compartidas
+# ==============================================================================
+# Clase / Cómputo HPC (Ruta C — Prueba filogenética de HGT inter-dominio):
+#   Este arreglo SGE (`-t 1-12`, una tarea por cada una de las Top 12 familias
+#   de transposasas compartidas entre Archaea y Bacteria) alinea y reconstruye
+#   el árbol ML de cada familia combinada (<= 60 Archaea + <= 60 Bacteria) que
+#   preparó el script 15.
+#
+# Pipeline filogenético y parámetros:
+#   - `mafft --auto` -> `trimal -automated1` (con fallback seguro si queda vacío)
+#   - `iqtree -m LG+G -B 1000`: máxima verosimilitud + 1,000 réplicas de UFBoot.
+#
+# Archivos de entrada (generados por `15_prep_shared_tnp_trees.py`):
+#   - `${WORK_DIR}/tnp_shared_hgt_trees/top12_manifest.tsv`
+#   - `${WORK_DIR}/tnp_shared_hgt_trees/<tnp_id>_combined.faa`
+#
+# Archivos de salida (consumidos por `15b_analyze_shared_tnp_trees.py`):
+#   - `${WORK_DIR}/tnp_shared_hgt_trees/trees/<tnp_id>.treefile`
+#
+# Uso en clúster SGE:
+#   qsub -v WORK_DIR=results,ARCHAEA_ENV=archaea-duplicates scripts/sge_templates/sge_15_shared_tnp_iqtree.sh
+# ==============================================================================
+
 set -euo pipefail
 
 WORK_DIR="${WORK_DIR:-results}/tnp_shared_hgt_trees"

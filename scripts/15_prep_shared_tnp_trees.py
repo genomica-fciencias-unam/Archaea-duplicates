@@ -1,14 +1,62 @@
 #!/usr/bin/env python3
 """
-15_prep_shared_tnp_trees.py
-Point 1: Extracts Archaeal (Option 3) and Bacterial (eggNOG v5)
-protein sequences for the top 12 shared transposase families, computes exact
-Archaea-vs-Bacteria pairwise amino-acid sequence identity (max, 95th pct,
-median) via DIAMOND, and prepares balanced Archaea+Bacteria FASTAs (up to
-60 Archaea + 60 Bacteria per family) for IQ-TREE 3 ML phylogenies.
+================================================================================
+15_prep_shared_tnp_trees.py — Identidad directa Arc-vs-Bac y FASTAs de 12 Tnp
+================================================================================
+Clase / Ruta C (¿Las transposasas compartidas son HGT inter-dominio o solo
+homología antigua?):
+  Que una familia de transposasas aparezca tanto en Archaea como en Bacteria
+  al 40% de identidad NO prueba por sí solo transferencia horizontal reciente;
+  podría tratarse de una superfamilia antiquísima presente desde antes de la
+  separación de los dominios. Para distinguir ambos escenarios necesitamos dos
+  evidencias directas sobre las 12 familias compartidas más prevalentes:
+    1. La identidad directa de aminoácidos **Archaea contra Bacteria** (no
+       contra la semilla de TnCentral): si encontramos copias arqueales con
+       70%–85% de identidad frente a copias bacterianas, la hipótesis de
+       divergencia desde LUCA queda descartada.
+    2. Árboles filogenéticos ML mixtos (Archaea + Bacteria) con IQ-TREE 3 para
+       verificar si hay anidamiento inter-dominio soportado (`UFBoot >= 80%`).
 
-Usage:
-  python3 15_prep_shared_tnp_trees.py <isra_base> <work_dir> <eggnog_dmnd> <eggnog_taxa_db>
+  Este script extrae todas las secuencias arqueales (Option 3) y bacterianas
+  (eggNOG v5, vía `diamond getseq` en un solo flujo rápido), mide las
+  identidades directas Arc-vs-Bac con DIAMOND `--ultra-sensitive` y construye
+  12 FASTAs balanceados listos para `sge_15_shared_tnp_iqtree.sh`.
+
+Criterios de selección y decisiones metodológicas:
+  1. Top 12 familias compartidas (`TOP12_RAW`): las 12 familias `Shared_Arc_Bac`
+     con mayor presencia en las 978 especies arqueales Option 3.
+  2. Identidad directa Arc-vs-Bac:
+     `diamond blastp --ultra-sensitive --max-target-seqs 50 --evalue 1e-5`
+     filtrando hits con cobertura sobre la consulta `qcovhsp >= 50.0%`. Se
+     reporta el máximo, percentil 95, mediana y conteos de proteínas arqueales
+     con `>= 70%` y `>= 80%` de identidad frente a Bacteria.
+  3. Muestreo balanceado para cada árbol ML (`*_combined.faa`):
+     Se toma 1 secuencia por especie (hasta 60 Archaea + hasta 60 Bacteria =
+     máximo 120 hojas por árbol, tamaño óptimo para alineamiento limpio y
+     filogenia resolutiva). Cuando hay > 60 especies de Archaea, incluimos las
+     20 con mayor identidad hacia Bacteria (para maximizar el poder de detectar
+     HGT real si existe) más 40 elegidas al azar (semilla 42). Los encabezados
+     llevan prefijo explícito `>ARC_` o `>BAC_` para el análisis de clados en 15b.
+
+Archivos de entrada (Inputs):
+  - `<work_dir>/master_archaea_metrics.tsv`
+  - `<eggnog_taxa_db>`: `eggnog.taxa.db` (filtra `superkingdom == Bacteria`).
+  - `<eggnog_dmnd>`: `eggnog_proteins.dmnd` (para extraer secuencias bacterianas).
+  - `<isra_base>/MMseqs_Analysis/resultados/Tnps/TodoArchaea_vs_Tnps_BestHit.tsv`
+  - `<work_dir>/tnp_crossdomain/tnp2086_vs_eggnog5090_uncapped.tsv` (de `sge_11`).
+  - `<isra_base>/Genomas_ref_Archaea/GenomasCompletos/prodigal_results/<GCF>_proteins_named.faa.gz`
+
+Archivos de salida (Outputs en `<work_dir>/tnp_shared_hgt_trees/`):
+  - `<tnp_id>_all_{arc,bac}.faa` y `<tnp_id>_arc_vs_bac.tsv`: secuencias completas
+    y alineamientos DIAMOND Arc-vs-Bac por familia.
+  - `<tnp_id>_combined.faa`: FASTAs balanceados (<=60 ARC + <=60 BAC) para IQ-TREE.
+  - `top12_shared_tnp_crossdomain_identity.tsv`: resumen de identidades directas
+    inter-dominio (máximo, p95, mediana, conteos >=70% y >=80%).
+  - `top12_manifest.tsv`: manifiesto consumido por `sge_15_shared_tnp_iqtree.sh`.
+
+Uso:
+  python3 scripts/15_prep_shared_tnp_trees.py <isra_base> <work_dir> <eggnog_dmnd> <eggnog_taxa_db>
+================================================================================
 """
 
 import csv
@@ -42,7 +90,9 @@ ARC_TNP    = os.path.join(ISRA_BASE, "MMseqs_Analysis/resultados/Tnps/TodoArchae
 BAC_UNCAP  = os.path.join(WORK_DIR, "tnp_crossdomain/tnp2086_vs_eggnog5090_uncapped.tsv")
 PRODIGAL   = os.path.join(ISRA_BASE, "Genomas_ref_Archaea/GenomasCompletos/prodigal_results")
 
-# 1. Load Option 3 species
+# ------------------------------------------------------------------------------
+# PASO 1: Cargar las 978 especies Option 3 de Archaea
+# ------------------------------------------------------------------------------
 opt3_meta = {}
 with open(MASTER_TSV) as f:
     for r in csv.DictReader(f, delimiter="\t"):
@@ -50,7 +100,10 @@ with open(MASTER_TSV) as f:
             opt3_meta[r["GCF_ID"]] = r
 opt3_set = set(opt3_meta.keys())
 
-# 2. Load taxonomy from eggnog.taxa.db to filter strictly Bacteria
+# ------------------------------------------------------------------------------
+# PASO 2: Cargar la taxonomía NCBI (`eggnog.taxa.db`) para filtrar estrictamente
+# proteínas pertenecientes al superreino Bacteria
+# ------------------------------------------------------------------------------
 conn = sqlite3.connect(TAXA_DB)
 cur = conn.cursor()
 tax_info = {}
@@ -70,8 +123,11 @@ def is_bacteria(tid):
             return ai[1] == "Bacteria"
     return False
 
-# 3. Collect Option 3 Archaeal proteins (1 best copy per species per family for balanced comparison, plus ALL for max id)
-arc_by_fam = defaultdict(list)  # fam -> list of (pid, gcf)
+# ------------------------------------------------------------------------------
+# PASO 3: Recolectar todas las proteínas arqueales (Option 3) de las Top 12
+# familias compartidas y extraer sus secuencias desde Prodigal
+# ------------------------------------------------------------------------------
+arc_by_fam = defaultdict(list)  # fam -> lista de (pid, gcf)
 needed_arc_pids = set()
 needed_gcfs = set()
 with open(ARC_TNP) as f:
@@ -109,7 +165,11 @@ for gcf in sorted(needed_gcfs):
         if curr in needed_arc_pids:
             arc_seqs[curr] = "".join(buf)
 
-# 4. Collect Bacterial proteins (best Tnp family per bacterial protein) for top 12 families
+# ------------------------------------------------------------------------------
+# PASO 4: Identificar las proteínas bacterianas (mejor familia por proteína) y
+# extraerlas en una sola lectura en flujo con `diamond getseq` (truco clave para
+# no descomprimir ni indexar manualmente los 21.8M de proteínas de eggNOG v5)
+# ------------------------------------------------------------------------------
 best_bac = {}
 with open(BAC_UNCAP) as f:
     for line in f:
@@ -151,9 +211,12 @@ if keep and curr is not None:
 proc.wait()
 print(f"    Extracted {len(bac_seqs)}/{len(needed_bac_ids)} Bacterial protein sequences")
 
-# 5. For each of the 12 shared families:
-#    (a) Run Archaea-vs-Bacteria DIAMOND to measure EXACT cross-domain aa identity
-#    (b) Build combined FASTA (up to 60 Archaea across distinct species + up to 60 Bacteria across distinct species)
+# ------------------------------------------------------------------------------
+# PASO 5: Para cada una de las 12 familias compartidas:
+#   (a) Correr DIAMOND ultra-sensible Archaea-vs-Bacteria para medir la
+#       identidad directa inter-dominio (filtrando qcovhsp >= 50%).
+#   (b) Armar el FASTA balanceado (hasta 60 Archaea + 60 Bacteria) para IQ-TREE 3.
+# ------------------------------------------------------------------------------
 summary_rows = []
 manifest_rows = []
 for idx, fam in enumerate(TOP12_RAW, 1):

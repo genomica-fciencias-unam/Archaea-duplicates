@@ -1,14 +1,62 @@
 #!/usr/bin/env python3
 """
-03_intragenomic_tnp_pairwise.py
-Computes true intra-genomic pairwise amino-acid sequence identity among
-transposase copies within focal genomes (Haloarcula quadrata GCF_003634715
-and Thermococcus bergensis GCF_020386975), stratified by replicon
-(chromosome vs. plasmid), to replace identity-to-reference in Table 3 and
-Fig. 4c-d (Referee 1 Major Comment 7 & Numerical Inconsistencies).
+================================================================================
+03_intragenomic_tnp_pairwise.py — Identidad por pares intragenómica de transposasas
+================================================================================
+Clase / Objetivo:
+  Cuando queremos saber si una familia de transposasas sufrió un estallido
+  reciente de transposición dentro de un genoma, hay una trampa metodológica
+  clásica que debemos evitar: NO podemos usar la identidad contra la secuencia
+  de referencia de la base de datos externa (TnCentral) como sinónimo de edad
+  de duplicación. Dos copias idénticas al 100% entre sí dentro del mismo genoma
+  pueden tener solo 65% de identidad contra una referencia bacteriana distante.
 
-Usage:
-  python3 03_intragenomic_tnp_pairwise.py <isra_base_dir> <out_dir>
+  En este script resolvemos eso directamente: tomamos todas las copias de
+  transposasas de un genoma focal, corremos un alineamiento todo-contra-todo
+  (all-vs-all) con DIAMOND dentro del mismo genoma y calculamos la identidad de
+  aminoácidos real por pares, separando comparaciones cromosoma-cromosoma,
+  plásmido-plásmido y cromosoma-plásmido.
+
+Criterios de selección y decisiones metodológicas:
+  1. Selección de transposasas por proteína única (`BestHit`):
+     Usamos `TodoArchaea_vs_Tnps_BestHit.tsv` (1 asignación única por proteína)
+     y en paralelo contamos los hits crudos de `TodoArchaea_vs_Tnps.tsv` para
+     dejar explícita la diferencia entre número de alineamientos y número real
+     de proteínas transposasas distintas.
+  2. Solo familias multicopia (`Total_Copies >= 2`):
+     Una transposasa en copia única no forma pares intragenómicos.
+  3. Alineamiento all-vs-all sin tope y máxima sensibilidad:
+     `diamond blastp --ultra-sensitive --max-target-seqs 0 --evalue 1e-5`
+     Fíjense en `--max-target-seqs 0`: si una familia tiene 40 copias en el
+     genoma y dejamos el límite por defecto de DIAMOND (25 hits), ¡perderíamos
+     pares reales! Al quitar el tope garantizamos evaluar todos los pares
+     posibles `n*(n-1)/2` y nos quedamos con el mejor HSP por par no ordenado.
+  4. Estratificación por replicón (cromosoma vs. plásmido):
+     Leyendo el encabezado del `.fna` genómico etiquetamos cada copia como
+     `chromosome` o `plasmid`, lo que permite detectar saltos recientes entre
+     plásmidos y cromosoma (`Chr_Pls_Mean`).
+
+Archivos de entrada (Inputs):
+  - `<ARCHAEA_DATA_DIR>/MMseqs_Analysis/resultados/Tnps/TodoArchaea_vs_Tnps_BestHit.tsv`
+      Mejor hit de transposasa por proteína arqueal.
+  - `<ARCHAEA_DATA_DIR>/MMseqs_Analysis/resultados/Tnps/TodoArchaea_vs_Tnps.tsv`
+      Tabla cruda completa de hits (opcional; usada solo para auditoría en consola).
+  - `<ARCHAEA_DATA_DIR>/Genomas_ref_Archaea/GenomasCompletos/<GCF>*.fna*`
+      Ensamblajes genómicos para mapear cóntigos a cromosoma o plásmido.
+  - `<ARCHAEA_DATA_DIR>/Genomas_ref_Archaea/GenomasCompletos/prodigal_results/<GCF>_proteins_named.faa.gz`
+      Secuencias proteicas renombradas de cada genoma focal.
+
+Archivos de salida (Outputs en `<out_dir>`):
+  - `table3_intragenomic_pairwise_<GCF>_<Nombre>.tsv` (un TSV por genoma focal)
+      Contiene por cada familia de transposasa multicopia: número de copias
+      totales, en cromosoma y en plásmido; pares alineados vs. posibles;
+      media, DE y mediana de identidad intragenómica global, Chr-Chr, Pls-Pls,
+      Chr-Pls; y en las últimas dos columnas la identidad contra la referencia
+      (`Ref_Identity_Mean/SD`) justamente para contrastar ambas métricas.
+
+Uso:
+  python3 scripts/03_intragenomic_tnp_pairwise.py <isra_base_dir> <out_dir>
+================================================================================
 """
 
 import csv
@@ -30,11 +78,16 @@ TNP_RAW  = os.path.join(ISRA_BASE, "MMseqs_Analysis/resultados/Tnps/TodoArchaea_
 PRODIGAL = os.path.join(ISRA_BASE, "Genomas_ref_Archaea/GenomasCompletos/prodigal_results")
 GENOMES  = os.path.join(ISRA_BASE, "Genomas_ref_Archaea/GenomasCompletos")
 
+# Genomas focales de estudio de caso (alta carga de transposasas multicopia)
 FOCAL = {
     "GCF_003634715": "Haloarcula_quadrata_DSM11927",
     "GCF_020386975": "Thermococcus_bergensis_T7324",
 }
 
+# ------------------------------------------------------------------------------
+# Función auxiliar: construye el diccionario de secuencias y el mapa proteína ->
+# replicón ('chromosome' o 'plasmid') a partir del .fna y el .faa.gz de Prodigal.
+# ------------------------------------------------------------------------------
 def load_replicon_map(gcf):
     fna_files = glob.glob(os.path.join(GENOMES, f"{gcf}*.fna*"))
     contig_type = {}
@@ -68,7 +121,11 @@ def load_replicon_map(gcf):
             prot_seq[curr_id] = "".join(chunks)
     return prot_seq, prot_rep
 
-# Load best-hit and raw hit counts for focal genomes
+# ------------------------------------------------------------------------------
+# PASO 1: Cargar las proteínas transposasas (BestHit) y el conteo crudo de hits
+# para los genomas focales. El prefijo GCF_XXXXXXXXX se extrae de los primeros
+# dos tokens separados por "_" del identificador renombrado.
+# ------------------------------------------------------------------------------
 best_hits = defaultdict(list)
 with open(TNP_BEST) as f:
     for line in f:
@@ -87,6 +144,10 @@ if os.path.exists(TNP_RAW):
             if gcf in FOCAL:
                 raw_counts[gcf] += 1
 
+# ------------------------------------------------------------------------------
+# PASO 2: Para cada genoma focal, correr DIAMOND all-vs-all en un directorio
+# temporal y resumir identidades por pares dentro y entre replicones.
+# ------------------------------------------------------------------------------
 for gcf, name in FOCAL.items():
     print(f"\n=== {name} ({gcf}) ===")
     prot_seq, prot_rep = load_replicon_map(gcf)
@@ -96,7 +157,8 @@ for gcf, name in FOCAL.items():
     for pid, fam, pident_ref, bits in hits:
         by_fam[fam].append((pid, pident_ref, prot_rep.get(pid, "chromosome")))
 
-    # Write focal Tnp FAA and run all-vs-all DIAMOND blastp (uncapped, ultra-sensitive)
+    # Creamos una base DIAMOND temporal solo con las transposasas de este genoma
+    # y corremos blastp all-vs-all con --ultra-sensitive y --max-target-seqs 0
     with tempfile.TemporaryDirectory() as tmpd:
         faa = os.path.join(tmpd, f"{gcf}_tnps.faa")
         db  = os.path.join(tmpd, f"{gcf}_tnps")
@@ -111,7 +173,8 @@ for gcf, name in FOCAL.items():
             "--outfmt", "6", "qseqid", "sseqid", "pident", "qcovhsp", "scovhsp", "evalue", "bitscore",
             "--ultra-sensitive", "--max-target-seqs", "0", "--evalue", "1e-5", "--quiet"
         ], check=True)
-        # Keep best HSP per unordered pair (p1 < p2)
+        # Guardamos la mayor identidad (mejor HSP) por cada par no ordenado (p1 < p2),
+        # descartando auto-alineamientos (q == s).
         pair_id = {}
         with open(tsv) as f:
             for line in f:
@@ -123,6 +186,8 @@ for gcf, name in FOCAL.items():
                 if key not in pair_id or val > pair_id[key]:
                     pair_id[key] = val
 
+    # PASO 3: Agregar estadísticas por familia (ordenadas de mayor a menor copias)
+    # separando pares Chr-Chr, Pls-Pls y Chr-Pls.
     out_table = os.path.join(OUT_DIR, f"table3_intragenomic_pairwise_{gcf}_{name}.tsv")
     rows = []
     for fam, items in sorted(by_fam.items(), key=lambda kv: -len(kv[1])):
@@ -177,6 +242,7 @@ for gcf, name in FOCAL.items():
             "Ref_Identity_Mean": rm, "Ref_Identity_SD": rsd
         })
 
+    # Guardamos la tabla final e imprimimos el Top 10 en pantalla para inspección rápida
     with open(out_table, "w", newline="") as out:
         w = csv.DictWriter(out, fieldnames=list(rows[0].keys()), delimiter="\t")
         w.writeheader()

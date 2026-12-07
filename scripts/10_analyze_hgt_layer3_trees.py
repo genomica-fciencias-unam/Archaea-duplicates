@@ -1,27 +1,53 @@
 #!/usr/bin/env python3
 """
-10_analyze_hgt_layer3_trees.py
-Phase 4 Layer 3: Phylogenetic paralog vs. xenolog quantification across
-300 stratified non-transposase archaeal multicopy families (IQ-TREE 3 ML trees
-with 1,000 UFBoot replicates), implementing the operational topological
-criterion of Treangen & Rocha (2011, PLoS Genet 7:e1001284).
+================================================================================
+10_analyze_hgt_layer3_trees.py — Capa 3 de HGT: Validación filogenética (IQ-TREE 3)
+================================================================================
+Clase / Ruta B (La prueba de oro: topología de árboles génicos ML):
+  Las búsquedas por similitud (Capa 1) y la señal composicional (Capa 2) son
+  muy rápidas y cubren decenas de miles de genes, pero el estándar de oro para
+  distinguir parálogos (duplicación endógena) de xenólogos (adquisición por HGT)
+  es la topología de árboles filogenéticos de máxima verosimilitud (ML).
 
-For every intragenomic pair of co-homologs (A1, A2) in genome A within a
-midpoint-rooted gene tree:
-  1) In-Paralog (Duplication): the MRCA clade of (A1, A2) is phylogenetically
-     coherent within A's taxonomic lineage (all leaves in MRCA belong to the
-     same GTDB order or class as A, OR A1 and A2 are sister/monophyletic).
-  2) Xenolog (Inter-class / Inter-phylum HGT): A1 and A2 do NOT cluster within
-     A's lineage AND at least one copy (A1 or A2) is nested inside a strongly
-     supported clade (UFBoot >= 80%) whose other members belong strictly to a
-     DIFFERENT GTDB class/phylum (foreign donor clade), while the other copy
-     remains in a different clade.
-  3) Ambiguous / Ancient / Low-support: does not meet strict Paralog or
-     high-support Xenolog criteria (e.g., low UFBoot < 80% or ancient deep
-     duplication predating class divergence).
+  Aquí implementamos el criterio topológico operacional de Treangen & Rocha
+  (2011, PLoS Genet 7:e1001284) sobre los 300 árboles ML de familias multicopia
+  no-transposasa construidos con MAFFT + trimAl + IQ-TREE 3 (`LG+G`, 1,000
+  réplicas de UFBoot) mediante `sge_07_hgt_layer3_iqtree.sh`.
 
-Usage:
-  python3 10_analyze_hgt_layer3_trees.py <work_dir>
+Criterios de selección y clasificación topológica por par intragenómico (A1, A2):
+  En cada árbol enraizado por punto medio (`midpoint_root`), evaluamos hasta 15
+  pares intragenómicos no ordenados por genoma y familia (el tope de 15 evita
+  que una sola familia gigante domine el conteo global). Para cada par (A1, A2)
+  del genoma A calculamos su ancestro común más reciente (MRCA):
+    1. `Paralog_Monophyletic_Species`: el clado MRCA contiene exclusivamente
+       hojas del mismo genoma A (duplicación específica de especie / in-parálogo).
+    2. `Paralog_Lineage_Coherent`: todas las hojas del MRCA pertenecen al mismo
+       género, familia u orden GTDB que A (duplicación coherente con el linaje).
+    3. `Xenolog_Supported_HGT`: A1 y A2 NO caen dentro del mismo linaje de A Y
+       al menos una copia está anidada dentro de un clado donador fuertemente
+       soportado (`UFBoot >= 80%`) que contiene `>= 2` hojas ajenas al genoma A,
+       todas (100%) de una clase GTDB distinta a la de A y taxonómicamente
+       homogéneas (`>= 80%` de una misma clase donadora dominante).
+    4. `Paralog_Same_Class`: no cumple xenología soportada y todas las hojas
+       del MRCA siguen perteneciendo a la misma clase GTDB de A.
+    5. `Deep_or_Ambiguous`: el MRCA abarca múltiples clases sin soporte fuerte
+       de anidamiento xenólogo (`UFBoot < 80%` o duplicación ancestral profunda).
+
+Archivos de entrada (Inputs):
+  - `<work_dir>/master_archaea_metrics.tsv` (taxonomía GTDB de cada GCF_ID).
+  - `<work_dir>/hgt_layer3_trees/selected_300_families.tsv` (manifiesto de estratos).
+  - `<work_dir>/hgt_layer3_trees/trees/*.treefile` (árboles ML de IQ-TREE 3).
+
+Archivos de salida (Outputs en `<work_dir>/hgt_results/`):
+  - `layer3_iqtree_paralog_vs_xenolog_pairs.tsv`
+      Una fila por par intragenómico evaluado: `family`, `stratum` (`40_only`,
+      `70_tier`, `90_tier`), `GCF_ID`, `class`, `copy1`, `copy2`,
+      `n_mrca_species`, `call` y `inferred_donor_class`. En consola también se
+      imprime la razón resuelta `Xenolog / (Paralog + Xenolog)` por estrato.
+
+Uso:
+  python3 scripts/10_analyze_hgt_layer3_trees.py <work_dir>
+================================================================================
 """
 
 import csv
@@ -38,7 +64,9 @@ MASTER   = os.path.join(WORK_DIR, "master_archaea_metrics.tsv")
 OUT_DIR  = os.path.join(WORK_DIR, "hgt_results")
 os.makedirs(OUT_DIR, exist_ok=True)
 
-# 1. Load GTDB taxonomy for all Option 3 species
+# ------------------------------------------------------------------------------
+# PASO 1: Cargar la taxonomía GTDB y el manifiesto de las 300 familias
+# ------------------------------------------------------------------------------
 tax = {}
 with open(MASTER) as f:
     for r in csv.DictReader(f, delimiter="\t"):
@@ -47,7 +75,7 @@ with open(MASTER) as f:
             "family": r["family"], "genus": r["genus"], "species": r["species"]
         }
 
-# Load manifest
+# Manifiesto con el estrato de origen (`40_only`, `70_tier`, `90_tier`) de cada árbol
 manifest = {}
 with open(MANIFEST) as f:
     for r in csv.DictReader(f, delimiter="\t"):
@@ -64,9 +92,10 @@ def parse_support(label):
 
 def is_nested_in_foreign_clade(leaf_node, focal_gcf, focal_class, min_boot=80.0):
     """
-    Walk up from leaf_node; check if there is an ancestor with UFBoot >= min_boot
-    whose OTHER leaves (excluding focal_gcf) consist of >=2 leaves and are 100%
-    from a DIFFERENT GTDB class (strong phylogenetic nesting in a foreign clade).
+    Sube desde `leaf_node` hacia la raíz buscando un ancestro con UFBoot >= 80%
+    cuyas otras hojas (excluyendo `focal_gcf`) sean >= 2, pertenezcan 100% a
+    clases GTDB distintas de `focal_class` y tengan homogeneidad >= 80% en una
+    clase donadora dominante (anidamiento filogenético fuerte en clado foráneo).
     """
     curr = leaf_node.parent
     while curr is not None and curr.parent is not None:
@@ -81,13 +110,17 @@ def is_nested_in_foreign_clade(leaf_node, focal_gcf, focal_class, min_boot=80.0)
                 if c:
                     other_classes.append(c)
             if len(other_classes) >= 2 and all(c != focal_class for c in other_classes):
-                # Require donor clade homogeneity (dominant foreign class >= 80%)
+                # Exigimos clado donador homogéneo (>=80% de una misma clase foránea)
                 dom_cls, cnt = Counter(other_classes).most_common(1)[0]
                 if cnt / len(other_classes) >= 0.8:
                     return True, dom_cls, sup
         curr = curr.parent
     return False, None, None
 
+# ------------------------------------------------------------------------------
+# PASO 2: Recorrer cada árbol ML terminado, enraizar en punto medio y clasificar
+# cada par intragenómico (tope de 15 pares por genoma y familia)
+# ------------------------------------------------------------------------------
 tree_files = sorted(glob.glob(os.path.join(TREE_DIR, "*.treefile")))
 print(f"[1] Found {len(tree_files)} completed IQ-TREE 3 trees")
 

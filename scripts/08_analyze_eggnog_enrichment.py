@@ -1,21 +1,64 @@
 #!/usr/bin/env python3
 """
-08_analyze_eggnog_enrichment.py
-Parses all 16 eggNOG-mapper chunks for the 978 Option 3 archaeal species,
-applies a strictly curated Pfam-domain MGE classifier (excluding generic HTH
-transcriptional regulators and plasmid partition proteins), and performs formal
-one-sided Fisher's exact tests with Benjamini-Hochberg FDR correction comparing
-intragenomic duplicated families (40%, 70%, 90%, and NB-GLMM FDR outliers)
-against the single-copy proteome background across:
-  1) COG functional categories (separating curated Mobile Elements cleanly)
-  2) Consolidated Pfam domains / families
-  3) KEGG Orthologs (KOs)
+================================================================================
+08_analyze_eggnog_enrichment.py — Enriquecimiento funcional y catálogo curado MGE
+================================================================================
+Clase / Ruta B (Anotación funcional con fondo completo y pruebas de Fisher):
+  Un error muy frecuente en genómica comparativa es reportar solo el porcentaje
+  de categorías COG o Pfam entre genes duplicados ("el 15% son categoría K") sin
+  comparar contra el fondo del proteoma en copia única. Además, en bases como
+  COG/eggNOG muchas transposasas caen revueltas dentro de L (replicación y
+  reparación) o K (transcripción), y por otro lado los reguladores
+  transcripcionales HTH genéricos a veces se confunden con dominios HTH de
+  transposasas si se usan filtros laxos.
 
-Also computes per-genome curated MGE fraction (Pfam-MGE union TnCentral hits)
-to support the full MGE ablation test.
+  Este script resuelve ambos problemas de raíz:
+    1. Integra los 16 bloques anotados por eggNOG-mapper (`sge_05_eggnog_opt3.sh`)
+       con los conteos por clúster global al 40% de las 978 especies Option 3.
+    2. Aplica un lexicón curado de dominios Pfam (`PFAM_TNP_RE` y
+       `PFAM_STRICT_TNP_RE`) que separa limpiamente los Elementos Genéticos
+       Móviles (`MGE_curated`: transposasas, elementos IS, integrasas,
+       recombinasas, relaxasas/T4SS y proteínas fágicas) EXCLUYENDO a propósito
+       los reguladores transcripcionales HTH genéricos y las proteínas de
+       partición plasmídica (ParA/ParB).
+    3. Corre pruebas exactas de Fisher (una cola enriquecida, una cola
+       empobrecida y dos colas) con corrección BH-FDR y log2(Odds Ratio) con
+       corrección de Haldane-Anscombe (+0.5) comparando cuatro estratos de
+       duplicación (`dup40`, `dup70`, `dup90` y `outlier_dup`) contra el fondo
+       en copia única (`singlecopy`) en tres niveles: COG, Pfam y KEGG KO.
+    4. Exporta el catálogo completo de representantes globales MGE curados para
+       que el script `14_full_pfam_mge_ablation.py` realice la ablación completa.
 
-Usage:
-  python3 08_analyze_eggnog_enrichment.py <work_dir>
+Criterios de selección y decisiones metodológicas:
+  - Universo de evaluación: todos los clústeres globales al 40% con >= 2
+    proteínas en Option 3 (los sin hit en eggNOG se contabilizan explícitamente
+    como `Unannotated` para no inflar artificialmente los porcentajes anotados)
+    más los huérfanos muestreados que recibieron anotación.
+  - Umbrales mínimos de conteo en el grupo de prueba (`min_fg`) para evitar
+    dominios rarísimos con Odds Ratios ruidosos: `min_fg = 5` en COG, y
+    `min_fg = 20` en Pfam y KEGG KO.
+  - Consolidación de Pfam de transposasas: todos los dominios estrictos de
+    transposasas (`PFAM_STRICT_TNP_RE`) se consolidan en la etiqueta única
+    `Transposase_IS_consolidated` para evitar listas redundantes (DDE_Tnp_1,
+    DDE_Tnp_4, rve, etc.) en la Figura 3b.
+
+Archivos de entrada (Inputs en `<work_dir>/eggnog_opt3/`):
+  - `opt3_global40_cluster_summary.tsv` (generado por el script 04).
+  - `egg_chunk_01..16.emapper.annotations` (generados por `sge_05_eggnog_opt3.sh`).
+
+Archivos de salida (Outputs en `<work_dir>/functional_enrichment/`):
+  - 12 tablas de enriquecimiento:
+      `enrichment_{dup40,dup70,dup90,outlier_dup}_vs_singlecopy_{COG,PFAM,KO}.tsv`
+      Columnas: `category`, `fg_count`, `bg_count`, `fg_pct`, `bg_pct`,
+      `odds_ratio`, `log2_or`, `p_enriched`, `p_depleted`, `p_twosided`,
+      `fdr_enriched`, `fdr_twosided`.
+  - `curated_mge_global40_reps.tsv`: catálogo de los representantes globales al
+    40% clasificados como MGE curados (`is_mge_curated`, `is_strict_tnp`, COG,
+    Pfams y descripción), insumo directo del script 14.
+
+Uso:
+  python3 scripts/08_analyze_eggnog_enrichment.py <work_dir>
+================================================================================
 """
 
 import csv
@@ -33,8 +76,13 @@ EGGNOG_DIR = os.path.join(WORK_DIR, "eggnog_opt3")
 OUT_DIR    = os.path.join(WORK_DIR, "functional_enrichment")
 os.makedirs(OUT_DIR, exist_ok=True)
 
-# Curated, specific transposase / IS / integrase / mobile-element Pfam regex
-# Deliberately EXCLUDES generic HTH_* regulators and plasmid maintenance/partition (ParA/ParB)
+# ------------------------------------------------------------------------------
+# Lexicón curado de dominios Pfam de elementos móviles (MGE):
+# Ojo: deliberadamente EXCLUYE reguladores transcripcionales HTH genéricos
+# (como HTH_1, HTH_3, ArsR, MarR) y proteínas de mantenimiento/partición
+# plasmídica (ParA/ParB), para que `MGE_curated` capture estrictamente
+# transposasas, elementos IS, integrasas, recombinasas, sistemas conjugativos y fagos.
+# ------------------------------------------------------------------------------
 PFAM_TNP_RE = re.compile(
     r"^(DDE_Tnp.*|DDE_[0-9]+|Transposase.*|.*_Tnp(_.*)?|Tnp[A-Z0-9_]*|"
     r"HTH_Tnp.*|HTH_OrfB.*|OrfB_IS605|OrfB_Zn_ribbon|DEDD_Tnp.*|Y1_Tnp|"
@@ -44,7 +92,7 @@ PFAM_TNP_RE = re.compile(
     re.IGNORECASE,
 )
 
-# Narrower transposase-only Pfam regex for consolidating redundant Fig 3b labels
+# Subconjunto más estricto (solo transposasas/IS) para consolidar la Figura 3b
 PFAM_STRICT_TNP_RE = re.compile(
     r"^(DDE_Tnp.*|DDE_[0-9]+|Transposase.*|.*_Tnp(_.*)?|Tnp[A-Z0-9_]*|"
     r"HTH_Tnp.*|HTH_OrfB.*|OrfB_IS605|OrfB_Zn_ribbon|DEDD_Tnp.*|Y1_Tnp|"
@@ -58,7 +106,9 @@ def classify_mge_pfam(pfams_str, cog_cat, has_tnp_hit):
     is_mge = is_strict_tnp or ("X" in cog_cat) or any(PFAM_TNP_RE.match(p) for p in pfams)
     return is_mge, is_strict_tnp, pfams
 
-# 1. Load global cluster summary for the 978 Option 3 species
+# ------------------------------------------------------------------------------
+# PASO 1: Cargar el resumen de clústeres globales al 40% en las 978 especies
+# ------------------------------------------------------------------------------
 cluster_info = {}
 with open(os.path.join(EGGNOG_DIR, "opt3_global40_cluster_summary.tsv")) as f:
     for r in csv.DictReader(f, delimiter="\t"):
@@ -74,7 +124,10 @@ with open(os.path.join(EGGNOG_DIR, "opt3_global40_cluster_summary.tsv")) as f:
         }
 print(f"[1] Loaded {len(cluster_info)} Option 3 global 40% clusters")
 
-# 2. Load all eggNOG-mapper annotation chunks
+# ------------------------------------------------------------------------------
+# PASO 2: Leer los 16 archivos `.emapper.annotations` (columnas clave: 6=COG,
+# 7=descripción, 8=nombre preferido, 11=KEGG_ko, 20=PFAMs)
+# ------------------------------------------------------------------------------
 annots = {}
 chunk_files = sorted(glob.glob(os.path.join(EGGNOG_DIR, "egg_chunk_*.emapper.annotations")))
 print(f"[2] Reading {len(chunk_files)} eggNOG-mapper annotation files...")
@@ -96,9 +149,12 @@ for cf in chunk_files:
             }
 print(f"    Loaded {len(annots)} annotated cluster representatives")
 
-# 3. Assign clean functional categories to every annotated cluster
-# Count weighted by protein counts (single-copy vs dup40 vs dup70 vs dup90 vs outlier_dup)
-# AND also at the cluster level (cluster has >=1 dup vs cluster is strictly single-copy across all 978 species)
+# ------------------------------------------------------------------------------
+# PASO 3: Función de prueba exacta de Fisher + corrección BH-FDR
+# Construye tablas 2x2 [[a, b], [c, d]] comparando cada categoría en el estrato
+# duplicado (foreground) contra copia única (background). Usamos corrección de
+# Haldane-Anscombe (+0.5) en `log2_or` para evitar log(0) o infinitos.
+# ------------------------------------------------------------------------------
 def run_enrichment_table(cat_counts_fg, cat_counts_bg, total_fg, total_bg, min_fg=5):
     rows = []
     for cat, a in cat_counts_fg.items():

@@ -1,30 +1,77 @@
 #!/usr/bin/env Rscript
 # ==============================================================================
-# 20_generate_revised_figures.R
-# Generates all publication-ready revised figures (300 DPI PNG + vector PDF)
-# for the archaeal protein duplication study:
-#   - Fig 1: Proteome size distribution (Halobacteria vs Rest + dip test),
-#            PGLS log-log scaling with NB-GLMM BH-FDR outliers (40/70/90%),
-#            and 30%-95% threshold sensitivity curve (R^2, Pagel's lambda, beta).
-#   - Fig 2: Taxonomic class architecture (points + boxplots only for n>=5,
-#            explicit n per class), Persistence Index with 1,000-bootstrap 95%
-#            CIs, and Chromosome vs. Plasmid paired comparison (n=182 closed).
-#   - Fig 3: Formal COG enrichment (Fisher + BH-FDR, curated Pfam MGEs free of
-#            HTH regulators), consolidated Top Pfam domains, and full curated
-#            Pfam-MGE ablation test on FDR outliers.
-#   - Fig 4: Paralogs vs. Xenologs integrated evidence: Layer 1 (DIAMOND HGT) &
-#            Layer 2 (|Delta GC|, Tnp proximity), dS/dN codon divergence (60
-#            closed species), and Top-10 species pangenome Core vs. Accessory.
-#   - Fig 5: Uncapped cross-domain Tnp PCoA (with PERMANOVA + betadisper),
-#            normalized Top 12 shared Tnp prevalence + cross-domain identity +
-#            IQ-TREE 3 HGT support, and true intra-genomic pairwise Tnp identity
-#            across replicons in closed Natrinema gelatinilyticum (GCF_024266705)
-#            and Thermococcus bergensis (GCF_020386975).
-#   - Fig S1: TreeCluster phylogenetic dereplication sensitivity (t=0.05..0.30,
-#             closed-only, GTDB 1,048, Option 3 978).
+# 20_generate_revised_figures.R — Generación reproducible de todas las figuras
+# ==============================================================================
+# Clase / Visualización científica reproducible (ggplot2 + patchwork):
+#   Este script ensambla todas las figuras principales (Figuras 1 a 5) y la
+#   figura suplementaria (Figura S1) directamente a partir de las tablas TSV
+#   generadas por los scripts 01–18. Todo se exporta en doble formato listo
+#   para publicación: PNG de alta resolución (300 DPI) y PDF vectorial vía
+#   `cairo_pdf` (para conservar símbolos Unicode como β, λ, Δ y ≥ sin errores).
 #
-# Usage:
-#   Rscript 20_generate_revised_figures.R <work_dir> <fig_dir>
+# Qué construye cada figura y con qué criterios visuales/estadísticos:
+#   - Fig 1 (`Fig1_Proteome_PGLS_Sensitivity`):
+#       (a) Distribución del tamaño de proteoma (Halobacteria vs. resto) + dip test.
+#       (b) Escalamiento log10-log10 de copias en exceso (N-1) vs. tamaño de
+#           proteoma con rectas PGLS (Pagel's lambda) y outliers NB-GLMM
+#           (BH-FDR < 0.05) en 40%, 70% y 90%.
+#       (c) Curva de sensibilidad continua 30%–95% (PGLS R^2 y Pagel's lambda).
+#   - Fig 2 (`Fig2_Taxonomic_PI_Replicons`):
+#       (a) Residuales de Pearson del NB-GLMM por clase GTDB (regla de buena
+#           práctica: solo dibujamos boxplots cuando n >= 5 especies y mostramos
+#           explícitamente el tamaño de muestra `n=` en cada etiqueta).
+#       (b) Índice de Persistencia (90%/40%) con IC 95% bootstrap (1,000 réplicas),
+#           distinguiendo clases confiables (n >= 5) vs. descriptivas (n = 3–4).
+#       (c) Comparación pareada cromosoma vs. plásmido en los 182 genomas
+#           cerrados portadores de plásmidos (40%, 90% y transposasas).
+#   - Fig 3 (`Fig3_Functional_Enrichment_MGE_Ablation`):
+#       (a) Mapa de calor de enriquecimiento COG (`log2(OR)` + asteriscos BH-FDR)
+#           con MGE curados separados limpiamente de reguladores HTH y COG K/L.
+#       (b) Top dominios Pfam enriquecidos (FDR < 0.05; `fg_pct` mínimo 0.25–0.40%)
+#           con transposasas/IS consolidadas en una barra sin redundancia.
+#       (c) Prueba de ablación completa de MGE curados (Pfam + TnCentral) sobre
+#           los outliers NB-GLMM al 40% y 90% (círculo: total; triángulo: sin MGE).
+#   - Fig 4 (`Fig4_Xenologs_dS_Pangenomes`):
+#       (a) Firmas convergentes de xenología y cercanía a transposasas en
+#           proteínas no-transposasa (Capa 1 DIAMOND HGT + Capa 2 |ΔGC| y <=5 ORFs).
+#       (b) Divergencia sinónima dS (Nei-Gojobori, topada en 3.0 para visualización)
+#           entre pares 90% Tnp, 90% no-Tnp y 70–89% (n = 1,556 pares, 60 cerrados).
+#       (c) Partición del pangenoma accesorio (Shell+Cloud, <95% cepas) en las
+#           10 especies mejor muestreadas (304 genomas).
+#   - Fig 5 (`Fig5_Transposases_CrossDomain_IntraGenomic`):
+#       (a) PCoA Bray-Curtis de transposasas en Archaea (filos GTDB con n >= 5)
+#           anotado con PERMANOVA y betadisper intra-Archaea e inter-dominio.
+#       (b) Top 12 familias compartidas: identidad máxima directa Arc-vs-Bac,
+#           prevalencia normalizada y veredicto filogenético IQ-TREE 3 (UFBoot>=80%).
+#       (c–d) Identidad intragenómica al vecino más cercano a lo largo del genoma
+#             cerrado de *Natrinema gelatinilyticum* (cromosoma + 2 plásmidos) y
+#             *Thermococcus bergensis* T7324 (190 transposasas multicopia).
+#   - Fig S1 (`FigS1_TreeCluster_Dereplication_Sensitivity`):
+#       Pendientes PGLS (β ± IC 95%) y R^2 a través de los 8 regímenes de
+#       dereplicación (GTDB 1,048, Option 3 978, Cerrados 460 y TreeCluster
+#       t = 0.05 a 0.30).
+#
+# Archivos de entrada (Inputs en `<work_dir>`):
+#   - `master_archaea_metrics.tsv`
+#   - `stats_results/{pgls_scaling_summary,opt3_nb_outliers_all_vs_notnp,persistence_index_by_gtdb_class}.tsv`
+#   - `threshold_sensitivity/{sensitivity_30_95_pgls_summary,paralog_pairs_dS_dN_60species}.tsv`
+#   - `functional_enrichment/{enrichment_*_COG,enrichment_*_PFAM,opt3_full_pfam_mge_ablation_metrics}.tsv`
+#   - `hgt_results/layer1_summary_by_tier.tsv`
+#   - `pangenomes_top10/top10_species_pangenome_summary.tsv`
+#   - `tnp_crossdomain/{domain_tnp_counts_opt3Arc_vs_eggnog5Bac,tnp2086_crossdomain_normalized_summary}.tsv`
+#   - `tnp_shared_hgt_trees/{top12_shared_tnp_hgt_phylogeny_verdicts,top12_shared_tnp_crossdomain_identity}.tsv`
+#   - `tnp_pairwise/fig4cd_copies_{GCF_024266705_Natrinema_gelatinilyticum,GCF_020386975_Thermococcus_bergensis_T7324}.tsv`
+#
+# Archivos de salida (Outputs en `<fig_dir>`):
+#   - `Fig1_Proteome_PGLS_Sensitivity.{png,pdf}`
+#   - `Fig2_Taxonomic_PI_Replicons.{png,pdf}`
+#   - `Fig3_Functional_Enrichment_MGE_Ablation.{png,pdf}`
+#   - `Fig4_Xenologs_dS_Pangenomes.{png,pdf}`
+#   - `Fig5_Transposases_CrossDomain_IntraGenomic.{png,pdf}`
+#   - `FigS1_TreeCluster_Dereplication_Sensitivity.{png,pdf}`
+#
+# Uso:
+#   Rscript scripts/20_generate_revised_figures.R <work_dir> <fig_dir>
 # ==============================================================================
 
 suppressPackageStartupMessages({
@@ -41,7 +88,7 @@ work_dir <- if (length(args) >= 1) args[1] else "results"
 fig_dir  <- if (length(args) >= 2) args[2] else "figures"
 dir.create(fig_dir, recursive = TRUE, showWarnings = FALSE)
 
-# Colorblind-safe Okabe-Ito & Viridis-harmonized publication theme
+# Tema editorial armonizado con paleta segura para daltonismo (Okabe-Ito)
 theme_gbe <- function(base_size = 10) {
   theme_bw(base_size = base_size) +
     theme(

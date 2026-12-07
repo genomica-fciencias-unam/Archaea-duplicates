@@ -1,17 +1,51 @@
 #!/usr/bin/env python3
 """
-14_full_pfam_mge_ablation.py
-Uses the complete curated Pfam-MGE + TnCentral catalog
-(curated_mge_global40_reps.tsv) to recompute per-genome duplication counts
-and MGE fractions across all 978 Option 3 archaeal species, then tests
-definitively:
-  1) Exact fraction of intragenomic duplicates (40%, 70%, 90%) that are
-     curated MGEs (transposases + integrases + recombinases + phages).
-  2) Comparison between NB-GLMM FDR outliers vs non-outliers (Mann-Whitney U).
-  3) Outputs updated master table with full Pfam-MGE ablation counts for R.
+================================================================================
+14_full_pfam_mge_ablation.py — Ablación completa de MGE curados (Pfam + TnCentral)
+================================================================================
+Clase / Ruta B (¿Qué queda de los duplicados y outliers cuando quitamos TODOS
+los elementos móviles?):
+  En los scripts 01 y 02 ya hicimos una primera prueba quitando solo las
+  transposasas detectadas por búsqueda contra TnCentral (`14,570` proteínas).
+  Pero un crítico atento nos preguntaría enseguida: "¿y qué hay de las
+  integrasas, recombinasas, relaxasas, sistemas conjugativos y proteínas fágicas
+  que no están en TnCentral?"
 
-Usage:
-  python3 14_full_pfam_mge_ablation.py <isra_base> <work_dir>
+  Aquí hacemos la prueba de ablación definitiva usando el catálogo completo de
+  MGE curados por Pfam + COG X + TnCentral generado por el script 08
+  (`curated_mge_global40_reps.tsv`: 2,931 familias globales, que expanden a
+  57,037 proteínas en las 978 especies Option 3). Recalculamos genoma por genoma
+  cuántos duplicados (`N` y `N-1`) sobreviven al eliminar ese repertorio móvil
+  ampliado en 40%, 70% y 90% de identidad.
+
+Criterios de selección y decisiones metodológicas:
+  - Definición de proteína MGE curada (`mge_prots`): unión exacta de:
+      (a) todas las proteínas Option 3 pertenecientes a cualquiera de las
+          familias marcadas `is_mge_curated == TRUE` en `curated_mge_global40_reps.tsv`,
+      (b) todas las proteínas Option 3 con mejor hit en `TodoArchaea_vs_Tnps_BestHit.tsv`.
+  - Recálculo estricto por clúster intragenómico:
+      Si un clúster tenía tamaño `sz` y `nm` proteínas MGE, tras la ablación su
+      tamaño pasa a `sz_no = sz - nm`. Solo se cuenta como familia duplicada
+      no-MGE si `sz_no >= 2` (aportando `sz_no` al proteoma multicopia y
+      `sz_no - 1` copias en exceso).
+
+Archivos de entrada (Inputs):
+  - `<work_dir>/master_archaea_metrics.tsv` (lista de las 978 especies Option 3).
+  - `<work_dir>/functional_enrichment/curated_mge_global40_reps.tsv` (del script 08).
+  - `<isra_base>/MMseqs_Analysis/global/Archaea_global_id04_cluster.tsv`
+  - `<isra_base>/MMseqs_Analysis/resultados/Tnps/TodoArchaea_vs_Tnps_BestHit.tsv`
+  - `<isra_base>/MMseqs_Analysis/individual/id{40,70,90}/<GCF>_proteins_named_mmid{40,70,90}_cluster.tsv`
+
+Archivos de salida (Outputs):
+  - `<work_dir>/functional_enrichment/opt3_full_pfam_mge_ablation_metrics.tsv`
+      Una fila por especie (978 filas) con `total_proteome`, `mge_total`,
+      `nomge_proteome`, y para 40%/70%/90%: `ex`, `mc`, `mge_in_mc`,
+      `mge_frac_mc` (% del proteoma multicopia que es MGE curado), `nomge_ex`
+      y `nomge_mc` (usado directamente para re-ajustar NB-GLMM y graficar Fig. 3c).
+
+Uso:
+  python3 scripts/14_full_pfam_mge_ablation.py <isra_base> <work_dir>
+================================================================================
 """
 
 import csv
@@ -29,7 +63,9 @@ MGE_REPS   = os.path.join(WORK_DIR, "functional_enrichment/curated_mge_global40_
 TNP_BEST   = os.path.join(ISRA_BASE, "MMseqs_Analysis/resultados/Tnps/TodoArchaea_vs_Tnps_BestHit.tsv")
 OUT_TSV    = os.path.join(WORK_DIR, "functional_enrichment/opt3_full_pfam_mge_ablation_metrics.tsv")
 
-# 1. Load Option 3 species
+# ------------------------------------------------------------------------------
+# PASO 1: Cargar las 978 especies principales (Option 3)
+# ------------------------------------------------------------------------------
 opt3_rows = {}
 with open(MASTER_TSV) as f:
     for r in csv.DictReader(f, delimiter="\t"):
@@ -37,7 +73,9 @@ with open(MASTER_TSV) as f:
             opt3_rows[r["GCF_ID"]] = r
 opt3_set = set(opt3_rows.keys())
 
-# 2. Load curated Pfam-MGE global 40% cluster representatives
+# ------------------------------------------------------------------------------
+# PASO 2: Cargar los representantes globales al 40% anotados como MGE curados
+# ------------------------------------------------------------------------------
 mge_rep_set = set()
 with open(MGE_REPS) as f:
     for r in csv.DictReader(f, delimiter="\t"):
@@ -45,7 +83,10 @@ with open(MGE_REPS) as f:
             mge_rep_set.add(r["global_rep_id"])
 print(f"[1] Loaded {len(mge_rep_set)} curated Pfam-MGE global 40% cluster representatives")
 
-# 3. Map every Option 3 protein belonging to a curated MGE cluster (plus TnCentral hits)
+# ------------------------------------------------------------------------------
+# PASO 3: Expandir a nivel proteína (unión de miembros de clústeres MGE curados
+# en Archaea_global_id04_cluster.tsv + hits directos de TnCentral BestHit)
+# ------------------------------------------------------------------------------
 mge_prots = set()
 with open(GLOBAL_TSV) as f:
     for line in f:
@@ -60,7 +101,10 @@ with open(TNP_BEST) as f:
             mge_prots.add(pid)
 print(f"[2] Total curated MGE proteins across 978 Option 3 species: {len(mge_prots)}")
 
-# 4. Recompute per-genome intragenomic metrics WITH and WITHOUT curated MGEs
+# ------------------------------------------------------------------------------
+# PASO 4: Recalcular por genoma y por umbral (40/70/90%) los conteos multicopia
+# y en exceso CON y SIN el repertorio completo de MGE curados
+# ------------------------------------------------------------------------------
 out_rows = []
 for gcf in sorted(opt3_set):
     meta = opt3_rows[gcf]

@@ -1,21 +1,60 @@
 #!/usr/bin/env python3
 """
-18_species_pangenomes.py
-Point 3B: Complementary within-species pangenome analysis on the top 10
-well-sampled GTDB archaeal species (>=13 genomes each, 304 genomes total):
-  1) Quantifies within-species stability (median, IQR, CV) of intragenomic
-     duplication fraction (40%, 70%, 90%) across strains -> validates selecting
-     1 representative genome per species.
-  2) Builds a per-species pangenome via MMseqs2 (50% id, 70% bidirectional cov),
-     partitioning orthologous clusters into Core (>=95% strains), Shell (15-95%),
-     and Cloud (<15%).
-  3) Maps each protein's intragenomic duplication tier (single-copy, 40%-only,
-     70%-only, 90%, and transposase) onto Core / Shell / Cloud and runs
-     Fisher's exact tests showing whether 90% duplicates & transposases reside
-     predominantly in the accessory/cloud pangenome.
+================================================================================
+18_species_pangenomes.py — Pangenomas intra-especie (Top 10 especies, 304 genomas)
+================================================================================
+Clase / Ruta A (Validación intra-especie y partición Core vs. Accesorio):
+  En la Etapa 1 dereplicamos los 1,829 genomas a 1 representante por especie
+  GTDB para hacer estadística filogenética limpia. Aquí nos hacemos dos
+  preguntas complementarias usando precisamente las cepas múltiples que
+  quedaron dentro de las especies mejor muestreadas:
+    1. ¿Qué tan estable es la fracción de duplicados (40%, 70%, 90%) entre
+       distintas cepas de una misma especie? Si el coeficiente de variación (CV)
+       es bajo al 40%, confirmamos que elegir 1 representante captura bien la
+       arquitectura genómica de la especie; si es mayor al 90%, refleja
+       expansiones recientes específicas de cepa.
+    2. ¿Dónde viven los genes duplicados dentro del pangenoma de la especie:
+       en el genoma núcleo (Core) o en el genoma accesorio (Shell + Cloud)?
+       Si los duplicados recientes (>=90% no-transposasa) se concentran de
+       forma abrumadora en el genoma accesorio/nube, eso respalda que nacen por
+       dinámica móvil/HGT y sufren alto recambio poblacional.
 
-Usage:
-  python3 18_species_pangenomes.py <isra_base> <work_dir>
+Criterios de selección y decisiones metodológicas:
+  1. Selección de especies:
+     Se toman las 10 especies GTDB con mayor número de genomas en nuestra tabla
+     maestra (>= 13 cepas por especie; 304 genomas en total).
+  2. Construcción del pangenoma por especie:
+     `mmseqs easy-cluster --min-seq-id 0.50 -c 0.7 --cov-mode 0`
+     (50% de identidad y 70% de cobertura bidireccional para agrupar familias
+     de ortólogos intra-especie sin colapsar superfamilias lejanas).
+  3. Definición de compartimentos del pangenoma (por fracción de cepas `occ`):
+     - `Core`: presente en >= 95% de las cepas de la especie.
+     - `Shell`: presente en >= 15% y < 95% de las cepas.
+     - `Cloud`: presente en < 15% de las cepas.
+     El pangenoma accesorio es la unión `Shell + Cloud` (< 95% de las cepas).
+  4. Prueba estadística formal (Fisher exacto de una cola):
+     Para cada especie comparamos proteínas duplicadas al >=90% EXCLUYENDO
+     transposasas (`Dup90`) contra proteínas en copia única (`SingleCopy`),
+     probando enriquecimiento en el compartimento accesorio (`alternative="greater"`).
+     Excluir transposasas evita que el enriquecimiento sea trivialmente un
+     efecto de elementos IS.
+
+Archivos de entrada (Inputs):
+  - `<work_dir>/master_archaea_metrics.tsv` (para elegir el Top 10 y calcular CV).
+  - `<isra_base>/MMseqs_Analysis/resultados/Tnps/TodoArchaea_vs_Tnps_BestHit.tsv`
+  - `<isra_base>/MMseqs_Analysis/individual/id{40,70,90}/<GCF>_proteins_named_mmid{40,70,90}_cluster.tsv`
+  - `<isra_base>/Genomas_ref_Archaea/GenomasCompletos/prodigal_results/<GCF>_proteins_named.faa.gz`
+
+Archivos de salida (Outputs en `<work_dir>/pangenomes_top10/`):
+  - `top10_species_pangenome_summary.tsv`
+      Una fila por especie del Top 10 con: `n_strains`, mediana/DE/CV de
+      duplicación al 40% y 90%, tamaño de pangenoma (`core/shell/cloud_fams`),
+      % accesorio y % nube para cada categoría (`SingleCopy`, `Dup40_only`,
+      `Dup70_only`, `Dup90`, `Tnp`), y el Odds Ratio + p-valor de Fisher.
+
+Uso:
+  python3 scripts/18_species_pangenomes.py <isra_base> <work_dir>
+================================================================================
 """
 
 import csv
@@ -39,7 +78,9 @@ TNP_BEST   = os.path.join(ISRA_BASE, "MMseqs_Analysis/resultados/Tnps/TodoArchae
 OUT_DIR = os.path.join(WORK_DIR, "pangenomes_top10")
 os.makedirs(OUT_DIR, exist_ok=True)
 
-# 1. Find top 10 most-sampled GTDB species in our 1,812 GTDB-matched genomes
+# ------------------------------------------------------------------------------
+# PASO 1: Identificar las 10 especies GTDB con más genomas muestreados
+# ------------------------------------------------------------------------------
 sp_genomes = defaultdict(list)
 with open(MASTER_TSV) as f:
     for r in csv.DictReader(f, delimiter="\t"):
@@ -51,7 +92,8 @@ print(f"[1] Top 10 well-sampled GTDB species (total {sum(len(v) for _, v in top1
 for sp, lst in top10:
     print(f"    {sp:32s}: n={len(lst)} ({lst[0]['class']})")
 
-# Load Tnp proteins
+# Cargamos las transposasas presentes en los 304 genomas del Top 10 para
+# analizarlas como categoría aparte (sin contaminar Dup90 no-transposasa).
 top10_gcfs = {r["GCF_ID"] for _, lst in top10 for r in lst}
 tnp_prots = set()
 with open(TNP_BEST) as f:
@@ -60,19 +102,27 @@ with open(TNP_BEST) as f:
         if "_".join(pid.split("_")[:2]) in top10_gcfs:
             tnp_prots.add(pid)
 
+# ------------------------------------------------------------------------------
+# PASO 2: Para cada especie del Top 10:
+#   a) Calculamos dispersión (mediana, DE, CV) de la duplicación entre cepas.
+#   b) Asignamos a cada proteína su nivel más alto de duplicación intragenómica.
+#   c) Corremos MMseqs2 (50% id, 70% cov) sobre todas las cepas para armar el
+#      pangenoma y particionar en Core (>=95%), Shell (15-95%) y Cloud (<15%).
+#   d) Probamos enriquecimiento en Accesorio (Shell+Cloud) con Fisher exacto.
+# ------------------------------------------------------------------------------
 summary_rows = []
 for sp, lst in top10:
     n_strains = len(lst)
     gcfs = [r["GCF_ID"] for r in lst]
 
-    # Within-species stability of intragenomic duplication (N-1 %)
+    # Estabilidad intra-especie de la fracción de copias en exceso (N-1 %)
     p40 = [float(r["pct_ex40"]) for r in lst]
     p70 = [float(r["pct_ex70"]) for r in lst]
     p90 = [float(r["pct_ex90"]) for r in lst]
     cv40 = (statistics.stdev(p40) / statistics.mean(p40)) if statistics.mean(p40) > 0 else 0
     cv90 = (statistics.stdev(p90) / statistics.mean(p90)) if statistics.mean(p90) > 0 else 0
 
-    # Load per-protein intragenomic tier for these strains
+    # Mapa proteína -> estrato máximo intragenómico (0=copia única, 40, 70, 90)
     prot_tier = {}
     for gcf in gcfs:
         for tval, tstr in ((40, "40"), (70, "70"), (90, "90")):
@@ -90,7 +140,7 @@ for sp, lst in top10:
                     for m in mems:
                         prot_tier[m] = 0
 
-    # Build species pangenome via MMseqs2 (50% identity, 70% bidirectional coverage)
+    # Agrupamiento pangenómico por especie en carpeta temporal (se borra al terminar)
     with tempfile.TemporaryDirectory() as tmpd:
         all_faa = os.path.join(tmpd, "all.faa")
         with open(all_faa, "w") as out:
@@ -113,8 +163,8 @@ for sp, lst in top10:
                 rep, mem = line.rstrip("\n").split("\t")[:2]
                 pan_clusters[rep].append(mem)
 
-    # Partition pangenome clusters into Core (>=95% strains), Shell (15-95%), Cloud (<15%)
-    tier_comp = defaultdict(Counter)  # tier -> Counter({'Core', 'Shell', 'Cloud'})
+    # Partición del pangenoma: calculamos en qué fracción de cepas aparece cada familia
+    tier_comp = defaultdict(Counter)  # estrato -> Counter({'Core', 'Shell', 'Cloud'})
     pan_size = len(pan_clusters)
     n_core_cl = n_shell_cl = n_cloud_cl = 0
     for rep, mems in pan_clusters.items():
@@ -148,7 +198,8 @@ for sp, lst in top10:
         tot = sum(c.values())
         return round(100.0 * c["Cloud"] / tot, 2) if tot else 0.0
 
-    # Fisher test: Accessory (Shell+Cloud) enrichment in Dup90 (non-Tnp) vs SingleCopy
+    # Prueba de Fisher de una cola: ¿están los duplicados >=90% (sin Tnp)
+    # enriquecidos en el genoma accesorio (Shell+Cloud) respecto a copia única?
     sc_acc = tier_comp["SingleCopy"]["Shell"] + tier_comp["SingleCopy"]["Cloud"]
     sc_cor = tier_comp["SingleCopy"]["Core"]
     d90_acc = tier_comp["Dup90"]["Shell"] + tier_comp["Dup90"]["Cloud"]

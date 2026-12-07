@@ -1,8 +1,44 @@
 #!/usr/bin/env Rscript
-# 13_permanova_betadisper.R
-# Runs Bray-Curtis PCoA, PERMANOVA (adonis2, 999 permutations), and homogeneity
-# of multivariate dispersion (PERMDISP / betadisper + permutest) on the clean,
-# uncapped, dereplicated Option 3 Archaea vs. eggNOG v5 Bacteria Tnp matrix.
+# ==============================================================================
+# 13_permanova_betadisper.R — PCoA Bray-Curtis, PERMANOVA y PERMDISP (betadisper)
+# ==============================================================================
+# Clase / Ruta C (Estadística multivariada de comunidades de transposasas):
+#   Cuando queremos probar si los repertorios de transposasas difieren entre
+#   Archaea y Bacteria —o entre filos dentro de Archaea— el paquete `vegan` nos
+#   da una herramienta clásica de ecología de comunidades: PERMANOVA (`adonis2`).
+#   Pero ¡ojo con la trampa más común en ecología microbiana y genómica!:
+#   un p-valor significativo en PERMANOVA puede deberse a diferencias reales en
+#   la posición del centroide O a diferencias en la dispersión (varianza
+#   multivariada) entre grupos. Por eso SIEMPRE debemos acompañar `adonis2()`
+#   con una prueba de homogeneidad de dispersiones (`betadisper()` + `permutest()`)
+#   y reportar ambos estadísticos (R^2 de PERMANOVA y F de betadisper).
+#
+# Criterios de selección y decisiones metodológicas:
+#   1. Estandarización por abundancia relativa (`decostand(..., method = "total")`):
+#      Normaliza cada genoma a proporciones que suman 1 para que un genoma con
+#      200 transposasas no domine la distancia por puro volumen absoluto frente
+#      a uno con 5 transposasas.
+#   2. Disimilitud de Bray-Curtis (`vegdist(..., method = "bray")`) y PCoA
+#      (`cmdscale(..., k = 2, eig = TRUE)`): la varianza explicada de los ejes
+#      PCoA1/PCoA2 se calcula sobre la suma de eigenvalores positivos.
+#   3. Comparación 1 (Inter-dominio): todos los genomas portadores de >= 1
+#      transposasa (Archaea Option 3 vs. Bacteria eggNOG v5), 999 permutaciones.
+#   4. Comparación 2 (Intra-Archaea por filo GTDB): se retienen únicamente filos
+#      con `n >= 5` genomas portadores de transposasas (para que las pruebas de
+#      centroide y dispersión sean estadísticamente estables) y se eliminan
+#      familias con suma 0 en ese subconjunto.
+#
+# Archivos de entrada (Inputs):
+#   - `<mat_file>`: `domain_tnp_counts_opt3Arc_vs_eggnog5Bac.tsv` (del script 12).
+#
+# Archivos de salida (Outputs en `<out_dir>`):
+#   - `permanova_betadisper_summary.tsv`: tabla resumen con número de genomas,
+#     `permanova_R2`, `permanova_F`, `permanova_p`, `betadisper_F`,
+#     `betadisper_p` y % de varianza explicada de PCoA1/PCoA2.
+#
+# Uso:
+#   Rscript scripts/13_permanova_betadisper.R <matriz_conteos.tsv> <out_dir>
+# ==============================================================================
 
 suppressPackageStartupMessages({
   library(tidyverse)
@@ -19,7 +55,10 @@ meta <- df %>% dplyr::select(Genome_ID, Domain, Phylum)
 mat  <- df %>% dplyr::select(-Genome_ID, -Domain, -Phylum) %>% as.matrix()
 rownames(mat) <- meta$Genome_ID
 
-# 1. Domain comparison: Archaea vs Bacteria (relative abundances)
+# ------------------------------------------------------------------------------
+# PASO 1: Comparación inter-dominio (Archaea vs. Bacteria) sobre perfiles de
+# abundancia relativa con Bray-Curtis, PCoA, PERMANOVA y betadisper (999 perm.)
+# ------------------------------------------------------------------------------
 rel_mat <- decostand(mat, method = "total")
 cat("Total genomes with >=1 Tnp:", nrow(rel_mat),
     "| Archaea:", sum(meta$Domain == "Archaea"),
@@ -42,7 +81,9 @@ cat("\n=== PERMDISP (betadisper): Archaea vs Bacteria ===\n")
 print(disp_test_dom)
 cat("Mean distance to centroid:", paste(names(disp_dom$group.distances), round(disp_dom$group.distances, 4), sep = "=", collapse = ", "), "\n")
 
-# 2. Within-Archaea phylum comparison (for phyla with >= 5 genomes with >=1 Tnp)
+# ------------------------------------------------------------------------------
+# PASO 2: Comparación intra-Archaea por filo GTDB (solo filos con n >= 5 genomas)
+# ------------------------------------------------------------------------------
 arc_idx <- which(meta$Domain == "Archaea")
 meta_arc <- meta[arc_idx, ]
 phy_counts <- table(meta_arc$Phylum)
@@ -62,7 +103,9 @@ print(perm_phy)
 cat("\n=== PERMDISP (betadisper): Within Archaea by GTDB Phylum ===\n")
 print(disp_test_phy)
 
-# Save summary table
+# ------------------------------------------------------------------------------
+# PASO 3: Exportar tabla resumen con todos los estadísticos multivariados
+# ------------------------------------------------------------------------------
 res_tbl <- tibble(
   comparison = c("Domain_Archaea_vs_Bacteria", "Archaea_GTDB_Phyla_n5plus"),
   n_genomes = c(nrow(meta), nrow(meta_ak)),

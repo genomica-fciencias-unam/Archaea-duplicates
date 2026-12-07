@@ -1,12 +1,41 @@
 #!/usr/bin/env python3
 """
-21_generate_workflow_figure.py
-Generates Figure 1 (Methodological Workflow & Comparative Genomics Framework)
-as a publication-grade vector SVG, then converts to 300 DPI PNG and vector PDF
-via Inkscape (if available).
+================================================================================
+21_generate_workflow_figure.py — Diagrama vectorial del flujo metodológico
+================================================================================
+Clase / Documentación visual reproducible del pipeline:
+  En lugar de dibujar diagramas a mano en PowerPoint (que se desactualizan cada
+  vez que ajustamos un filtro o un tamaño de muestra), aquí generamos el
+  diagrama metodológico completo de forma 100% programática como SVG vectorial
+  puro en Python, y lo convertimos automáticamente a PNG (300 DPI) y PDF
+  vectorial con Inkscape si está disponible en el sistema.
 
-Usage:
-    python3 scripts/21_generate_workflow_figure.py [output_dir]
+  El diagrama muestra con claridad la regla arquitectónica fundamental de todo
+  el proyecto:
+    - **Etapa 1**: curación de 1,829 ensamblajes RefSeq, predicción Prodigal +
+      `header_fasta.pl`, mapeo GTDB v232, dereplicación a 978 especies Option 3
+      y sensibilidad TreeCluster.
+    - **Ruta A (izquierda)**: auto-agrupamiento individual por genoma (MMseqs2
+      40%/70%/90% y barrido 30%–95%) -> cero fuga de ortología intergenómica ->
+      modelos PGLS, NB-GLMM, PI y cromosoma vs. plásmido.
+    - **Ruta B (centro)**: agrupamiento global al 40% usado EXCLUSIVAMENTE para
+      anotación funcional (eggNOG-mapper), ablación curada de MGE y las capas
+      de parálogos vs. xenólogos + dS + pangenomas.
+    - **Ruta C (derecha)**: búsqueda sin tope (`--max-target-seqs 0`) de las
+      2,086 familias de transposasas contra eggNOG v5, PCoA/PERMANOVA/betadisper,
+      árboles ML inter-dominio y pares intragenómicos.
+
+Archivos de entrada (Inputs):
+  - Ninguno (todos los parámetros y coordenadas del diagrama son autocontenidos).
+
+Archivos de salida (Outputs en `[output_dir]`, por defecto `docs/`):
+  - `Workflow_Methodological.svg` (vectorial editable, 1440 x 926 px).
+  - `Workflow_Methodological.png` (300 DPI, si Inkscape está instalado).
+  - `Workflow_Methodological.pdf` (vectorial listo para imprenta, si Inkscape está).
+
+Uso:
+  python3 scripts/21_generate_workflow_figure.py [output_dir]
+================================================================================
 """
 
 import shutil
@@ -21,6 +50,10 @@ OUT_DIR.mkdir(parents=True, exist_ok=True)
 W, H = 1440, 926
 
 
+# ------------------------------------------------------------------------------
+# Primitivas gráficas SVG: tarjetas con sombra suave (`box`), flechas rectas
+# (`arrow`) y conectores poligonales (`poly_arrow`) para enlazar las 3 rutas.
+# ------------------------------------------------------------------------------
 def box(x, y, w, h, fill, stroke, header=None, header_fill=None, lines=None, rx=10,
         stroke_w=2.0, header_h=30, font_size=12.5, line_h=17.5):
     parts = []
@@ -83,6 +116,10 @@ def poly_arrow(points, color="#334155", width=2.2, dashed=False, marker="arrow-d
     )
 
 
+# ------------------------------------------------------------------------------
+# Ensamblaje completo del lienzo SVG (Etapa 1 + Rutas A, B y C + franja de
+# salvaguarda anti-inflación) y exportación a SVG / PNG / PDF vía Inkscape.
+# ------------------------------------------------------------------------------
 def build_svg():
     elems = []
 
