@@ -87,7 +87,10 @@ with open(MASTER_TSV) as f:
         if r["species"] and r["species"] != "":
             sp_genomes[r["species"]].append(r)
 
-top10 = sorted(sp_genomes.items(), key=lambda kv: -len(kv[1]))[:10]
+multistrain_species = [(sp, rows) for sp, rows in sp_genomes.items() if len(rows) >= 2]
+top10 = sorted(multistrain_species, key=lambda kv: -len(kv[1]))[:10]
+if not top10:
+    sys.exit("Pangenome analysis requires at least one species with two or more strains.")
 print(f"[1] Top 10 well-sampled GTDB species (total {sum(len(v) for _, v in top10)} genomes):")
 for sp, lst in top10:
     print(f"    {sp:32s}: n={len(lst)} ({lst[0]['class']})")
@@ -146,16 +149,15 @@ for sp, lst in top10:
         with open(all_faa, "w") as out:
             for gcf in gcfs:
                 faa_gz = os.path.join(PRODIGAL, f"{gcf}_proteins_named.faa.gz")
-                if os.path.exists(faa_gz):
-                    with gzip.open(faa_gz, "rt") as fin:
-                        out.write(fin.read())
+                with gzip.open(faa_gz, "rt") as fin:
+                    out.write(fin.read())
         pref = os.path.join(tmpd, "pan")
         subtmp = os.path.join(tmpd, "mmtmp")
         os.makedirs(subtmp, exist_ok=True)
         subprocess.run([
             "mmseqs", "easy-cluster", all_faa, pref, subtmp,
             "--min-seq-id", "0.50", "-c", "0.7", "--cov-mode", "0", "--threads", "4"
-        ], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=True)
+        ], stdout=subprocess.DEVNULL, check=True)
 
         pan_clusters = defaultdict(list)
         with open(pref + "_cluster.tsv") as f:
@@ -166,6 +168,8 @@ for sp, lst in top10:
     # Partición del pangenoma: calculamos en qué fracción de cepas aparece cada familia
     tier_comp = defaultdict(Counter)  # estrato -> Counter({'Core', 'Shell', 'Cloud'})
     pan_size = len(pan_clusters)
+    if not pan_size:
+        raise ValueError(f"MMseqs2 returned no pangenome clusters for {sp}")
     n_core_cl = n_shell_cl = n_cloud_cl = 0
     for rep, mems in pan_clusters.items():
         occ = len({"_".join(m.split("_")[:2]) for m in mems}) / n_strains

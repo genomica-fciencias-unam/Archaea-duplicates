@@ -70,7 +70,11 @@ sed -n "${START_LINE},${END_LINE}p" "$MANIFEST" | tr -d '\r' | while IFS=$'\t' r
     if [[ ! -s "$TRIM" ]]; then
         cp "$ALN" "$TRIM"
     fi
-    iqtree -s "$TRIM" -m LG+G -B 1000 -T 2 --prefix "${OUT_DIR}/${PREFIX}" --quiet -redo || true
+    iqtree -s "$TRIM" -m LG+G -B 1000 -T 2 --prefix "${OUT_DIR}/${PREFIX}" --quiet -redo
+    if [[ ! -s "$TREEFILE" ]]; then
+        echo "IQ-TREE did not produce $TREEFILE" >&2
+        exit 1
+    fi
     rm -f "$ALN" "${OUT_DIR}/${PREFIX}.bionj" "${OUT_DIR}/${PREFIX}.ckp.gz" "${OUT_DIR}/${PREFIX}.mldist" "${OUT_DIR}/${PREFIX}.splits.nex"
     echo "  Done $PREFIX (n=${n_prots})"
 done

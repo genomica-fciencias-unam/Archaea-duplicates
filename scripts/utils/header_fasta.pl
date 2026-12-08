@@ -45,6 +45,7 @@
 # ==============================================================================
 
 # Leemos el prefijo y el nombre del archivo FASTA desde los argumentos de consola
+@ARGV == 2 or die "Usage: $0 <prefix> <input.fasta>\n";
 my $prefix = $ARGV[0]; chomp $prefix;
 my $f =  1;
 
@@ -52,8 +53,8 @@ my $fasta_file = $ARGV [1]; chomp $fasta_file;
 
 # Abrimos el archivo de entrada y creamos el archivo de salida <fasta>.numbered.fas
 my $fh;
-open($fh, $fasta_file) or die "can't open $fasta_file: $!\n";
-open(OUT, ">$fasta_file.numbered.fas") || die "can't open $fasta_file.numbered.fas\n";
+open($fh, '<', $fasta_file) or die "can't open $fasta_file: $!\n";
+open(OUT, '>', "$fasta_file.numbered.fas") || die "can't open $fasta_file.numbered.fas\n";
 
 # Recorremos secuencia por secuencia (streaming) para no cargar archivos grandes en RAM
 my %sequence_data;
@@ -94,13 +95,13 @@ sub read_fasta_sequence {
      	}         	 
   	}    	 
   	else {    
-     	s/\s+//;  # eliminamos espacios en blanco accidentales
+        s/\s+//g;  # eliminamos espacios en blanco accidentales
      	s/\n\n/\n/;
      	$seq_info->{seq} .= $_;
   	}    	 
    }    
 
-   if ($file_not_empty) {
+   if ($file_not_empty && defined $seq_info->{header}) {
   	return $seq_info;
    }    
    else {

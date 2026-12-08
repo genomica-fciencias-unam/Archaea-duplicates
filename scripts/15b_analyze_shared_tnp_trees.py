@@ -77,7 +77,11 @@ def parse_sup(lbl):
 # sin asumir enraizamiento y asignar el veredicto filogenético de HGT
 # ------------------------------------------------------------------------------
 rows = []
-for tf in sorted(glob.glob(os.path.join(TREE_DIR, "*.treefile"))):
+tree_files = sorted(glob.glob(os.path.join(TREE_DIR, "*.treefile")))
+if not tree_files:
+    sys.exit(f"No IQ-TREE outputs found in {TREE_DIR}")
+
+for tf in tree_files:
     tnp_id = os.path.basename(tf).replace(".treefile", "")
     t = treeswift.read_tree_newick(tf)
     # Evaluamos ambos lados de cada bipartición interna (robusto a árboles sin raíz)
@@ -113,8 +117,10 @@ for tf in sorted(glob.glob(os.path.join(TREE_DIR, "*.treefile"))):
             if nb <= na and rb > 0 and na >= 2:
                 bac_in_arc_events += 1
 
-    im = id_map.get(tnp_id, {})
-    max_id = float(im.get("max_cross_domain_pident", 0))
+    if tnp_id not in id_map:
+        raise ValueError(f"No cross-domain identity summary for tree {tf}")
+    im = id_map[tnp_id]
+    max_id = float(im["max_cross_domain_pident"])
     if domain_monophyletic and max_id < 65:
         verdict = "Domain_Segregated_Ancient_Homology"
     elif max_id >= 70 or (not domain_monophyletic and mixed_clades_80 >= 2):
@@ -131,7 +137,7 @@ for tf in sorted(glob.glob(os.path.join(TREE_DIR, "*.treefile"))):
         "supported_mixed_clades_ufboot80": mixed_clades_80,
         "verdict": verdict
     })
-    print(f"  {tnp_id:10s} | Arc={tot_arc:2d}, Bac={tot_bac:2d} | max_id={max_id:5.1f}% (>=70%:{im.get('n_arc_prots_ge70_to_bac',0):3s}) | mono_domains={str(domain_monophyletic):5s} | mixed_UFBoot80={mixed_clades_80:2d} | {verdict}")
+    print(f"  {tnp_id:10s} | Arc={tot_arc:2d}, Bac={tot_bac:2d} | max_id={max_id:5.1f}% (>=70%:{im['n_arc_prots_ge70_to_bac']:>3s}) | mono_domains={str(domain_monophyletic):5s} | mixed_UFBoot80={mixed_clades_80:2d} | {verdict}")
 
 out_tsv = os.path.join(BASE_DIR, "top12_shared_tnp_hgt_phylogeny_verdicts.tsv")
 if rows:

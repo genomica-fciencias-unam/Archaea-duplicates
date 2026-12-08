@@ -503,98 +503,102 @@ cat("\n--- Generating Figure 5 ---\n")
 
 # Panel 5a: Within-Archaea GTDB Phylum PCoA (clean, fast on 804 Archaea; annotated with Domain PERMANOVA+betadisper)
 tnp_mat_file <- file.path(work_dir, "tnp_crossdomain/domain_tnp_counts_opt3Arc_vs_eggnog5Bac.tsv")
-tnp_df <- read_tsv(tnp_mat_file, show_col_types = FALSE)
-arc_tnp_df <- tnp_df %>% filter(Domain == "Archaea")
-phy_cnt <- table(arc_tnp_df$Phylum)
-keep_phy <- names(phy_cnt[phy_cnt >= 5])
-arc_tnp_df <- arc_tnp_df %>% filter(Phylum %in% keep_phy)
-mat_a <- arc_tnp_df %>% select(-Genome_ID, -Domain, -Phylum) %>% as.matrix()
-mat_a <- mat_a[, colSums(mat_a) > 0, drop = FALSE]
-rel_a <- decostand(mat_a, method = "total")
-bray_a <- vegdist(rel_a, method = "bray")
-pcoa_a <- cmdscale(bray_a, k = 2, eig = TRUE)
-pos_e  <- pcoa_a$eig[pcoa_a$eig > 0]
-ve_a   <- round(100 * pcoa_a$eig[1:2] / sum(pos_e), 2)
+if (file.exists(tnp_mat_file)) {
+  tnp_df <- read_tsv(tnp_mat_file, show_col_types = FALSE)
+  arc_tnp_df <- tnp_df %>% filter(Domain == "Archaea")
+  phy_cnt <- table(arc_tnp_df$Phylum)
+  keep_phy <- names(phy_cnt[phy_cnt >= 5])
+  arc_tnp_df <- arc_tnp_df %>% filter(Phylum %in% keep_phy)
+  mat_a <- arc_tnp_df %>% select(-Genome_ID, -Domain, -Phylum) %>% as.matrix()
+  mat_a <- mat_a[, colSums(mat_a) > 0, drop = FALSE]
+  rel_a <- decostand(mat_a, method = "total")
+  bray_a <- vegdist(rel_a, method = "bray")
+  pcoa_a <- cmdscale(bray_a, k = 2, eig = TRUE)
+  pos_e  <- pcoa_a$eig[pcoa_a$eig > 0]
+  ve_a   <- round(100 * pcoa_a$eig[1:2] / sum(pos_e), 2)
 
-pcoa_a_df <- tibble(
-  PCoA1 = pcoa_a$points[, 1], PCoA2 = pcoa_a$points[, 2],
-  Phylum = clean_tax(arc_tnp_df$Phylum)
-)
-
-p5a <- ggplot(pcoa_a_df, aes(x = PCoA1, y = PCoA2, color = Phylum)) +
-  geom_point(alpha = 0.6, size = 1.4) +
-  stat_ellipse(level = 0.80, linewidth = 0.6) +
-  scale_color_manual(values = phylum_pal) +
-  annotate("text", x = Inf, y = Inf, hjust = 1.04, vjust = 1.15, size = 2.6, color = "grey15",
-           label = "Within Archaea (n=804): PERMANOVA R\u00b2=0.103, P=0.001\nbetadisper F=42.9, P=0.001\nDomain (805 Arc vs 3,949 Bac): R\u00b2=0.0185, betadisper F=699.6") +
-  labs(title = "a. Archaeal transposase Bray-Curtis PCoA (GTDB phyla)",
-       x = sprintf("PCoA1 (%.2f%%)", ve_a[1]), y = sprintf("PCoA2 (%.2f%%)", ve_a[2]), color = "GTDB Phylum") +
-  theme_gbe(8.8) +
-  theme(legend.position = "bottom", legend.text = element_text(size = 7.5))
-
-# Panel 5b: Top 12 Shared Tnp Families: Normalized Prevalence + Max Cross-Domain Identity + IQ-TREE 3 Verdict
-tnp_norm <- read_tsv(file.path(work_dir, "tnp_crossdomain/tnp2086_crossdomain_normalized_summary.tsv"), show_col_types = FALSE)
-tnp_hgt  <- read_tsv(file.path(work_dir, "tnp_shared_hgt_trees/top12_shared_tnp_hgt_phylogeny_verdicts.tsv"), show_col_types = FALSE)
-tnp12_id <- read_tsv(file.path(work_dir, "tnp_shared_hgt_trees/top12_shared_tnp_crossdomain_identity.tsv"), show_col_types = FALSE)
-
-p5b_df <- tnp12_id %>%
-  left_join(tnp_norm %>% select(tnp_id, archaea_pct, bacteria_pct, log2_or_A_vs_B), by = "tnp_id") %>%
-  left_join(tnp_hgt %>% select(tnp_id, supported_mixed_clades_ufboot80, verdict), by = "tnp_id") %>%
-  mutate(
-    verdict_lbl = ifelse(coalesce(verdict, "") == "Interdomain_HGT_Supported", "Inter-domain HGT (IQ-TREE UFBoot ≥ 80%)", "Divergent / ancient homology"),
-    tnp_lbl = sprintf("%s (A:%.1f%% B:%.1f%%)", tnp_id, archaea_pct, bacteria_pct)
+  pcoa_a_df <- tibble(
+    PCoA1 = pcoa_a$points[, 1], PCoA2 = pcoa_a$points[, 2],
+    Phylum = clean_tax(arc_tnp_df$Phylum)
   )
 
-p5b <- ggplot(p5b_df, aes(x = max_cross_domain_pident, y = reorder(tnp_lbl, max_cross_domain_pident), fill = verdict_lbl)) +
-  geom_col(width = 0.68, alpha = 0.9) +
-  geom_vline(xintercept = 70, linetype = "dashed", color = "grey35", linewidth = 0.5) +
-  geom_text(aes(label = sprintf("%.1f%% (%d mixed)", max_cross_domain_pident, coalesce(supported_mixed_clades_ufboot80, 0L))),
-            hjust = -0.06, size = 2.55, color = "grey15") +
-  scale_fill_manual(values = c("Inter-domain HGT (IQ-TREE UFBoot ≥ 80%)" = "#D55E00", "Divergent / ancient homology" = "#56B4E9")) +
-  scale_x_continuous(limits = c(0, 102)) +
-  labs(title = "b. Top 12 shared Tnp families: max Archaea-Bacteria identity & ML tree support",
-       x = "Maximum Archaea-vs-Bacteria amino-acid identity (%)", y = NULL, fill = NULL) +
-  theme_gbe(8.8) +
-  theme(legend.position = "bottom", axis.text.y = element_text(size = 7.8))
+  p5a <- ggplot(pcoa_a_df, aes(x = PCoA1, y = PCoA2, color = Phylum)) +
+    geom_point(alpha = 0.6, size = 1.4) +
+    stat_ellipse(level = 0.80, linewidth = 0.6) +
+    scale_color_manual(values = phylum_pal) +
+    annotate("text", x = Inf, y = Inf, hjust = 1.04, vjust = 1.15, size = 2.6, color = "grey15",
+             label = "Within Archaea (n=804): PERMANOVA R\u00b2=0.103, P=0.001\nbetadisper F=42.9, P=0.001\nDomain (805 Arc vs 3,949 Bac): R\u00b2=0.0185, betadisper F=699.6") +
+    labs(title = "a. Archaeal transposase Bray-Curtis PCoA (GTDB phyla)",
+         x = sprintf("PCoA1 (%.2f%%)", ve_a[1]), y = sprintf("PCoA2 (%.2f%%)", ve_a[2]), color = "GTDB Phylum") +
+    theme_gbe(8.8) +
+    theme(legend.position = "bottom", legend.text = element_text(size = 7.5))
 
-# Panel 5c & 5d: True INTRA-GENOMIC pairwise identity across replicons in closed N. gelatinilyticum & T. bergensis
-plot_genome_tnp <- function(tsv_path, title_str, top_k = 7) {
-  df <- read_tsv(tsv_path, show_col_types = FALSE)
-  top_fams <- df %>% distinct(Tnp_Family, Family_Size) %>% slice_max(Family_Size, n = top_k, with_ties = FALSE) %>% pull(Tnp_Family)
-  df <- df %>%
+  # Panel 5b: Top 12 Shared Tnp Families: Normalized Prevalence + Max Cross-Domain Identity + IQ-TREE 3 Verdict
+  tnp_norm <- read_tsv(file.path(work_dir, "tnp_crossdomain/tnp2086_crossdomain_normalized_summary.tsv"), show_col_types = FALSE)
+  tnp_hgt  <- read_tsv(file.path(work_dir, "tnp_shared_hgt_trees/top12_shared_tnp_hgt_phylogeny_verdicts.tsv"), show_col_types = FALSE)
+  tnp12_id <- read_tsv(file.path(work_dir, "tnp_shared_hgt_trees/top12_shared_tnp_crossdomain_identity.tsv"), show_col_types = FALSE)
+
+  p5b_df <- tnp12_id %>%
+    left_join(tnp_norm %>% select(tnp_id, archaea_pct, bacteria_pct, log2_or_A_vs_B), by = "tnp_id") %>%
+    left_join(tnp_hgt %>% select(tnp_id, supported_mixed_clades_ufboot80, verdict), by = "tnp_id") %>%
     mutate(
-      Fam_grp = ifelse(Tnp_Family %in% top_fams, sprintf("%s (n=%d)", Tnp_Family, Family_Size), "Other multicopy Tnps"),
-      Replicon_Type = str_to_title(Replicon_Type)
+      verdict_lbl = ifelse(coalesce(verdict, "") == "Interdomain_HGT_Supported", "Inter-domain HGT (IQ-TREE UFBoot ≥ 80%)", "Divergent / ancient homology"),
+      tnp_lbl = sprintf("%s (A:%.1f%% B:%.1f%%)", tnp_id, archaea_pct, bacteria_pct)
     )
-  chr_end <- df$Chr_End_Mb[1]
-  has_pls <- any(df$Replicon_Type == "Plasmid")
-  p <- ggplot(df, aes(x = Cum_Pos_Mb, y = Nearest_Intra_Pident, color = Fam_grp, shape = Replicon_Type)) +
-    geom_point(size = 2.0, alpha = 0.85) +
-    scale_y_continuous(limits = c(40, 102)) +
-    labs(title = title_str,
-         x = "Cumulative genomic position (Mb)", y = "Intra-genomic nearest-copy identity (%)",
-         color = "Transposase family", shape = "Replicon") +
-    theme_gbe(8.6) +
-    theme(legend.position = "right", legend.text = element_text(size = 7.4))
-  if (has_pls) {
-    p <- p + geom_vline(xintercept = chr_end, linetype = "dashed", color = "grey25", linewidth = 0.6) +
-      annotate("text", x = chr_end * 0.5, y = 43, label = "Chromosome", size = 2.6, fontface = "bold", color = "grey30") +
-      annotate("text", x = chr_end + (max(df$Cum_Pos_Mb) - chr_end) * 0.5, y = 43, label = "Plasmids", size = 2.6, fontface = "bold", color = "#D55E00")
+
+  p5b <- ggplot(p5b_df, aes(x = max_cross_domain_pident, y = reorder(tnp_lbl, max_cross_domain_pident), fill = verdict_lbl)) +
+    geom_col(width = 0.68, alpha = 0.9) +
+    geom_vline(xintercept = 70, linetype = "dashed", color = "grey35", linewidth = 0.5) +
+    geom_text(aes(label = sprintf("%.1f%% (%d mixed)", max_cross_domain_pident, coalesce(supported_mixed_clades_ufboot80, 0L))),
+              hjust = -0.06, size = 2.55, color = "grey15") +
+    scale_fill_manual(values = c("Inter-domain HGT (IQ-TREE UFBoot ≥ 80%)" = "#D55E00", "Divergent / ancient homology" = "#56B4E9")) +
+    scale_x_continuous(limits = c(0, 102)) +
+    labs(title = "b. Top 12 shared Tnp families: max Archaea-Bacteria identity & ML tree support",
+         x = "Maximum Archaea-vs-Bacteria amino-acid identity (%)", y = NULL, fill = NULL) +
+    theme_gbe(8.8) +
+    theme(legend.position = "bottom", axis.text.y = element_text(size = 7.8))
+
+  # Panel 5c & 5d: True INTRA-GENOMIC pairwise identity across replicons in closed N. gelatinilyticum & T. bergensis
+  plot_genome_tnp <- function(tsv_path, title_str, top_k = 7) {
+    df <- read_tsv(tsv_path, show_col_types = FALSE)
+    top_fams <- df %>% distinct(Tnp_Family, Family_Size) %>% slice_max(Family_Size, n = top_k, with_ties = FALSE) %>% pull(Tnp_Family)
+    df <- df %>%
+      mutate(
+        Fam_grp = ifelse(Tnp_Family %in% top_fams, sprintf("%s (n=%d)", Tnp_Family, Family_Size), "Other multicopy Tnps"),
+        Replicon_Type = str_to_title(Replicon_Type)
+      )
+    chr_end <- df$Chr_End_Mb[1]
+    has_pls <- any(df$Replicon_Type == "Plasmid")
+    p <- ggplot(df, aes(x = Cum_Pos_Mb, y = Nearest_Intra_Pident, color = Fam_grp, shape = Replicon_Type)) +
+      geom_point(size = 2.0, alpha = 0.85) +
+      scale_y_continuous(limits = c(40, 102)) +
+      labs(title = title_str,
+           x = "Cumulative genomic position (Mb)", y = "Intra-genomic nearest-copy identity (%)",
+           color = "Transposase family", shape = "Replicon") +
+      theme_gbe(8.6) +
+      theme(legend.position = "right", legend.text = element_text(size = 7.4))
+    if (has_pls) {
+      p <- p + geom_vline(xintercept = chr_end, linetype = "dashed", color = "grey25", linewidth = 0.6) +
+        annotate("text", x = chr_end * 0.5, y = 43, label = "Chromosome", size = 2.6, fontface = "bold", color = "grey30") +
+        annotate("text", x = chr_end + (max(df$Cum_Pos_Mb) - chr_end) * 0.5, y = 43, label = "Plasmids", size = 2.6, fontface = "bold", color = "#D55E00")
+    }
+    p
   }
-  p
+
+  p5c <- plot_genome_tnp(
+    file.path(work_dir, "tnp_pairwise/fig4cd_copies_GCF_024266705_Natrinema_gelatinilyticum.tsv"),
+    "c. Natrinema gelatinilyticum (closed: chr + 2 plasmids)"
+  )
+  p5d <- plot_genome_tnp(
+    file.path(work_dir, "tnp_pairwise/fig4cd_copies_GCF_020386975_Thermococcus_bergensis_T7324.tsv"),
+    "d. Thermococcus bergensis T7324 (190 multicopy Tnps)"
+  )
+
+  fig5 <- (p5a | p5b) / (p5c | p5d) + plot_layout(heights = c(1.05, 1))
+  save_fig(fig5, "Fig5_Transposases_CrossDomain_IntraGenomic", 13.0, 9.6)
+} else {
+  warning("Skipping Figure 5. Required matrix is missing: ", tnp_mat_file, call. = FALSE)
 }
-
-p5c <- plot_genome_tnp(
-  file.path(work_dir, "tnp_pairwise/fig4cd_copies_GCF_024266705_Natrinema_gelatinilyticum.tsv"),
-  "c. Natrinema gelatinilyticum (closed: chr + 2 plasmids)"
-)
-p5d <- plot_genome_tnp(
-  file.path(work_dir, "tnp_pairwise/fig4cd_copies_GCF_020386975_Thermococcus_bergensis_T7324.tsv"),
-  "d. Thermococcus bergensis T7324 (190 multicopy Tnps)"
-)
-
-fig5 <- (p5a | p5b) / (p5c | p5d) + plot_layout(heights = c(1.05, 1))
-save_fig(fig5, "Fig5_Transposases_CrossDomain_IntraGenomic", 13.0, 9.6)
 
 # ==============================================================================
 # FIGURE S1: TreeCluster & Dataset Dereplication Sensitivity (PGLS Slope & R^2)
@@ -644,4 +648,4 @@ ps1b <- ggplot(s1_df, aes(x = pgls_r2, y = ds_lbl, fill = threshold)) +
 figS1 <- (ps1a | ps1b) + plot_layout(guides = "collect") & theme(legend.position = "bottom")
 save_fig(figS1, "FigS1_TreeCluster_Dereplication_Sensitivity", 11.2, 5.6)
 
-cat("\nALL REVISED FIGURES GENERATED SUCCESSFULLY.\n")
+cat("\nFIGURE GENERATION COMPLETE.\n")

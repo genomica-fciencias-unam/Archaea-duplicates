@@ -167,9 +167,9 @@ def calc_ng86(cds1, cds2, prot1, prot2, aligner, syn_sites, codon_diff):
         if ch1 != "-" and ch2 != "-":
             c1 = cds1[3 * i1: 3 * i1 + 3].upper()
             c2 = cds2[3 * i2: 3 * i2 + 3].upper()
-            if ch1 == ch2:
-                n_aa_match += 1
-            if len(c1) == 3 and len(c2) == 3 and c1 in CODON_TABLE and c2 in CODON_TABLE:
+            if c1 in CODON_TABLE and c2 in CODON_TABLE:
+                if ch1 == ch2:
+                    n_aa_match += 1
                 S += 0.5 * (syn_sites[c1] + syn_sites[c2])
                 N += 3.0 - 0.5 * (syn_sites[c1] + syn_sites[c2])
                 sd, nd = codon_diff(c1, c2)
@@ -226,8 +226,6 @@ def run_sensitivity_task(args):
     with tempfile.TemporaryDirectory() as tmpd:
         for gcf in my_gcfs:
             faa_gz = os.path.join(prodigal_dir, f"{gcf}_proteins_named.faa.gz")
-            if not os.path.exists(faa_gz):
-                continue
             faa = os.path.join(tmpd, f"{gcf}.faa")
             with gzip.open(faa_gz, "rt") as fin, open(faa, "w") as fout:
                 fout.write(fin.read())
@@ -238,7 +236,7 @@ def run_sensitivity_task(args):
                 subprocess.run([
                     "mmseqs", "easy-cluster", faa, pref, subtmp,
                     "--min-seq-id", f"{th:.2f}", "-c", "0.7", "--cov-mode", "0", "--threads", "2"
-                ], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=True)
+                ], stdout=subprocess.DEVNULL, check=True)
                 cls = defaultdict(int)
                 tot = 0
                 with open(pref + "_cluster.tsv") as cf:
@@ -246,6 +244,8 @@ def run_sensitivity_task(args):
                         rep = line.split("\t", 1)[0]
                         cls[rep] += 1
                         tot += 1
+                if not tot:
+                    raise ValueError(f"Empty MMseqs2 cluster file: {pref}_cluster.tsv")
                 mc = sum(v for v in cls.values() if v >= 2)
                 ex = sum(v - 1 for v in cls.values() if v >= 2)
                 rows.append({
@@ -259,7 +259,8 @@ def run_sensitivity_task(args):
                     if os.path.exists(p): os.remove(p)
             os.remove(faa)
     with open(out_tsv, "w", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=list(rows[0].keys()), delimiter="\t", lineterminator="\n")
+        w = csv.DictWriter(f, fieldnames=["GCF_ID", "class", "threshold", "total_proteome",
+                                          "mc_N", "ex_Nm1", "pct_N", "pct_Nm1"], delimiter="\t", lineterminator="\n")
         w.writeheader()
         w.writerows(rows)
     print(f"Task {args.task_id}: finished {len(my_gcfs)} genomes x 8 thresholds -> {out_tsv}")
@@ -303,8 +304,10 @@ def run_ds_analysis(args):
     for gcf in ds_gcfs:
         faa_gz = os.path.join(prodigal_dir, f"{gcf}_proteins_named.faa.gz")
         fna_matches = glob.glob(os.path.join(prodigal_dir, f"{gcf}*_genes.fna"))
-        if not os.path.exists(faa_gz) or not fna_matches:
-            continue
+        if not fna_matches:
+            raise FileNotFoundError(f"No Prodigal CDS FASTA found for {gcf} in {prodigal_dir}")
+        if len(fna_matches) > 1:
+            raise ValueError(f"Multiple Prodigal CDS FASTAs found for {gcf}: {fna_matches}")
         # Load protein seqs AND mapping from original contig_orf -> named pid
         prot_seqs = {}
         orig_to_pid = {}
@@ -397,7 +400,8 @@ def run_ds_analysis(args):
 
     out_ds = os.path.join(out_dir, "paralog_pairs_dS_dN_60species.tsv")
     with open(out_ds, "w", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=list(pair_rows[0].keys()), delimiter="\t", lineterminator="\n")
+        w = csv.DictWriter(f, fieldnames=["GCF_ID", "class", "tier", "p1", "p2", "is_tnp",
+                                      "aa_identity", "n_codons", "pS", "pN", "dS", "dN", "dN_dS"], delimiter="\t", lineterminator="\n")
         w.writeheader()
         w.writerows(pair_rows)
 
@@ -420,9 +424,11 @@ if __name__ == "__main__":
     ap.add_argument("--isra-base", default=os.environ.get("ARCHAEA_DATA_DIR", "data"))
     ap.add_argument("--work-dir", default=os.environ.get("WORK_DIR", "results"))
     ap.add_argument("--task-id", type=int, default=1)
-    ap.add_argument("--n-tasks", type=int, default=16)
+    ap.add_argument("--n-tasks", type=int, default=1)
     a = ap.parse_args()
     if a.mode == "sensitivity":
+        if not 1 <= a.task_id <= a.n_tasks:
+            ap.error("sensitivity requires 1 <= --task-id <= --n-tasks")
         run_sensitivity_task(a)
     else:
         run_ds_analysis(a)

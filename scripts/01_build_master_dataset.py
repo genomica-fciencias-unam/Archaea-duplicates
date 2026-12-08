@@ -220,6 +220,8 @@ def parse_cluster_tsv(path, tnp_set):
             rep, mem = line.rstrip('\n').split('\t')[:2]
             clusters[rep].append(mem)
             total += 1
+    if not total:
+        raise ValueError(f"Empty MMseqs2 cluster file: {path}")
     n_multicopy = 0
     n_excess = 0
     n_singletons = 0

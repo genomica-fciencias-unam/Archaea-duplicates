@@ -298,7 +298,7 @@ def build_svg():
             ("  75,246 prots (197 spp.):", " 16.6% (SC) → 26.1% (90% non-Tnp)"),
             ("Layer 2 (Composition/Context):", " 2.92M non-Tnp proteins"),
             ("  90% vs. SC:", " |ΔGC| +81%, ≤5 ORFs of Tnp 3.0× (10.3%)"),
-            ("Layer 3 (ML Trees & dS):", " 180 IQ-TREE 3 trees (1,661 pairs)"),
+            ("Layer 3 (ML Trees & dS):", " 300 IQ-TREE 3 trees (2,775 pairs)"),
             ("  dS (1,556 pairs, 60 closed):", " 90% med=0.050 vs 70–89% 0.789"),
             ("Layer 4 (Pangenomes):", " top 10 species (304 genomes)"),
             ("  40-69% = Core;", " 90% non-Tnp = Accessory (OR 2.2–15.1×)"),

@@ -55,7 +55,7 @@ import glob
 import os
 import sys
 from collections import Counter, defaultdict
-import treeswift
+from Bio import Phylo
 
 WORK_DIR = sys.argv[1] if len(sys.argv) >= 2 else os.environ.get("WORK_DIR", "results")
 TREE_DIR = os.path.join(WORK_DIR, "hgt_layer3_trees/trees")
@@ -82,28 +82,45 @@ with open(MANIFEST) as f:
         prefix = f"fam_{int(r['fam_idx']):03d}_{r['global_rep_id']}"
         manifest[prefix] = r
 
-def parse_support(label):
-    if not label:
-        return None
-    try:
-        return float(label.split("/")[0])
-    except:
-        return None
+def midpoint_root_with_support(tree):
+    # Bootstrap support belongs to an edge (a split), not to its child node.
+    # Keep the same support when the midpoint root reverses an edge.
+    tips = frozenset(leaf.name for leaf in tree.get_terminals())
+    support_by_side = {}
+    for clade in tree.get_nonterminals():
+        if clade is tree.root:
+            continue
+        support = clade.confidence
+        if support is None and clade.name:
+            try:
+                support = float(clade.name.split("/")[0])
+            except ValueError:
+                continue
+        if support is not None:
+            side = frozenset(leaf.name for leaf in clade.get_terminals())
+            support_by_side[side] = support
+            support_by_side[tips - side] = support
 
-def is_nested_in_foreign_clade(leaf_node, focal_gcf, focal_class, min_boot=80.0):
+    tree.root_at_midpoint()
+    for clade in tree.get_nonterminals():
+        side = frozenset(leaf.name for leaf in clade.get_terminals())
+        clade.confidence = support_by_side.get(side)
+
+
+def is_nested_in_foreign_clade(leaf, parents, focal_gcf, focal_class, min_boot=80.0):
     """
     Sube desde `leaf_node` hacia la raíz buscando un ancestro con UFBoot >= 80%
     cuyas otras hojas (excluyendo `focal_gcf`) sean >= 2, pertenezcan 100% a
     clases GTDB distintas de `focal_class` y tengan homogeneidad >= 80% en una
     clase donadora dominante (anidamiento filogenético fuerte en clado foráneo).
     """
-    curr = leaf_node.parent
-    while curr is not None and curr.parent is not None:
-        sup = parse_support(curr.label)
+    curr = parents.get(leaf)
+    while curr in parents:
+        sup = curr.confidence
         if sup is not None and sup >= min_boot:
             other_classes = []
-            for lf in curr.traverse_leaves():
-                g = "_".join(lf.label.split("_")[:2])
+            for lf in curr.get_terminals():
+                g = "_".join(lf.name.split("_")[:2])
                 if g == focal_gcf:
                     continue
                 c = tax.get(g, {}).get("class", "")
@@ -114,7 +131,7 @@ def is_nested_in_foreign_clade(leaf_node, focal_gcf, focal_class, min_boot=80.0)
                 dom_cls, cnt = Counter(other_classes).most_common(1)[0]
                 if cnt / len(other_classes) >= 0.8:
                     return True, dom_cls, sup
-        curr = curr.parent
+        curr = parents[curr]
     return False, None, None
 
 # ------------------------------------------------------------------------------
@@ -134,23 +151,20 @@ for tf in tree_files:
     if not minfo:
         continue
     stratum = minfo["tier_stratum"]
+    tree = Phylo.read(tf, "newick")
+    # Match TreeSwift’s right-to-left traversal before applying the 15-pair cap.
+    leaves = list(reversed(tree.get_terminals()))
     try:
-        tree = treeswift.read_tree_newick(tf)
-        # Midpoint root
-        tree.reroot(tree.root)
-        try:
-            tree.reroot(tree.midpoint_root())
-        except Exception:
-            pass
-    except Exception as e:
-        continue
+        midpoint_root_with_support(tree)
+    except (ValueError, TypeError, UnboundLocalError) as exc:
+        raise ValueError(f"Cannot midpoint-root tree {tf}: {exc}") from exc
 
     fam_evaluated += 1
-    leaves = list(tree.traverse_leaves())
+    parents = {child: parent for parent in tree.find_clades() for child in parent.clades}
     by_gcf = defaultdict(list)
     for lf in leaves:
-        if lf.label:
-            g = "_".join(lf.label.split("_")[:2])
+        if lf.name:
+            g = "_".join(lf.name.split("_")[:2])
             by_gcf[g].append(lf)
 
     for gcf, lnodes in by_gcf.items():
@@ -163,8 +177,8 @@ for tf in tree_files:
             for j in range(i + 1, len(lnodes)):
                 pairs_here.append((lnodes[i], lnodes[j]))
         for n1, n2 in pairs_here[:15]:
-            mrca = tree.mrca({n1.label, n2.label})
-            mrca_leaves = [lf.label for lf in mrca.traverse_leaves() if lf.label]
+            mrca = tree.common_ancestor(n1, n2)
+            mrca_leaves = [lf.name for lf in mrca.get_terminals() if lf.name]
             mrca_gcfs = {"_".join(l.split("_")[:2]) for l in mrca_leaves}
             mrca_genera  = {tax[g]["genus"]  for g in mrca_gcfs if g in tax}
             mrca_families = {tax[g]["family"] for g in mrca_gcfs if g in tax}
@@ -180,8 +194,8 @@ for tf in tree_files:
                 donor = ""
             else:
                 # Check if either copy is nested in a strongly supported foreign class clade
-                f1, d1, s1 = is_nested_in_foreign_clade(n1, gcf, t_g["class"], min_boot=80.0)
-                f2, d2, s2 = is_nested_in_foreign_clade(n2, gcf, t_g["class"], min_boot=80.0)
+                f1, d1, s1 = is_nested_in_foreign_clade(n1, parents, gcf, t_g["class"], min_boot=80.0)
+                f2, d2, s2 = is_nested_in_foreign_clade(n2, parents, gcf, t_g["class"], min_boot=80.0)
                 if f1 or f2:
                     call = "Xenolog_Supported_HGT"
                     donor = d1 if f1 else d2
@@ -196,7 +210,7 @@ for tf in tree_files:
             tier_counts["ALL"][call] += 1
             pair_rows.append({
                 "family": prefix, "stratum": stratum, "GCF_ID": gcf,
-                "class": t_g["class"], "copy1": n1.label, "copy2": n2.label,
+                "class": t_g["class"], "copy1": n1.name, "copy2": n2.name,
                 "n_mrca_species": len(mrca_gcfs), "call": call, "inferred_donor_class": donor
             })
 

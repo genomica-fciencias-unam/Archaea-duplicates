@@ -75,7 +75,6 @@ suppressPackageStartupMessages({
   library(ape)
   library(phylolm)
   library(glmmTMB)
-  library(DHARMa)
   library(diptest)
   library(mclust)
 })
@@ -458,7 +457,7 @@ write_tsv(nb_summary_all, file.path(out_dir, "nb_glmm_summary.tsv"))
 write_tsv(bind_rows(nb_opt3_all$details, nb_opt3_notnp$details), file.path(out_dir, "opt3_nb_outliers_all_vs_notnp.tsv"))
 write_tsv(bind_rows(pgls_opt3_mc$residuals, pgls_opt3_nontnp$residuals), file.path(out_dir, "opt3_pgls_residuals_all_vs_notnp.tsv"))
 
-cat("\n=== NB-GLMM SUMMARY & DHARMa DIAGNOSTICS ===\n")
+cat("\n=== NB-GLMM SUMMARY & SIMULATION DIAGNOSTICS ===\n")
 print(nb_summary_all, width = Inf)
 
 # ------------------------------------------------------------------------------

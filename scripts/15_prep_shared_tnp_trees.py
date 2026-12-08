@@ -208,7 +208,9 @@ for line in proc.stdout:
         buf.append(line.strip())
 if keep and curr is not None:
     bac_seqs[curr] = "".join(buf)
-proc.wait()
+returncode = proc.wait()
+if returncode:
+    raise subprocess.CalledProcessError(returncode, proc.args)
 print(f"    Extracted {len(bac_seqs)}/{len(needed_bac_ids)} Bacterial protein sequences")
 
 # ------------------------------------------------------------------------------

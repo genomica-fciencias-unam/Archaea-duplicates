@@ -52,11 +52,14 @@ if [[ -s "$OUT_TSV" ]]; then
     exit 0
 fi
 
+TMP_OUT=$(mktemp "${OUT_TSV}.XXXXXX")
+trap 'rm -f -- "$TMP_OUT"' EXIT
+
 echo "[$(date)] Running DIAMOND Layer 1 chunk ${IDX} on $(hostname)"
 diamond blastp \
     --query "$INPUT_FILE" \
     --db "$DB" \
-    --out "$OUT_TSV" \
+    --out "$TMP_OUT" \
     --outfmt 6 qseqid sseqid pident length qcovhsp scovhsp evalue bitscore \
     --evalue 1e-5 \
     --max-target-seqs 50 \
@@ -65,4 +68,5 @@ diamond blastp \
     --index-chunks 4 \
     --quiet
 
+mv -f -- "$TMP_OUT" "$OUT_TSV"
 echo "[$(date)] Done Layer 1 chunk ${IDX}: $(wc -l < "$OUT_TSV") hits"
